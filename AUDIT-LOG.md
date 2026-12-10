@@ -211,3 +211,24 @@ Domains audited: 11, 13, 23, 24, 25 · Overall (lowest scored): 5.5 (25 Merge re
 - Local gates all green on `55f9a3c` (outline, rules 57 + 23 mutations, overlap, paraphrase gate Tier A 0, short 4). One 12-word run of font sizes in a rule's regex tripped the overlap check and was reordered.
 - Pushed with a plain fast-forward push (`d3d9953..55f9a3c`); no force push, nothing pushed to `main`, nothing merged. CI run 48667177579: `docs`, `paraphrase-embedding-report`, `corpus-sweep` all success.
 
+## 2026-12-11 (Phase 4 after REVIEW-4: grep tiers, held-out labels, recall)
+
+Audit run: ad hoc, after REVIEW-4 · Branch head: `92cd5e4` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: REVIEW-4 scored `e83d445` at 5.0; these fixes are not yet re-verified
+Domains audited: 4, 7, 11, 13, 17, 19, 23, 24, 25 · Overall (lowest scored): 5.0 (25 Merge readiness), Δ -0.5 against the builder's 5.5, 0.0 against REVIEW-4 · At target: 0/15
+
+### Domain deltas (against REVIEW-4)
+| # | Domain | REVIEW-4 | After (builder, unverified) | Δ | Cause | Evidence |
+|---|---|---|---|---|---|---|
+| 4 | Soundness | 6.5 | 7.0 | +0.5 | D-017 | R-022 vs §6.7 fixed; RTL gate text matches behaviour; D-016 wording |
+| 7 | Skills / tools | 6.5 | 7.0 | +0.5 | D-017 | 31 mutations, end-to-end scope cases, sweep coverage |
+| 13 | Functionality | 6.0 | 6.5 | +0.5 | D-017 | R-018/R-031/R-001 recall up on the reviewer's seeds (not blind) |
+| 19 | Hygiene | 6.5 | 7.0 | +0.5 | D-017 | wording corrected, totals-only file removed |
+| 23 | Verifiability | 6.5 | 7.0 | +0.5 | D-017 | per-hit labels, held-out labels kept as given, seeds committed |
+| 24 | QA | 5.0 | 5.5 | +0.5 | D-017 | candidates not claimed as findings; held-out precision still poor for most grep rules |
+| 25 | Merge readiness | 5.0 | 5.0 | 0.0 | – | unreviewed |
+
+### Gate decisions
+- CI run 48672002311 on `92cd5e4`: `docs`, `paraphrase-embedding-report` and `corpus-sweep` all succeeded (the last fetches both sets and prints the precision/recall table).
+- Local: rules PASS (2 findings, 29 candidates, 7 measure, 19 judge), 31/31 mutations rejected; overlap longest run 7; paraphrase Tier A 0, short 4; Tier B 23/301.
+- Pushed with a plain fast-forward (`e83d445..92cd5e4`). Nothing pushed to `main`, nothing merged.
+
