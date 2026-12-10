@@ -39,7 +39,7 @@ Builder scores only; no verifier has re-scored. Δ is against the Phase 1 re-sco
 | 7 | Skills / tools | scored | 7.0 | 0.0 | size and outline checks with self-tests exist; loop scripts missing |
 | 8 | Ergonomics | scored | 7.5 | 0.0 | README lists the commands; decisions in `docs/decisions/` |
 | 9 | RAM usage | n/a proposed | – | | no runtime |
-| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 21.9 KB (Phase 2 cap 25 KB). Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
+| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 21.9 KB (size reported only, D-011). Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
 | 11 | Capabilities | scored | 4.0 | +1.0 | Phase 2 wrote §3, §5, §6 (landing-page half). Not yet: impeccable modes, precedence rules, refine moves, the R-nnn rules table, critique protocol, verify list (FR-004 and FR-005 unmet) |
 | 12 | Features | scored | 5.0 | +1.0 | brief intake, 12-part page structure, layout choice, conversion and copy rules, a tagged (`default`/`ban`) visual system, states and ship list; still no rules table or refine moves |
 | 13 | Functionality | scored | 8.0 | 0.0 | size report (no cap, D-011) and outline checks as before; overlap check: self-test 5/5, plus a negative control with a real upstream sentence inserted into taste.md → exit 1 (18-word run reported) |
