@@ -1,0 +1,28 @@
+# Credits and third-party notices
+
+taste distills design guidance from two upstream projects. Their text is rewritten, not copied, but their attribution notices are kept here as their licenses ask. Full license texts are in `licenses/`.
+
+| Source | Pinned commit | License | Used for | License text |
+|---|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable), © 2025 Paul Bakaus | `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10) | Apache-2.0 | Modes, precedence, craft floor, refine moves, critique rubric, audit severities, design-check rules | `licenses/Apache-2.0.txt` |
+| [AI Design Skills](https://github.com/elayadesign/ai-design-skills), © 2026 Elaya | `elayadesign/ai-design-skills@456d9e0d3e2d84c748bb143c6ca3d90c45e16213` (2026-11-02) | MIT | Landing-page build playbook, visual-system defaults | `licenses/MIT-ai-design-skills.txt` |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill), © 2026 Leonxlnx (Leon Lin) | not read directly | MIT | Indirect lineage: ai-design-skills says `landing-page-design` adapts content-realism and motion ideas from it | `licenses/MIT-taste-skill.txt` |
+
+## Why the credits are needed
+- **Apache-2.0 (Impeccable), §4:** a derivative work must (a) give recipients a copy of the license, (b) mark modified files as changed, (c) keep the copyright and attribution notices of the source, and (d) carry the attribution notices from the source's NOTICE file if it has one. taste satisfies (a) with `licenses/Apache-2.0.txt`, (c) and (d) with the table above and the statement below, and (b) by saying here and in `taste.md` that the content is rewritten.
+- **MIT (AI Design Skills):** the copyright notice and permission notice must be included in copies or substantial portions. taste rewrites the content, but keeps the notice anyway.
+
+## Impeccable NOTICE.md, as it applies to taste
+Impeccable's `NOTICE.md` lists three third-party parts:
+- `skill/reference/ios.md` and `skill/reference/android.md`, distilled from ehmo's `platform-design-skills` (MIT). **Not used.** The optional iOS/Android appendix (§11) is skipped by default.
+- Browser-extension fonts (SIL OFL-1.1). **Not used.**
+- `extension/walks/consent-rules.js` (Mozilla Public License 2.0, DuckDuckGo autoconsent). **Not used.**
+
+## Excluded material
+No AGPL, noncommercial or use-restricted material is used. Do not copy from Impeccable's `extension/` folder (MPL-2.0 consent rules, OFL-1.1 fonts) or from `ios.md` / `android.md`.
+
+## License of taste
+taste itself is MIT (see `LICENSE`). This is the plan's default and is still **pending owner confirmation**. MIT is compatible with both upstream licenses for a rewritten work, as long as the notices above are kept.
+
+## Name note
+Leonxlnx/taste-skill is a separate project also called "taste". It is credited for lineage only and is not a direct source.
