@@ -35,6 +35,7 @@ Status: draft · Last drift check: 2026-12-10, unverifiable (script missing); ma
     - **S2.C1** Size check — `scripts/check-size.mjs`
     - **S2.C2** Outline and credits check — `scripts/check-outline.mjs`
     - **S2.C3** CI workflow — `.github/workflows/checks.yml`
+    - **S2.C4** Verbatim-overlap check and upstream fetch — `scripts/check-overlap.mjs`, `scripts/fetch-upstream.sh`
   - **S3** Licensing and attribution — `LICENSE`, `CREDITS.md`, `licenses/`
   - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `tasks/`, `changes/`, `docs/`, `verify/`
 
@@ -52,7 +53,8 @@ SYS taste
 ├── S2 Checks
 │   ├── S2.C1 Size check
 │   ├── S2.C2 Outline and credits check
-│   └── S2.C3 CI workflow
+│   ├── S2.C3 CI workflow
+│   └── S2.C4 Overlap check
 ├── S3 Licensing and attribution
 └── S4 Loop docs and README
 ```
@@ -107,14 +109,14 @@ SYS taste
 | Field | Value |
 |---|---|
 | Purpose | Brief intake and the four visitor modes (Persuade, Operate, Read, Experience) |
-| Status | planned (Phases 2–3) |
+| Status | §3 built (Phase 2); §4 planned (Phase 3) |
 | Source path | `taste.md` §3–§4 |
 
 ### S1.C4 Playbooks (§5–§7)
 | Field | Value |
 |---|---|
 | Purpose | Build playbook, visual-system defaults, refine moves |
-| Status | planned (Phases 2–3) |
+| Status | §5, §6 built (Phase 2); §7 planned (Phase 3) |
 | Source path | `taste.md` §5–§7 |
 
 ### S1.C5 Checks and verification (§8–§10)
@@ -174,7 +176,9 @@ SYS taste
 | E-001 | S2.C1 | S1 | data | reads file bytes | exit 1 "cannot read" | required |
 | E-002 | S2.C2 | S1 | data | reads headings and credits text | exit 1 listing MISS lines | required |
 | E-003 | S2.C2 | S3 | data | reads CREDITS.md | exit 1 listing MISS lines | required |
-| E-004 | S2.C3 | S2.C1, S2.C2 | runtime | runs node scripts | CI job fails | required |
+| E-004 | S2.C3 | S2.C1, S2.C2, S2.C4 | runtime | runs node scripts | CI job fails | required |
+| E-006 | S2.C4 | S1 | data | reads taste.md (Credits section excluded) | exit 1 listing runs | required |
+| E-007 | S2.C4 | X-001, X-002 | data | pinned upstream markdown fetched by `fetch-upstream.sh` | exit 1 "clones not found" | required |
 | E-005 | S1.C6 | S3 | contract | same sources, SHAs and licenses | credits drift | required |
 
 ### 3.2 External dependencies
@@ -210,7 +214,7 @@ No cycles observed (hand-checked from §3.1; not machine-verified).
 
 Build order (from the plan's phases):
 1. Phase 1: S2, S3, S4, S1 skeleton (PR #1).
-2. Phase 2: S1.C3 (§3), S1.C4 (§5, §6) from ai-design-skills.
+2. Phase 2 (stacked PR): S1.C3 (§3), S1.C4 (§5, §6) from ai-design-skills, plus S2.C4 overlap check.
 3. Phase 3: S1.C1, S1.C2, S1.C3 (§4), S1.C4 (§7), S1.C5 (§9, §10) from impeccable.
 4. Phase 4: S1.C5 (§8 rules table).
 5. Phase 5: eval, trim, release.

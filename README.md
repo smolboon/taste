@@ -19,6 +19,8 @@ node scripts/check-size.mjs             # reports taste.md bytes (never fails on
 node scripts/check-size.mjs --self-test # proves a large file still passes
 node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
+scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
+node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; --self-test plants copies
 ```
 
 ## Status

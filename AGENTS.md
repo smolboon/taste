@@ -87,6 +87,8 @@ Run the gate command locally before pushing; CI runs the same set.
 node scripts/check-size.mjs               # reports taste.md bytes (no cap)
 node scripts/check-size.mjs --self-test   # proves the report never fails on size
 node scripts/check-outline.mjs            # sections, credits, rule-ID format; --self-test has negative controls
+node scripts/check-overlap.mjs --self-test  # planted copies must be rejected
+scripts/fetch-upstream.sh && node scripts/check-overlap.mjs   # no shared 8-word run with either pinned upstream
 # Verification scripts: inventory in TASKS.md §6.1
 ```
 
