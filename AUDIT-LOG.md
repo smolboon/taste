@@ -156,3 +156,20 @@ Domains changed: see AUDIT.md §2 (Δ against the review) · Overall (lowest sco
 - Copyright check: Impeccable `LICENSE` (Apache-2.0 text) contains no copyright line; `package.json` `"author": "Paul Bakaus"`; `NOTICE.md` lists only ehmo platform-design-skills (iOS/Android refs), OFL fonts and MPL consent rules, all excluded. "Renaissance Geek, Inc." appears nowhere in the pinned tree. AI Design Skills `LICENSE`: "Copyright (c) 2026 Elaya". taste-skill (quoted inside landing-page-design): "Copyright (c) 2026 Leonxlnx".
 - History, disclosed: the first draft of the restored material tripped Tier A on 46 of 110 units and the 8-word check on 15 runs. I rewrote those passages with new examples, new reasoning or a different form (tables, worked examples, alphabetised name lists); the final wording was shaped by the gate.
 - Not done: no second reader for the rewritten text; no agent run with taste.md; §8 not started (owner instruction).
+
+## 2026-12-10 (Phase 3 fixes after the second independent review)
+
+Audit run: ad hoc, 23:25 · Branch head: `89f8257` (taste/phase-3-impeccable) · Auditor: Taste executor (builder) · Verifier: REVIEW-2 scored `c92e51b`; `89f8257` not yet verified
+Domains audited: 7, 17, 19, 24, 25 · Overall (lowest scored): 5.5 (11 Capabilities), Δ 0.0 · Unscored: 8 · At target: 0/16
+
+### Domain deltas (changed only; against REVIEW-2)
+| # | Domain | Before (REVIEW-2) | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 7 | Skills / tools | 6.5 | 7.0 | 7.0 | +0.5 | #3 / T-003, D-015 | short-unit report and count ratchet; fastembed pinned |
+| 19 | Hygiene | 6.0 | 7.0 | 7.0 | +1.0 | #3 / T-003, D-015 | copyright line restored in 4 places; figma-designer wording; T-004 |
+| 24 | QA / output quality | 5.5 | 6.0 | 6.0 | +0.5 | #3 / T-003, D-015 | short flagged 12 → 4 (facts); three mirrors regrouped; Tier B 21 → 26 (report only) |
+| 25 | Merge readiness | 5.5 | 6.0 | 6.0 | +0.5 | #3 | REVIEW-2 blockers addressed; re-verification pending |
+
+### Gate decisions
+- CI run 48661918955 on `89f8257`: `docs` success (incl. the new short-unit line: 4 ≤ ratchet 4), `paraphrase-embedding-report` success with the pinned versions.
+
