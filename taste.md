@@ -1,389 +1,683 @@
 # taste.md
 
-taste v0.2-draft (Phase 3: everything except the §8 rules table) · 2026-12-10 · License: MIT (see `LICENSE`; source credits at the end of this file)
-
-> **What this is.** One self-contained file of design rules for building and reviewing interfaces. Hand it to any coding agent or LLM ("Follow taste.md for this UI.") and it applies without installing anything else.
->
-> **Status.** Work in progress. All sections are written except the §8 rules table (Phase 4). Until then, use the bans in §2 and §6 and the checks in §10.
-
-Design rules are numbered `R-nnn`.
-
-**Provenance (pinned upstream commits this file is distilled from):**
-- Impeccable: `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10), Apache-2.0.
-- AI Design Skills: `elayadesign/ai-design-skills@456d9e0d3e2d84c748bb143c6ca3d90c45e16213` (2026-11-02), MIT.
-- Format reference: `smolboon/smort` `smort.md` (single-file edition).
-
-All content is rewritten in taste's own words. Nothing is vendored, and taste has no dependency on either source.
+> **What this is.** One self-contained file of design rules for building and reviewing interfaces. Give it to any coding agent or LLM ("Follow taste.md for this UI.") and it works without installing anything else. Tags: `[ban]` is a prohibition, `[default]` is a fallback the brief may replace. Numbered rules use `R-nnn` (§8).
 
 ---
 
 ## 1. START HERE: how to use this file
 
-1. Read §2: precedence and bans apply to every task, one-line fixes included.
-2. Find or write the brief (§3); ask its questions in one batch, or record assumptions and go on.
-3. Name the surface's mode (§4); it sets how much ambition is welcome.
-4. New surface or new look: settle a direction (§4.2), then build with §5 (Persuade) and §6. Existing surface: pick one refine move (§7) and stay in its scope.
-5. Before calling it done: §8 rules, a §9 critique for visible changes, §10 checks. Report what you could not check.
+Answer five questions in order. Each one points at the section that settles it.
+
+| # | Question | Where | What the answer changes |
+|---|---|---|---|
+| 1 | What has the person already fixed (font, palette, era, material, layout, copy)? | §3 | Those choices are locked. This file fills only the gaps around them. |
+| 2 | What kind of surface is it: a page that sells, a tool, a document, a showcase? | §4 | How far the look may go, and which conventions are an asset. |
+| 3 | What is the job: extend, refine, redesign, or start from nothing? | table below | Which things you are allowed to touch. |
+| 4 | What does the build need? | §4.2, §5, §6, §7 | Direction, structure, values, or one targeted fix. |
+| 5 | How will you show it works? | §10, plus §9 for visible changes | The evidence you hand back, including what you could not check. |
+
+**Four kinds of job.** Decide which one you have before editing anything; mixing them is the most common way a change goes wrong.
+
+| Job | What may change | What must survive | Go to |
+|---|---|---|---|
+| Extend (new section, screen or state inside a working look) | The new part only | The existing system: tokens, components, voice | §4.2 (first table), then §6 |
+| Refine (one named problem) | The named target | Look, behaviour and wording everywhere else | §7 |
+| Redesign | The whole look | What the product is, what it does, its facts | §4.2, then build in full; never a half-polished old look |
+| New (empty project) | Everything, chosen with the person | Nothing yet | §3, §4.2, §5, §6 |
+
+**Interim note on §8.** The numbered rules table (§8) is not written yet. Until it is, the craft floor in §2.3 is the rule set: wherever this file says "run §8", run the §2.3 list and the §10 checks instead.
 
 ## 2. Always-on rules and precedence
 
-**Precedence, highest first**
-1. **The brief.** Whatever the brief or the person pins explicitly (a font, palette, era, material, layout) wins, even against a warning in this file. Steering a clear brief toward your own taste is a failure.
-2. **Bans** (`[ban]`). Hard prohibitions. Only explicit words in the brief lift one, and those marked "no exceptions" cannot be lifted.
-3. **Defaults** (`[default]`). Fallback values for whatever the brief leaves open.
+### 2.1 Who wins
 
-> **Decision (owner, 2026-12-10): the brief decides.** Where the two upstream projects disagree (impeccable leaves fonts and motion to each project's brief; ai-design-skills pins fixed values), taste.md follows the brief and supplies sensible fallback values. A fixed value from ai-design-skills is therefore tagged `default` (used only when the brief is silent), and only a small set of hard prohibitions is tagged `ban`.
+1. **The brief.** Anything the person or the brief states explicitly beats every `[default]` and every ordinary `[ban]` in this file. If you think a pinned choice is a mistake, say so once, then build it anyway; quietly nudging a clear brief toward your own preferences is a failure.
+2. **Two bans that nothing lifts.** The eyebrow label (§2.3) and hate or militarist emblems used as ornament (§2.3). The brief cannot unlock these two.
+3. **Ordinary bans** (`[ban]`). Hold unless the brief explicitly asks for the banned thing by name.
+4. **Defaults** (`[default]`). Used for whatever the brief leaves open.
 
-**Working rules**
-- **Finish.** Complete, working output; only material the person must supply stays open, listed.
-- **Ambition depends on the mode.** Persuade and Experience: commit to a distinct, opinionated look. Operate and Read: ambition means exactness and calm, and known patterns are an asset.
-- **Judge the render** at the widths it ships at, not the code. Fix what one look reveals as a batch, then look again.
-- **Know which job you have.** A refinement changes only what was asked; look, behaviour and wording stay. A redesign keeps what the product is and does but discards the old look instead of polishing it. Never stop halfway.
-- **Facts need permission.** Rewriting factual copy, adding claims or supplying numbers needs approval (§6.8).
+> **Owner decision (2026-12-10): the brief decides.** The two source projects disagree on how much to fix in advance (one leaves faces and motion to each project, the other pins exact values). taste.md keeps the exact values as `[default]` fallbacks and keeps the set of hard bans small.
 
-**Bans that hold everywhere** (details in §6 and §8)
-- `[ban]` Invented facts and leftover placeholder text (§6.8).
-- `[ban]` Hiding the focus indicator, ignoring `prefers-reduced-motion`, unthrottled scroll handlers, `window.alert()` for errors, dead links (§6.7, §6.9).
-- `[ban]` A small label parked above a heading (the "eyebrow" or kicker) as a recurring section device. No exceptions: delete it and let the heading do the work.
-- `[ban]` Emblems of militarism, supremacy or hate movements, or stylised versions of them, used as decoration. No exceptions. Documenting them factually is not decoration.
+### 2.2 Habits for every task, one-line fixes included
 
-**Where the two sources pull apart, taste.md settles it**
+*Before you touch code*
+- Know the job (§1 table) and the mode (§4). A refinement that grows into a redesign must be called out and agreed, not slipped in.
+- Copy that states facts (prices, numbers, claims, names) is changed only with the person's approval. Layout and styling are yours; facts are theirs.
 
-| Topic | Position |
-|---|---|
-| Gradient text | `[default]` None; weight and size give emphasis. Only an explicit brief unlocks the §6.5 hero fade. |
-| Typefaces | By mode (§6.1): workhorse faces to operate and read, a subject-specific face to persuade and show. |
-| Motion | One authored moment beats the same reveal on every section (§6.7). |
-| Page structure | §5.1 lists what a landing page contains, not its layout; compose it in the chosen direction (§4.2). |
-| Blur and glass | Only with a job (the floating nav); never as a general surface style. |
-| Light or dark | Set by where and in what light people use it, not by category. |
+*While building*
+- Deliver something that works end to end. The only gaps left open are inputs the person has to supply, and those are listed.
+- How bold to be follows the mode. On selling and showcase surfaces, pick a clear point of view and carry it through. On tools and documents, ambition shows up as precision and calm, and familiar patterns are a feature.
+- When torn between refined-but-safe and committed, commit. The floor below is about mechanics; it never argues for blandness.
+
+*Before you say done*
+- Look at the rendered result at the widths people will use, not at the source. Gather everything one look reveals, fix it as a batch, then look again.
+- Report what you checked, how, and what you could not check.
+
+### 2.3 The craft floor
+
+These are the habits that make output look machine-made or broken. Each row is a `[default]` the brief can overrule by asking for that exact thing, except where the row says `[ban]`. Where a row is not chosen on purpose, rework the element.
+
+**Page skeletons that announce a template**
+
+| You see | Why it fails | Do instead |
+|---|---|---|
+| Rows of identical tiles (icon, short title, two lines of text) used as the backbone of the page | Any product could ship it; it carries no argument | Vary the form by content: a comparison, a sequence, one large example |
+| A card inside a card | Two borders say the same thing twice | One container; group the inner parts with spacing |
+| The "big stat" hero: one oversized figure, a tiny label and a strip of lesser numbers in an accent colour | The stock analytics-hero, regardless of subject | Lead with the product working, or one real figure in context |
+| `[ban]` A small label parked above a heading as a recurring section device (the eyebrow or kicker). No exceptions | Pure ritual; it repeats what the heading says | Delete it; let the heading carry the section |
+| Section numbers such as 01 / 02 / 03 | Decoration posing as order | Keep numbers only where the order is real information (steps, a sequence) |
+| A dialog popping over the page for an edit that could happen in place | Blocks the page for no reason | Inline editing, a disclosure, or a separate step |
+
+**Surface effects without a job**
+
+| You see | Why it fails | Do instead |
+|---|---|---|
+| Text filled with a gradient | Weakens legibility and reads as stock | Weight and size; the one exception is the brief-requested hero fade in §6.5 |
+| Frosted glass and blur as the general surface style | Decoration standing in for hierarchy | Blur only where it does a job, such as a floating navigation bar over content |
+| An accent stripe on just one edge of a rounded card, however it is drawn (single-side border, inset shadow, `::before`) | Reads as a template's alert style | A full border, a tint, or a leading icon or label |
+| Solid drop shadows with zero blur, shifted down and right | Only belongs to a deliberate neobrutalist world | A soft shadow with an offset, or a border |
+| A coloured glow with no offset | Halo, not depth | Shadow with offset and soft blur, or none |
+| Decorative mini-charts, ring gauges and empty soft panels filling the space | Chrome filling the space where substance should be | The real content, or less of the page |
+| Striped or graph-paper backgrounds drawn with CSS patterns | Pattern pretending to be subject matter | Use them only when there really is a map, blueprint, chart or measuring tool underneath |
+| Light or dark theme picked because "that is what this category does" | Ignores where the product is used | Decide from the setting: who, where, in what light (§4) |
+
+**Type and icon substitutes**
+
+| You see | Why it fails | Do instead |
+|---|---|---|
+| Monospace used to look "technical" | A costume, not a role | Mono for code, data and measurements only |
+| Headlines set in whatever heavy font the operating system ships (Impact, Arial Black, the default sans) on an otherwise custom look | The nearest installed font is not a choice | Find and self-host a face that matches the world |
+| Emoji or Unicode symbols used as icons | Inconsistent weight, platform-dependent | One icon library or authored SVG at one stroke weight |
+| `[default]` Letter-spacing tighter than -0.04em (most display type reads best between -0.02em and -0.03em) | Letters start to collide | Loosen to the comfortable range |
+
+**Imagery and shapes**
+
+| You see | Why it fails | Do instead |
+|---|---|---|
+| A circle, polygon or radial cutout faking the outline of a person or object in a photo | The mask shows at the edges | A real alpha cut-out asset |
+| Hand-drawn wobble faked in code: jittery SVG paths, noise filters for paper grain | Reads as clip-art | Real illustration, or crisp diagrams, geometric vectors, line animation or shaders; otherwise none |
+| `[default]` A thin border under a wide soft shadow on the same card | Elevation declared twice | Pick one: border or shadow |
+| `[default]` Very round corners everywhere | Soft and generic | Cards around 12 to 16px radius; full pills only for small controls |
+| `[ban]` Ornament taken from militarist, white-supremacist or hate-group imagery, including stylised variants. No exceptions. Examples: the Confederate battle flag, Nazi-era insignia, Rising Sun rays. Reporting on them factually is not ornament | Harmful whatever the intent | Neutral forms |
+
+**Truth**
+
+| You see | Why it fails | Do instead |
+|---|---|---|
+| Invented prices, metrics, customer names, quotes or logos on a real product | A false claim | Supplied facts only; mark gaps as `{{price}}`, `{{testimonial}}` (§6.8) |
+| Illustrative values that a visitor could take as real | Misleads even when well meant | Label them as sample data and list them for replacement (§4.2) |
+| Copy that names an idea only to wink at it, in place of saying what the product does | A joke is not a claim; the visitor learns nothing | Say plainly what is true |
+
+**Mechanics that always hold** (these are `[ban]`; the brief can lift them only by explicit words, and there is rarely a reason to)
+- Hiding the keyboard focus indicator.
+- Motion that ignores `prefers-reduced-motion`.
+- Work on every scroll event without throttling.
+- `window.alert()` for errors.
+- Links and buttons that lead nowhere.
+- Leftover placeholder or filler copy in shipped work.
+
+### 2.4 Where the sources disagree, and what taste.md does
+
+| Topic | One source says | The other says | taste.md |
+|---|---|---|---|
+| Gradient text | Never | One soft fade on the hero headline | `[default]` none; only an explicit brief unlocks the §6.5 hero fade |
+| Typefaces | Choose per subject; avoid the usual generated picks | Fixed fallback list | By mode (§6.1): workhorse faces for tools and documents, a subject-specific face for selling and showcase pages |
+| Motion | One authored moment | Fixed recipes for every section | One authored moment per page; §6.7 recipes are optional |
+| Tagline reveal | (not covered) | A mandatory word-by-word reveal section | Optional `[default]` recipe (§6.7), not required |
+| Page structure | Compose from the chosen world | A fixed list of sections | §5.1 lists what the page must contain, not the order or layout |
+| Blur and glass | Only as a specific effect | Translucent blurred navigation bar | Allowed for the floating navigation; nowhere as a general style |
+| Light or dark | From the physical setting | Fixed dark surface set | Setting decides; when dark, use the §6.4 surface set |
+| Elevation and radius | One source pins card radius and border-or-shadow for one agent family only | (not covered) | Kept, but as `[default]`, not as a universal rule |
 
 ## 3. Brief and project context
 
-A design is only as good as the brief behind it. Before choosing sections, words, fonts or spacing, make sure these answers exist in writing. Ask for what is missing in one batch, never as a drip of single questions. If the person cannot answer, assume something reasonable, say the assumption in one line, and keep going. Never stall a build on intake.
+Good design work starts from written answers, not from fonts. Collect what is missing in one round of questions. Unanswered questions block nothing: take the likeliest answer, note it as an assumption in one line, and keep building.
 
-**Purpose**
-- The single action the page exists to produce (start a trial, book a demo, buy, join a waitlist, download).
-- The offer, stated exactly: what does the visitor get?
-- What counts as a conversion: a click, a signup, a purchase.
+### 3.1 Three records, kept apart
 
-**Audience and context**
-- Who the ideal visitor is, and the problem they came to solve.
-- The three strongest objections that stop them today.
-- Where visitors arrive from (ads, search, social, email) and how much they know before arriving.
+| Record | Holds | Lifespan | Rule |
+|---|---|---|---|
+| Product truth (`PRODUCT.md` or a README section) | Who uses it and for what, what sets it apart, hard limits, available evidence, voice, standing commitments | As long as the product | Nothing here is invented: no testimonials, prices or benchmarks that were not supplied |
+| Design system (`DESIGN.md`) | Palette with named jobs for each colour, type hierarchy, layout and spacing, elevation, shapes, components, do and don't | As long as the look | Write it from what was actually built, not from intentions |
+| Surface brief (one per page or flow) | Which mode; who it serves and the job they bring; the evidence to show; the edges of the work, including parts nobody may touch; the direction picked; what is still undecided | Until the surface ships | Short: three to five bullets once settled; never repeats the other two records |
 
-**Proof and assets**
-- Evidence available: customer logos, quotes, numbers, case studies.
-- Visual material: screenshots, a demo video, product animations.
-- Terms to state: guarantee, refund, cancellation.
+A useful `DESIGN.md` has, in order: an overview with the one-sentence north star; colours with the rule each follows; the type hierarchy; layout and spacing; elevation; shapes and radii; components; a short do and don't list.
 
-**Constraints**
-- Voice (casual or professional) and visual direction (for example quiet editorial, playful 3D, glass surfaces).
-- Whether small screens come first.
+### 3.2 What to find out
 
-**Record the answers.** Keep the brief in the project (a short `brief` section in its README or design notes) so the next session does not re-ask. The brief outranks every `default` in this file (see §2): when it names a font, a palette or a motion style, use it.
+For a page that sells (Persuade), these answers decide the structure and the copy:
 
-**Three layers of context.** Keep them apart.
-- *Product truth:* users, their job, what makes the product different, constraints, evidence on hand, voice. Never invented testimonials, prices or benchmarks.
-- *Design system:* palette, type, spacing, components, motion. Best recorded from the built result.
-- *Surface brief:* one page or flow. Its mode, audience, job, proof, scope, what must stay untouched, the chosen direction and the open decisions.
+| Topic | Ask | It decides |
+|---|---|---|
+| The action | What is the one thing a visitor should do (sign up, book a call, pay, get on a list, download), and which event proves it happened? | The one primary button and what success is measured by |
+| The offer | What exactly does the visitor get? | The headline and the button wording |
+| The visitor | Who is it for, what problem brought them, and what are the three objections that stop them today? | The order of the argument and the FAQ |
+| Arrival | Where do they come from (ad, search, social, email) and how much do they know already? | How much the page must explain, and whether to index it (§5.6) |
+| Evidence | Logos, quotes, figures, case studies, screenshots, video, demos | Which proof sits beside which claim |
+| Terms | Guarantee, refund, cancellation, trial | The risk-reducing line near the button |
+| Voice and look | Casual or formal; any visual direction already in mind; phone first or not | The `[default]` values the brief overrides |
 
-**Questions that change the work**, by mode. Ask two or three; never ask for CSS values or for a style "lane".
-- Persuade: who acts, what they must believe, which real proof convinces them. Operate: the task, its frequency, its data and key states.
-- Read: the reader's question, the sources, the wayfinding. Experience: what leads, how exploring unfolds, the key interaction.
-- Always: how success will be judged, what is off-limits, and what would disappoint them even if it all looks right.
+For the other modes, ask two or three of these instead, and never ask for CSS values or a named style:
+- **Operate:** the work itself. What do people do here and how often, with which data, and which situations hurt most when handled badly (nothing yet, waiting, failed, two people editing at once)?
+- **Read:** what question brings the reader, what sources exist, how they find their way back.
+- **Experience:** what leads, how exploring unfolds, which one interaction matters.
+- **Any mode:** how success will be judged; what is off limits; what would disappoint them even if everything looked right.
+
+### 3.3 How to run the questions
+
+- Ask in rounds of two or three questions, not a long form. A one-line request gets at least one round.
+- Lead with your best reading of the request ("I take this as a pricing page for teams; correct?") so the person can confirm instead of compose.
+- Round one: what is uniquely true about this product; the smallest, typical and largest amount of content each part must hold; how finished the result should be (sketch, working prototype, production).
+- Round two: only what round one left open.
+- Write the result into the surface brief so the next session does not ask again. Explicit answers there outrank every `[default]` (§2.1).
 
 ## 4. Modes: Persuade, Operate, Read, Experience
 
-Set the mode per surface, not per product: a developer tool's pricing page is Persuade, its settings screen Operate, its docs Read. Write the mode into the surface brief.
+Mode belongs to a surface, not to a whole product. One developer tool can have a Persuade pricing page, Operate settings and Read docs. Write the mode into the surface brief.
 
-| Mode | The visitor wants to | Typical surfaces | What leads | Ambition |
+### 4.1 The four modes side by side
+
+| | Persuade | Operate | Read | Experience |
 |---|---|---|---|---|
-| Persuade | decide and act | landing, pricing, campaign pages | the offer, proof and one working action | a full point of view; §5 applies |
-| Operate | get a task done | apps, dashboards, admin, settings | the task, its data and its states | precision and familiar controls |
-| Read | understand something | docs, guides, articles, changelogs | the reader's question and wayfinding | a distinctive frame around a calm column |
-| Experience | explore the work | portfolios, galleries, showcases | the work itself, with chrome stepping back | a full point of view |
+| Visitor wants to | decide and act | finish a task | understand | explore the work |
+| Typical surfaces | landing, pricing, campaign | apps, dashboards, admin, settings | docs, guides, articles, changelogs | portfolios, galleries, showcases |
+| Leads the first screen | the offer, the proof and a working action | the task, its data and its states | the reader's question and the way through | the work itself; chrome recedes |
+| The chosen look may own | the whole page | type, palette, density and one signature detail | everything around the text: page header, side navigation, background, chapter openings, the styling of code blocks and tables | the whole page, as long as the work stays central |
+| Stays standard | that parts still work as page parts (§4.3) | layout, navigation model, every control | reading order, navigation, the text column | keyboard and touch access to everything |
+| Type `[default]` | a face with a point of view from the subject's world | one workhorse family; fixed rem sizes; small steps (ratio 1.125 to 1.2) | a reading face, 65 to 75 characters per line near 16px; mono only for code and small labels | as Persuade |
+| Colour `[default]` | bold strategies allowed (§4.2) | restrained; accent only for primary actions, selection and states | restrained in the column, free in the frame | as Persuade |
+| Motion `[default]` | one authored moment | 150 to 250ms, only for state, feedback and continuity; no entrance choreography | quiet; navigation feedback only | one authored moment |
+| A sample screen shows | the hero with its working action | realistic data, one state worth seeing, a headline number with its recent history and the moment it changed | the page's true opening lines and its most demanding block, for instance an API example or a dense parameter table | the strongest piece of work at full size |
+| The failure to fear | a mood with no offer | unexplained novelty | a document that looks like a poster | chrome louder than the work |
+| Self-check | Could a visitor say what is offered and do it from the first screen? | Cover the product name. Would a regular user of this kind of tool recognise it and get the task done at once? Is it as tidy as the best competitor, with more character? | Hide the logo: could this be anyone's docs? If yes, push the frame further. Does it read as an artifact before it reads as a document? Then pull back. | Does the work lead, and is everything reachable? |
 
-### 4.1 Mode details
+**Notes on Operate.** Plainness is not the risk here; surprise is. People who know the category should find everything before they notice the styling. A good signature detail is specific enough to point at: build status laid out like a departure board, storage use drawn as a filling shelf. If the direction only shows up as a colour scheme, it has no detail yet. Borrowing the costume of an instrument the audience uses (terminal, oscilloscope, cockpit) is not a direction. Also:
+- Sidebars and toolbars sit on a second neutral, slightly warmer or cooler than the work area.
+- Name the states once and reuse them: interaction (hover, focus, pressed, disabled), selection, progress, and outcome (info, success, warning, error). A grey screen with one accent is the untuned default, not restraint.
+- One button shape, one set of form controls, one icon style across screens. Menus and popovers must escape clipping containers (`<dialog>`, the popover API, fixed positioning or a portal).
+- Out of place: display faces in labels, buttons or data; home-made versions of standard controls; saturated colour on inactive items; a modal where an inline or stepwise flow would do.
+- No need to avoid: the operating system's fonts, the usual app shells (header plus sidebar, tabs, breadcrumbs, a keyboard command menu), dense screens, and every screen resembling its neighbours.
+- Alternatives change how the product is organised: where navigation lives, how the screen splits, which data comes first, how dense it is. Adding ornament is not an alternative.
 
-**Persuade.** The first screen makes the offer clear and wanted, shows the main action, and demonstrates something only this product can. The action is the thing visitors came to do, in working form (the flight search, the open appointment slots, add to basket), not a link pointing elsewhere. The visual world may shape the whole page, but every part still works as a page part: links read as links, text stays legible on its ground, the main action is unmistakable.
-
-**Operate.** Someone who knows the category should find everything before noticing the styling. Here the failure is unexplained novelty, not plainness; good tools stop being noticed.
-- The direction contributes type, palette, density and one signature move (for example service health drawn like a transit map). Layout, navigation model and controls stay standard for the platform. Borrowing the look of a device the audience operates (terminal, oscilloscope, cockpit) ends up as costume.
-- Type: one well-tuned family usually covers everything; a fixed rem scale, no fluid headings; steps close together (ratio around 1.125 to 1.2). Tables and dense data may run wider than prose.
-- Colour: restrained by default. The accent marks primary actions, the current selection and states, never decoration. Sidebars and toolbars sit on a second neutral, a little warmer or cooler than the work area. Name the states once and reuse them everywhere: interaction (hover, focus, pressed, disabled), selection, progress, and outcome (info, success, warning, error). Grey plus one accent is not restraint, just the unpolished default.
-- Components: every state in §6.9 on every control; one button shape, one form vocabulary and one icon style across screens. Menus and popovers escape clipping parents (`<dialog>`, the popover API, fixed positioning or a portal).
-- Motion: 150 to 250ms, only for state, feedback or continuity. No load-in choreography.
-- Avoid: display faces in labels, buttons or data; custom versions of standard controls; saturated colour on inactive items; reaching for a modal before inline or step-by-step options.
-- Fine here: system fonts, standard navigation (top bar with side nav, tabs, breadcrumbs, command palette), high density, sameness across screens.
-
-**Read.** Docs stay recognisably docs. The direction may be fully distinctive in the frame (masthead, nav rail, background, openers, how code and tables are set) but never sets the reading order or invents navigation. The column stays calm: a text face, real contrast, 60 to 75 characters per line near 16px, mono only for code and small labels.
-
-**Experience.** The work leads from the first screen while navigation and chrome recede. Composition and motion may carry the voice as long as the work stays central and everything is reachable by keyboard and touch.
+**Notes on Read.** A doc page stays recognisably a doc page, a changelog a changelog. Options for a docs surface explore how readers move around (a tree at the side, tabs on top, a contents list within the page), the margins, and how tightly reference material is packed. None of them decorates the text column.
 
 ### 4.2 New work: choose a direction
 
-**Inherit before inventing.** Existing code or a design file with a coherent look is the authority: new sections, components and states join it, they never restart identity. A partial brand keeps what is confirmed; a redesign keeps the facts and swaps the look; only an empty project gets a new direction, made with the person. A new page inside an existing look keeps the system but still compares several structurally different layouts (five to seven, derived from content and task) before one is picked; "it is a pricing table" does not settle the layout.
+How much to invent depends on what already exists.
 
-**Deriving a new look**
-1. Write three sentences: the product's distinctive mechanism, the everyday scene of its audience, what this first surface has to prove.
-2. Rule out the obvious: what every competitor's page looks like, and the contrarian version of it. A literal take on the product's name or metaphor may take one slot.
-3. Collect seven candidates from the audience's own culture (objects, places, rituals, print, notation, signage, charts they read), each with a line on why it fits and a line on its look: background, key colours, letterforms, the single detail that identifies it. Draw from three or more material families.
-4. Grow the best into full directions (a reusable world plus a concrete first screen) and present a short list: your strongest, one real alternative, and the conventional category look done properly, which stays available but which you never push.
-5. Pin the winner down in the surface brief before any code: the idea and the cliché it rejects; the palette and component language; what a visitor should grasp, believe and do; the exact first screen and where its main action sits. Anything that still sounds like a mood is not a decision.
+| Situation | What to do |
+|---|---|
+| Existing code or design files with a coherent look | That look is the authority. New sections, components and states join it; nothing restarts the identity. |
+| A new page inside an established look | Keep the system, but still sketch five to seven layouts that differ in structure, derived from the content and the task, before picking one. "It is a pricing table" does not settle the layout. |
+| A partial brand (a logo, a colour, nothing more) | Keep what is confirmed; invent only the rest, and say which is which. |
+| A redesign | Keep the facts and what the product does; replace the look completely. |
+| An empty project | Find a new direction together with the person, as below. |
 
-**Colour strategy first.** Restrained (tinted neutrals, one accent), committed (a single saturated hue across a third or more of the page), full palette (three or four colours with named jobs), or drenched (the colour is the page). Persuade and Experience can go bold when the brief allows. Colour should fill regions, not sprinkle accents over grey.
+**Finding a direction (empty project or redesign)**
 
-**Calibration.** Machine-made interfaces keep converging on a few looks: cream paper, a high-contrast serif and a rust or signal-red accent; black with a single neon and glow; newsprint rules, slanted serif headlines and tiny spaced-out mono captions; flat bright colour with heavy black outlines and hard drop shadows. Fine when the brief asks; if the look was open and you landed there, or the category alone predicts it, push further. A cosy or literary subject does not justify cream and serif.
+- *Start from the product, not the category.* Write down three things: how the product actually works (its mechanism), the everyday setting of the people it is for, and what this first surface has to prove to them.
+- *Name the rut, then step out of it.* The rut is the page every competitor ships plus its predictable opposite. A literal reading of the product's name or metaphor may fill one candidate slot at most.
+- *Look where the audience lives.* Collect about seven candidate worlds from the audience's own culture: objects, places, rituals, printed matter, notation, signage, the charts and screens they already read. Two prompts help: picture the product as a thing you could hold, and picture its field fifty years ago, before screens. Draw from at least three kinds of material, and order the list by how strongly each one resonates. For Operate and Read surfaces, never take a candidate from a tool the audience operates; for Persuade and Experience, at most one.
+- *Describe each candidate concretely:* why it fits in one line, and how it looks in another (ground, key colours, letterforms, the one detail that makes it recognisable).
+- *Develop the best ones into full directions*, each a reusable world plus a concrete first screen. Show the person three: your strongest, one genuine alternative, and the category's conventional look done well. The conventional option stays available as their choice; you never steer toward it.
 
-**Building it**
-- The first screen argues the product's case by showing the mechanism working at real size. If a visitor could only retell a mood, it has not committed.
-- Sample data is design material: make it convincing and mark it as sample. Prices, customers, benchmarks and capabilities stay true.
-- Author the content. Gradients, glass, stock icon tiles or jagged clip shapes where an image or artifact should be mean the asset is missing.
-- One lead move. Everything else carries the material calmly; a second element shouting at the same size makes the page busy, not bold.
-- Vary density and scale down the page within one grammar, and end on a proper close.
-- Where the brief calls for photos, use real ones of the actual subject, one strong image over several weak ones, and confirm each URL loads.
+**Colour strategy comes before colours.**
+
+| Strategy | Means | Suits |
+|---|---|---|
+| Restrained | Neutrals tinted toward the world, one accent | Operate and Read; colour still has jobs to do |
+| Committed | One saturated hue across roughly 30 to 60% of the surface | Persuade, Experience |
+| Full palette | Three or four colours, each with a named role | Persuade, Experience, data-rich pages |
+| Drenched | The colour is the surface | Persuade, Experience, when the brief allows |
+
+Colour works at the scale of whole regions; accents sprinkled on grey do not count as a strategy. Choose light or dark from where the product is used, never by habit: a night-shift dispatcher and a gardener in full sun need different answers. Write that one sentence about the setting first.
+
+**Write the direction down before any code.** Put a short direction contract in the surface brief, about 150 words in six blocks:
+
+| Block | Answers |
+|---|---|
+| Thesis | The single idea that belongs to this page alone, and which category habit it turns down |
+| World | The palette and component language; recognisable with the content removed |
+| Story | What the visitor understands, then believes, then does |
+| First screen | The exact composition, scale and where the primary action sits |
+| Form | Which candidate world was chosen and why, or the brief's words that pinned it |
+| Finish | What "done" means: reviewed against §9 and §10, `DESIGN.md` written from the build, every image's source recorded |
+
+A block that would fit a candle shop and a bank equally ("warm, modern, trustworthy") is not a decision yet; rewrite it until it could only be this product. The contract is a working document: it never appears in shipped code, comments, hidden markup, data attributes, bundles, metadata or any file a browser receives.
+
+**Build what was decided, at full strength.**
+- *No stock parts.* Menus, buttons, fields and links are all restyled into the chosen world; one default library component left inside it breaks the spell. The first build lands fully committed. Later passes make it clearer and work better; they never water it down. Working unattended, the safe rendition is the known risk.
+- *The first screen is an argument.* Show the product's mechanism working, at the size it has in real life, not trapped in a standard hero box. Test it with a retelling: what would a visitor tell a friend the next day? "It felt premium" means nothing was decided.
+- *Author the material.* Pages that impress are made of well-made things: plausible entries and product names, cover art, thumbnails, surfaces with texture, sharp copy. Reaching for decoration (a gradient wash, frosted glass, an icon in a rounded square) usually means an asset is missing; make the asset.
+- *Illustrate in the world's own technique.* If the world is etched or inked, build pictures out of strokes, shade with cross-hatching and lay colour in as a see-through wash. Flat colour shapes with a hairline outline look like clip-art. One drawn subject per panel, and no home-made drawing engine.
+- *Use the medium.* When the idea is made of something browsers can really do (a live canvas, 3D, page transitions, generated motion), implement it; a still picture of the effect is a placeholder.
+- *Rhythm down the page.* Alternate busy and calm stretches, large and small, picture and text, all in one visual language, and finish with a closing section that resolves the page instead of just stopping.
+- *One lead move.* Everything else carries the material calmly. A second element shouting at the same volume makes the page noisy, not bold.
+- *Real photographs when the brief implies them.* Search for the subject's actual object, not the category. One decisive photo beats five average ones. Check every URL loads.
+
+**Truth versus demonstration.** Honesty limits what you claim, not what you may illustrate. On a fresh project, build the sample entries, names and charts the idea needs and make them good; mark them as samples wherever someone could believe them; give the person a replace-before-launch list. Never invented: what the product costs, who uses it, how fast it is, what it connects to, features it does not have. Missing demo data is a to-do item. Using "we have no real data" as the reason to fall back on a timid design is the timid reflex in disguise.
+
+**Calibration: the looks machines fall into.** Generated interfaces drift toward a handful of looks whatever the subject:
+- the off-white "paper" page with a sharp, contrasty serif and a brick or orange-red highlight;
+- the black page lit by a single electric colour with glowing borders;
+- the fake front page: hairlines everywhere, italic serif titles, wee mono tags with airy spacing;
+- poster pop: flat bright fills boxed in thick black lines, solid shadows, squeezed bold lettering.
+
+Each is fine when the brief asks for it. When the look was left open and you arrive at one anyway, or someone could predict your look from the category alone (or from the category and what it avoids), rework it. Related traps:
+- Warm, literary or children's subjects are no excuse for the cream-and-serif look; the bindings, threads, dust jackets and marbled papers of real books run through every strong colour.
+- "No gamification" or "no hype" in a brief removes those specific devices; it does not ask for a sleepy page. Words that describe the product's behaviour ("calm coaching") do not set the page's volume.
+- A world the brief pins is pinned in full; its gentlest, most predictable rendition is not the default.
+- Typeface reflexes for Persuade and Experience, alphabetically: Cormorant, Crimson, DM Sans, DM Serif, Fraunces, IBM Plex, Instrument Sans, Inter (as a display face), Lora, Newsreader, Outfit, Playfair Display, Plus Jakarta Sans, Space Grotesk, Space Mono, Syne. Picking one needs a reason only that face satisfies. Subject clichés (serif because it is about books, lettering because it is a shop, mono because it is technical) are exactly what the list is meant to break.
+
+### 4.3 Persuade and Experience: composing with a world
+
+When a selling or showcase page commits to a visual world (a shopfront, a ledger, a stage, a field notebook), these tests keep it a working page:
+
+1. **Build on the world; do not paint it.** The world can be the structure the page is made of: a shopfront whose windows are the sections, a ledger whose rows are the price list. A first screen rendered as one big poster with nothing to click illustrates the idea; it is not a website.
+2. **Cover enough ground.** Headlines should be in the world's lettering, and the large areas made of its stuff. A neutral template with one themed accent is the usual page wearing a badge. Not every region has to act out the theme; most simply sit in its material.
+3. **Every part still does its job.** Navigation set into a facade still reads as links; copy on a shutter is still text you can read; a button on a door plaque is plainly clickable; text stays legible against whatever is behind it; the spacing between sections stays even; nobody can miss the main button. When a first screen has turned into a poster, repair it in place: make its navigation, copy and button function where they are. Retreating to a standard layout tinted in the world's colour throws the idea away.
+4. **Check the skeleton with the colour turned off.** Text on one side, a product image on the other and logos underneath; or a centred headline above three cards: that is the stock page however it is themed, and the world has not shaped it yet.
+5. **Objects keep their real form.** If the page is a book, show one open book: two facing pages and a spine, at one size, from one viewpoint. Need more room? Use the object's other faces, or turn to the next spread further down the page. Do not duplicate the object or fold it in ways it cannot fold.
+6. **Alternatives go further, not cleaner.** Each extra option leans harder into the same world: more of the page built from it, a bigger or odder centrepiece, or a layout the category would not dare. A safer version is not an alternative.
+
+On a selling page the first screen has three jobs: make clear what is on offer and why it is worth having, put the main action within reach, and prove one thing competitors could not. "In reach" means the working thing itself (a route-and-date search for a rail company, a grid of open slots for a dentist, an add-to-basket control for a shop), not a link that leads to it.
 
 ## 5. Build playbook: structure, layout, conversion copy, build order
 
-Used for the **Persuade** mode (§4). A landing page differs from a homepage: the homepage juggles several intents, while a landing page serves exactly one. Hold the line with a single offer, a single audience and a single primary action. Finish the brief (§3) first, then the structure below, then the visual system (§6).
+This section serves **Persuade** surfaces (§4). Landing pages and homepages do different jobs. The homepage sends many kinds of visitor in many directions; the landing page is built around one offer, one audience and one action, and everything on it either moves that visitor toward the action or comes out. Settle the brief (§3) first, then the content below, then the look (§4.2, §6).
 
-### 5.1 Page structure
+### 5.1 What the page must contain
 
-Top of the page (all required):
-1. Headline: the outcome, aimed at the audience.
-2. Subheadline: how it works, with one concrete detail.
-3. Primary button: an action verb plus what the visitor receives.
-4. One proof signal: a logo row, a figure, or a short quote.
-5. Hero visual: a product screenshot or video, or one strong illustration.
+The list is about content, not layout. The order below is the usual reading order of the argument; the chosen direction decides how each part looks and where it sits.
 
-Middle (the argument):
-6. Problem and solution, in a single section.
-7. Three to five benefits, each phrased as an outcome.
-8. A three-step explanation of how it works.
-9. Social proof: testimonials or one case study.
+| Stage of the argument | Content | Notes |
+|---|---|---|
+| The promise (first screen) | Headline stating the outcome for this audience | Outcome, not category: "Close the books in two days", not "Accounting software" |
+| | Subheadline: how it works, with one concrete detail | One or two sentences |
+| | Primary button: verb plus what the visitor gets | See §5.4 |
+| | One piece of proof: a logo row, a figure or a short quote | Right next to the claim it supports |
+| | The product itself: screenshot, short video or one strong illustration | Working demo where possible (§4.3) |
+| The case (middle) | Problem and solution, together in one section | |
+| | Three to five benefits, each phrased as a result | |
+| | How it works, in three steps | |
+| | Testimonials or one case study | Real ones only (§6.8) |
+| The reassurance (end) | FAQ with the 6 to 12 questions people actually ask | Move it higher for expensive or unusual offers |
+| | Risk reducer: trial, easy cancellation, guarantee | |
+| | A closing button that repeats the first one exactly | |
 
-Bottom (remove doubt):
-10. An FAQ that answers the 6 to 12 questions people actually ask.
-11. Reduced risk: a trial, an easy exit, or a guarantee.
-12. A closing button identical to the one at the top.
+Optional: a **statement band**, one large-type section of two lines or more saying the core promise in the product's own voice (an animated version is in §6.7). Worth it on long pages; skip it on short ones.
 
-Optionally add a **statement band**: one large-type section, two lines or more, that states the core promise in the product's own voice. It earns its place when the page is long; skip it on short pages. (It is a `default`, not a requirement.)
+### 5.2 Pick a layout and give the reason
 
-### 5.2 Choose a layout and say why
+| Layout | Choose it when | Watch out for |
+|---|---|---|
+| Classic: hero then sections | One screenshot makes the product clear; most pages | Sliding into the stock skeleton (§4.3 test 4) |
+| Long-form story | The visitor has to be taught something or argued out of doubt | Losing the button; repeat it after each major section |
+| Minimal conversion page | The visitor already knows you (existing contacts) or the offer is tiny (a download, a waitlist) | Padding it with sections nobody needs |
+| Comparison page | People search for alternatives ("X vs Y", "best tool for ...") | Claims about competitors you cannot source |
 
-| Layout | Pick it when |
-|---|---|
-| Classic hero plus sections | A screenshot in the hero makes the product clear. The common case. |
-| Long-form story | The visitor must be taught something or talked out of skepticism. |
-| Minimal conversion page | Traffic is warm (existing contacts) or the offer is tiny (a download, a waitlist). |
-| Comparison page | People search for alternatives ("X versus Y", "best for ..."); pair it with search content. |
+### 5.3 Conversion: principle, the symptom when it is broken, the fix
 
-### 5.3 Conversion rules
-- **Continuity with the ad.** Someone arriving from a paid ad should recognise its wording, offer and look the moment the page loads.
-- **One obvious next step.** One primary button; never rival buttons above the fold.
-- **Benefit before feature.** A feature is what the product does; a benefit is what changes for the visitor.
-- **Concrete beats vague.** Replace "save time" with a number and a unit: "Cut weekly reporting from four hours to fifteen minutes."
-- **Lower the risk.** Offer at least one of: free trial, free tier, no card needed, cancel anytime, refund.
-- **Objections get their own section.** Move the FAQ higher when the offer is expensive or unusual. Place each proof next to the claim it backs.
+| Principle | Broken when | Fix |
+|---|---|---|
+| The page continues the ad | A visitor from a paid ad lands somewhere that does not echo the ad's words, offer or look | Mirror the ad's headline and visual cue in the first screen |
+| One next step | Two or more buttons compete in the first screen, or a visitor finishes reading and is unsure what to do | One primary button; everything else is visibly secondary |
+| Results before features | Benefits read as a feature list ("real-time sync, SSO, API") | Say what changes for the visitor, then name the feature that does it |
+| Numbers over adjectives | Vague verbs: "streamline", "optimise", "save time" | A figure with a unit: "Weekly reporting drops from four hours to fifteen minutes" |
+| Lower the risk of trying | Nothing near the button says what happens if it does not work out | Put a safety net beside the button: a trial period, a free plan, no card at signup, leave any time, or a refund |
+| Proof beside the claim | Testimonials and logos collected far below the promises they support | Put each piece of evidence next to its claim |
+| Objections answered | Hesitations are left for the visitor to resolve | An FAQ section; for expensive or unusual offers, move it up |
+| Reading works on phones | Long lines, tiny type or side-by-side blocks crushed on small screens | Design the phone layout as its own composition (§7 adapt) |
 
 ### 5.4 Copy patterns
-- Headline shapes that work: promise an outcome while removing a pain; name the category and who it is for; or commit to a result within a time limit.
-- Subheadline: one or two sentences saying what the product is and who it serves.
-- Button text: verb plus payoff ("Try it free", "Book a demo", "Download the checklist"). Never "Learn more" or "Submit".
-- Benefit bullet: a bold benefit, a dash, then the detail that proves it.
-- The copy rules in §6.1 and §6.8 apply to all of the above.
+
+- Headline shapes that tend to work: an outcome without the usual pain ("{Outcome} without {pain}"), the category for a named audience ("The {category} for {audience}"), a result within a time ("{Result} in {time}"). They are starting shapes; rewrite until the line could only belong to this product.
+- Subheadline: one or two sentences saying what the product is and who it is for.
+- Button text names the action and what it gets you ("Try it for 14 days", "See a live demo", "Download the template"). "Learn more" and "Submit" say neither.
+- Benefit bullet: the benefit in bold, a dash, then the detail that proves it.
+- §6.8 (content realism) applies to every line.
 
 ### 5.5 Build order
-Build one section at a time in this order: hero, benefits, how it works, proof, FAQ, closing button. Do not regenerate the whole page on each pass; section-by-section keeps changes reviewable and lets the person steer.
+
+Build and show one section at a time: hero, benefits, how it works, proof, FAQ, closing button. Regenerating the whole page on every pass hides what changed and takes steering away from the person.
 
 ### 5.6 Search and answer engines
-- Do not index pages made only for one ad campaign or for a short-lived offer (`noindex`, or a path crawlers skip).
-- Let search engines index lasting pages that answer what people actually search for. Give them a precise title and description, link them from the main navigation pages, and phrase the FAQ as real questions with short direct answers (plus FAQ structured data where it fits).
 
-### 5.7 Pitfalls
-Rival buttons in the first screen; abstract promises ("streamline", "optimize"); features listed without outcomes; evidence hidden far below the claim; small-screen layouts that hurt reading; a visitor left unsure what to do next.
+| Page type | Index it? | What to do |
+|---|---|---|
+| Made for one ad campaign or a short-lived offer | No | `noindex`, or a path crawlers skip |
+| Lasting page that answers something people search for | Yes | A precise title and description; links from the main navigation pages; FAQ written as real questions with short, direct answers, plus FAQ structured data where it fits |
 
-### 5.8 What to hand back before writing code
-When asked for a page from scratch, first return: (1) the section outline, (2) hero copy (headline, subheadline, button, proof line), (3) the benefit list, (4) the three steps, (5) the FAQ, (6) an index/noindex call, with title and description when indexed, (7) the chosen layout and the reason. Then build per §5.5.
+### 5.7 What to hand back before writing code
 
-### 5.9 Quick checklist
-- [ ] A single offer, audience and primary action; no competing buttons in the first screen.
-- [ ] Figures replace vague verbs; some form of risk reduction is present; each proof sits beside its claim.
-- [ ] A layout was chosen on purpose.
-- [ ] Every item in §6.10 (ship list) is covered.
+When asked for a page from scratch, first return seven things: the section outline; hero copy (headline, subheadline, button, proof line); the benefit list; the three steps; the FAQ; the index decision (with title and description if indexed); the chosen layout and why. Then build in the §5.5 order.
+
+### 5.8 Quick checklist
+
+- [ ] One offer, one audience, one primary action; nothing competing with it in the first screen.
+- [ ] Claims carry numbers; a safety net sits near the button; every piece of proof is next to what it proves.
+- [ ] Layout chosen deliberately, with the reason written down.
+- [ ] Every §6.10 ship-list item covered.
 
 ## 6. Visual system defaults: type, spacing, radius, color, surfaces, icons, motion, states
 
-Every visual value should come from a rule below instead of being invented on the spot. Two tags:
-- `[default]`: use it when the brief is silent. The brief may replace it (§2).
-- `[ban]`: a hard prohibition. Only an explicit instruction in the brief may lift it.
-
-Values are written for Tailwind-style utilities because that is the common case; translate them to the project's own system when it differs.
+Every visual value should trace back to a rule here or to the brief, never be made up on the spot. Values are written as Tailwind-style utilities because that is the common case; map them onto the project's own tokens when it has some. Unless marked `[ban]`, everything in this section is a `[default]` that the brief may replace (§2.1).
 
 ### 6.1 Type
 
-**Faces**
-- `[default]` Faces follow the mode (§4). Operate and Read: a system stack or a solid workhorse sans; with nothing specified, Geist, Manrope or Poppins, and Geist Mono for code and figures. Persuade and Experience: a face with a point of view, picked from the subject's world and self-hosted. There, Inter, Roboto, Arial, Open Sans, Helvetica and the usual generated picks (Space Grotesk, DM Sans, Plus Jakarta Sans, Outfit, Playfair Display, Fraunces) need a product-specific reason; "books want a serif" is not one.
-- `[default]` One family usually does the job. A second face needs a role only it can fill; monospace is for code, data and measurements, not a "technical" costume.
-- `[default]` No italic type anywhere in the interface.
-- `[default]` Cap weight at bold; never use 900 or "black".
+**Choosing faces, by mode**
 
-**Copy mechanics**
-- `[default]` Avoid hyphens inside running text, headings and labels; rephrase instead.
-- `[default]` No stranded single word on the last line: balanced wrapping for headings, pretty wrapping for paragraphs (`text-wrap: balance`, `text-wrap: pretty`).
-
-**Scale.** `[default]` Every font size lands on a step of the standard utility scale. Arbitrary values (`text-[19px]`, `22px`, `1.4rem`) are snapped to the nearest step below, together with that step's line height. Adjust tracking and leading only inside what the matched step already provides.
-
-| Step | Size | Line height |
+| Mode | Default choice | Needs a reason |
 |---|---|---|
-| xs | 12 | 16 |
-| sm | 14 | 20 |
-| base | 16 | 24 |
-| lg | 18 | 28 |
-| xl | 20 | 28 |
-| 2xl | 24 | 32 |
-| 3xl | 30 | 36 |
-| 4xl | 36 | 40 |
-| 5xl | 48 | 48 |
-| 6xl | 60 | 60 |
-| 7xl | 72 | 72 |
-| 8xl | 96 | 96 |
-| 9xl | 128 | 128 |
+| Operate, Read | The system stack or a sturdy workhorse sans. With nothing else specified: Geist, Manrope or Poppins for text, Geist Mono for code and figures | Any display face in labels, buttons or data |
+| Persuade, Experience | A face with a point of view, chosen from the subject's world and self-hosted | Inter, Roboto, Arial, Open Sans, Helvetica, and the reflex list in §4.2 |
 
-**Named text styles.** `[default]` All text uses a named style, never a loose size-plus-weight pair. Define each once as a token or class (kebab case, for instance `heading-2`, `body-5`, `button-sm`, `caption-3`).
+- One family usually covers everything. A second face must do a job the first cannot; monospace is for code, data and measurements.
+- `[default]` No italics in interface text.
+- `[default]` Weights stop at bold (700). No 800 or 900.
+- `[default]` No hyphenation in running text, headings or labels; rewrite the line instead.
+- `[default]` Headings: `text-wrap: balance`. Paragraphs: `text-wrap: pretty`. Both stop one word sitting alone on the last line; `pretty` does that without evening out the other lines. Manual breaks go between phrases, never inside one, and a ragged edge is fine if each line is a complete thought.
+- `[default]` Running text: 65 to 75 characters per line is the target; 45 to 75 is the acceptable range for narrow columns and cards. Body text 16px or more.
+- `[default]` Tracking: never tighter than -0.04em; -0.02em to -0.03em is the comfortable range for large type. Pale type on a dark ground looks thinner and tighter than it is, so give it a touch more weight, letter-spacing and line height.
+- `[default]` Numbers that line up in columns use tabular figures. Load only the weights you use, and give the fallback font matched metrics (`size-adjust`) so the page does not jump when the web font arrives.
+- `[default]` Mark a new paragraph one way only: a gap or an indent.
+- `[default]` To centre a button label or icon caption by eye rather than by box, trim its text box to cap height and baseline (CSS `text-box`).
 
-| Group | Used for | Steps (large to small) | Weights |
-|---|---|---|---|
-| Heading 1 to 6 | page and section headings; Heading 1 is the hero | 6xl, 5xl, 4xl, 3xl, 2xl, xl | semibold |
-| Title 1 to 5 | card titles, list titles, lead-in labels, nav items | xl, lg, base, sm, xs | medium |
-| Body 1 to 6 | running text | base (1 to 3), sm (4 to 6) | semibold, medium, regular within each size |
-| Button | text inside buttons only: lg, md, sm, xsm | lg, base, sm, xs | semibold |
-| Caption 1 to 5 | metadata, helper text, badges, timestamps, fine print | sm (1, 2), xs (3 to 5) | strongest to regular within each size |
+**Scale and named styles.** `[default]` Text never gets an ad-hoc size and weight pair. It gets a named style, declared once as a kebab-case token or class such as `heading-2` or `caption-3`. Each style sits on one step of the utility scale and takes that step's line height. Off-scale sizes round down: 19px becomes 18px (lg) and 1.4rem (22.4px) becomes 20px (xl), each with its step's line height. Fine-tune tracking and leading only inside that step.
 
-When a project needs another style, extend its group with the next number and derive it from a scale step; do not coin a new family name. Standard buttons take Button-md; compact header buttons take Button-sm.
+| Step | Size / line height (px) | Named styles on this step |
+|---|---|---|
+| xs | 12 / 16 | Title 5, Button xsm, Caption 3 to 5 |
+| sm | 14 / 20 | Title 4, Body 4 to 6, Button sm, Caption 1 and 2 |
+| base | 16 / 24 | Title 3, Body 1 to 3, Button md |
+| lg | 18 / 28 | Title 2, Button lg |
+| xl | 20 / 28 | Heading 6, Title 1 |
+| 2xl | 24 / 32 | Heading 5 |
+| 3xl | 30 / 36 | Heading 4 |
+| 4xl | 36 / 40 | Heading 3 |
+| 5xl | 48 / 48 | Heading 2 |
+| 6xl | 60 / 60 | Heading 1 (the hero headline) |
+| 7xl | 72 / 72 | Display only |
+| 8xl | 96 / 96 | Display only. **The ceiling for display text (96px = 6rem).** |
+| 9xl | 128 / 128 | Outside the default range; only when the brief asks for one oversized word or mark |
+
+| Group | Used for | Weight |
+|---|---|---|
+| Heading 1 to 6 | page and section headings | semibold |
+| Title 1 to 5 | names of cards and lists, lead-ins, navigation | medium |
+| Body 1 to 6 | running text | 1 and 4 semibold, 2 and 5 medium, 3 and 6 regular |
+| Button xsm to lg | text inside buttons, nowhere else (standard: md; compact header: sm) | semibold |
+| Caption 1 to 5 | small supporting text: dates, hints, badges, legal lines | heaviest first within each size, down to regular |
+
+Need another style? Add the next number to an existing group on an existing step; do not invent a new group. Name type tokens by role (`heading-2`), not by look (`big-bold`).
+
+**Contrast** (WCAG AA): body text and placeholders 4.5:1 or more. Text counts as large from 24px, or from roughly 18.7px when bold; large text, controls, icons and focus rings need 3:1. On a coloured panel, quieter text is a deeper or paler version of the panel's own hue; grey looks dirty there.
 
 ### 6.2 Spacing
 
-`[default]` Allowed spacing values, in px: zero; then 2 and 4; 8 and 12; 16, 24 and 32; 40 and 48; and finally 64, 80 and 96. Nothing in between, nothing larger. Name them as tokens (for example spacing-75 for 8, spacing-300 for 24).
+`[default]` Only these values; nothing in between and nothing above 96.
 
-`[default]` Main buttons: 8 vertical, 12 horizontal padding.
+| Token | px | Token | px |
+|---|---|---|---|
+| spacing-0 | 0 | spacing-400 | 32 |
+| spacing-25 | 2 | spacing-500 | 40 |
+| spacing-50 | 4 | spacing-600 | 48 |
+| spacing-75 | 8 | spacing-700 | 64 |
+| spacing-100 | 12 | spacing-800 | 80 |
+| spacing-200 | 16 | spacing-900 | 96 |
+| spacing-300 | 24 | | |
+
+- Main buttons: 8 vertical by 12 horizontal padding.
+- Rhythm: spacing tells people what belongs together. Keep related items close and put clear distance between groups; a heading sits nearer the content it introduces than the content above it. Use `gap` for siblings rather than margins on each child.
 
 ### 6.3 Corner radius
 
-`[default]` Use the framework's standard radius steps only.
+- `[default]` Only the framework's radius steps.
+- `[default]` **Nested shapes.** `inner = outer − gap`, applied whenever the gap between the two edges is below 32px. A result of 2 or less means the inner shape stays square. Worked case: outer 16, gap 8, inner 8 (`rounded-2xl` around `rounded-lg`).
+- `[default]` Cards around 12 to 16px; full pills only for small controls (§2.3).
 
-`[default]` **Nested shapes.** If a rounded shape lives inside another one with less than 32px between their edges, subtract that gap from the outer radius to get the inner radius. Apply it only if the result is above 2; at or below 2 leave the inner shape square. Example: an outer 16px card with 8px padding gives an inner 8px radius.
+### 6.4 Surfaces, borders and colour roles
 
-### 6.4 Borders, backgrounds, dark surfaces
-
-- `[default]` A card's border wraps the whole card or is omitted; avoid borders on one side only.
-- `[default]` Backgrounds are flat colors, with no gradient fills.
-- `[default]` Dark theme surfaces come from this set only: `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`.
+- `[default]` A card's border goes all the way round or not at all; never on one side only (§2.3).
+- `[default]` Background fills are flat colours; no gradient backgrounds.
+- `[default]` Elevation is declared once per element: a border or a shadow, not both. Shadows have an offset and a soft blur.
+- `[default]` Dark surfaces come from this set: `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`. Dark mode is designed, not computed by inverting the light theme.
+- `[default]` Colours are defined by role (surfaces, text levels, action, focus and selection, borders, the four status colours, chart series), not by swatch. Build new palettes in OKLCH and lower the chroma as lightness approaches either end. The action colour is never used for decoration, and colour is never the only signal.
+- `[default]` Nothing keeps the browser's stock styling by accident: selected text, the text cursor, scrollbars, focus outlines and link underlines are all coloured from the palette.
 
 ### 6.5 Hero
 
-- `[default]` Heading and subheading each stop at 680px wide.
-- `[default]` Break headline lines where the thought breaks, never in the middle of a phrase.
-- `[default]` No gradient text (§2); weight and size carry emphasis. Only when the brief explicitly asks for it may the hero headline, and nothing else, take a soft left-to-right fade (white to `#9B9B9B` on dark, black to `#666666` on light).
+- `[default]` Headline and subheadline are each at most 680px wide.
+- `[default]` Lines break where the thought breaks, never inside a phrase.
+- `[default]` No gradient text (§2.3). **Unlock:** only when the brief explicitly asks for it, the hero headline (and nothing else) may take a soft left-to-right fade: white to `#9B9B9B` on dark, black to `#666666` on light.
 
 ### 6.6 Icons
 
-`[default]` Draw from Phosphor, Solar or Iconamoon. Avoid Material Icons and Material Symbols. Do not mix families.
+`[default]` Use Phosphor, Solar or Iconamoon, one family per project. Not Material Icons or Material Symbols. No emoji or Unicode symbols as icons (§2.3).
 
 ### 6.7 Motion
 
-- `[default]` Motion decelerates into place with some weight; the browser's stock `ease`, `linear` and `ease-in-out` curves are out, and so are bounce and elastic by reflex. Base curve: cubic Bézier with control points (0.22, 1) and (0.36, 1).
-- `[default]` Timing grows with distance and consequence: 100–150ms to acknowledge a press, 200–300ms for hover and routine state changes (Operate surfaces stay within 150–250ms), around 500ms for layout, position and overlays, 600–800ms only for one authored entrance. Exits are quicker than entrances.
-- `[default]` Routine movement uses `transform` and `opacity`. The focal moment may also use blur, clip-path, masks or shadow when it stays smooth on a mid-range phone. Layout properties (`top`, `left`, `width`, `height`, margins) are not animated directly; use transforms or FLIP.
-- `[default]` One authored moment per page beats the same rise-and-fade on every section, which reads as a template. Where a section does reveal: about 32px of travel, 600–800ms, once only.
-- `[default]` Hover effects move a child, never the hovered box, so the pointer keeps its target at the edges.
-- `[default]` Content is visible without JavaScript; a failed script must not leave sections hidden. Looping motion stops when offscreen; no sound without consent.
-- `[ban]` Ignoring `prefers-reduced-motion`. Under it, drop the travel and keep a short fade plus any colour or state change that carries meaning.
-- `[ban]` Doing work on every scroll event. Use `IntersectionObserver` (or `whileInView` in Framer Motion); a scroll listener that cannot be avoided is throttled with `requestAnimationFrame`.
+**Timing grows with distance and consequence.**
+
+| What moves | Duration | Notes |
+|---|---|---|
+| Acknowledging a press | 100 to 150ms | |
+| Hover, colour and routine state changes | 200 to 300ms | Operate surfaces stay within 150 to 250ms overall |
+| Layout, position, overlays | about 500ms | Tailwind: `duration-500` plus the base-curve class below |
+| One authored entrance | 600 to 800ms | Once per page |
+| Exits | shorter than the matching entrance | |
+
+- `[default]` Base curve: a cubic Bézier through control points (0.22, 1) and (0.36, 1), written `cubic-bezier(.22, 1, .36, 1)` in CSS or `ease-[cubic-bezier(.22,1,.36,1)]` as a Tailwind class. It decelerates into place. Not the browser's `ease`, `linear` or `ease-in-out`, and no bounce or elastic by reflex.
+- `[default]` Routine movement animates `transform` and `opacity`. The page's one focal moment may also use blur, `clip-path`, masks or shadow if it stays smooth on a mid-range phone. Do not tween properties that force layout (position offsets, sizes, margins); move things with transforms or FLIP.
+- `[default]` One authored moment per page instead of the same rise-and-fade on every section. Where a section does reveal: about 32px of travel, 600 to 800ms, once.
+- `[default]` **Hover and press.** On hover, change colour or background, or move a child element (an arrow, an icon); the hovered box itself stays put, so the pointer never loses its target at the edges. On press (active state), the pressed control itself may shrink slightly (`scale(0.98)`) or sink 1px, because the pointer is already inside it.
+- `[default]` Content is visible without JavaScript; a failed script never leaves a section hidden. Loops pause offscreen. No sound unless the person turned it on.
+- `[ban]` Ignoring `prefers-reduced-motion`. Under it, motion becomes fewer and gentler, not none: drop the travel, keep short fades and every colour or state change that carries meaning. A global rule that sets every duration to near zero also kills useful feedback; prefer targeted fallbacks.
+- `[ban]` Doing work on every scroll event. Use `IntersectionObserver` (or `whileInView` in Framer Motion); a scroll handler that cannot be avoided is throttled with `requestAnimationFrame`.
+
+**Recipe: statement band reveal** (optional `[default]`; use only when §5.1's statement band is on the page)
+- Copy: the core promise in the product's voice, at least two lines. Type: Heading 1, 2 or 3 depending on length, capped at the hero width (§6.5) with meaningful breaks.
+- Each word begins dimmed to roughly a quarter to a third of full text strength.
+- As the band scrolls through a trigger line, words switch to full colour one by one in reading order, each on the base curve, never as one block and never on a linear fade.
+- Drive it with an observer on each word, or with one scroll handler throttled to animation frames.
+- With reduced motion on, skip the effect and render the band fully coloured.
 
 **Navigation**
-- `[default]` The bar is compact, centred, only as wide as its content, and hovers a little below the top edge. A see-through, blurred backing lets the page show through faintly. Spacing per §6.2, radius per §6.3.
-- `[default]` Toggling the menu, the icon changes shape smoothly between its two states on the base curve rather than being replaced.
-- `[default]` On phones the opened menu covers the full height on the base surface (mostly opaque, heavily blurred) instead of dropping a small list.
-- `[default]` Menu links arrive in reading order, each lifting 24px as it fades in, 60ms apart, all done within 400ms.
+- `[default]` The bar is a small floating pill: centred, hugging its links, a little below the top edge, with a translucent blurred backing that lets content show through faintly. Spacing per §6.2, radius per §6.3.
+- `[default]` The menu icon morphs between its open and closed shapes on the base curve rather than swapping.
+- `[default]` On phones the open menu fills the screen height on the base surface (mostly opaque, strongly blurred) instead of dropping a short list.
+- `[default]` Menu links stagger in from top to bottom, 60ms apart, each fading in as it rises 24px; the last has landed by 400ms.
 
 ### 6.8 Content realism
 
-- `[ban]` Made-up evidence. For a real product, prices, guarantees, statistics, customer numbers, quotes and logos are supplied or sourced; a gap gets a visibly marked slot (`{{price}}`, `{{testimonial}}`).
-- `[ban]` Shipping filler copy (lorem ipsum, "headline goes here"). The page carries the product's real words.
-- `[default]` Only in obviously fictional demos: people get believable full names from the right region, each with their own photo; companies get names that sound like the industry, not like a startup generator.
-- `[default]` Sample figures should look real: prices that resemble real pricing, metrics with a decimal or an odd last digit, dates that vary down a list.
-- `[default]` Avoid filler language such as "world class", "supercharge", "harness the power", "effortless", "revolutionize", "cutting edge", "next level" or "transform your workflow". Say plainly what the product does.
+| | Real product | Obviously fictional demo |
+|---|---|---|
+| Prices, guarantees, statistics, customer counts, quotes, logos | `[ban]` Only supplied or sourced facts. A gap becomes a visibly marked slot: `{{price}}`, `{{testimonial}}` | Invented, plausible, labelled as sample (§4.2) |
+| People | Real, with permission | Believable full names from the right region, each with their own photo |
+| Companies | Real customers only | Names that fit the industry, not a startup-name generator |
+| Figures | Real | Make them look measured, not round: $49 and $129 rather than $50 and $100, 12.4% rather than 10%, dates that differ row to row |
+| Copy | `[ban]` No lorem ipsum or "headline goes here" in shipped work; the product's own words | Written for the demo's subject, never filler |
+
+Applies to both:
+- `[default]` Drop filler language: "world class", "supercharge", "harness the power", "effortless", "revolutionize", "cutting edge", "next level", "transform your workflow". Say what the product does.
 - `[default]` Sentence case for headings and buttons.
-- `[default]` System messages are calm and specific, with no exclamation marks and no cute interjections. Confirmation: "Invoice sent to Dana". Error: what failed plus what to do ("Upload failed. The file exceeds the 20 MB limit.").
+- `[default]` System messages are calm and exact, with no exclamation marks or cute interjections. A confirmation names what happened ("Invoice sent to Dana"); an error names what failed and what to do ("Upload failed. The file is over the 20 MB limit.").
 
 ### 6.9 States
 
-Each interactive control needs all of these states:
-- Hover: a background shift, slight scale, or small translation.
-- Active: `scale(0.98)` or a 1px downward shift, for tactile feedback.
-- Focus: `[ban]` removing or hiding the visible focus indicator. Keyboard users need it.
-- Loading: `[default]` skeletons shaped like the real layout, not spinners.
-- Empty: `[default]` a composed first-use view, never a blank panel.
-- Error: `[default]` inline and specific. `[ban]` `window.alert()` for errors.
-- `[ban]` Dead links. A control that points at `#` is either wired up or visibly disabled. The current page is marked in navigation.
+| State | Requirement |
+|---|---|
+| Hover | Colour, background or child movement (§6.7); the box itself stays still |
+| Active (pressed) | `scale(0.98)` or a 1px downward shift of the pressed control |
+| Focus | `[ban]` Removing or hiding the visible focus indicator |
+| Disabled | Visibly inactive, with the reason available where it is not obvious |
+| Loading | `[default]` Skeletons shaped like the real layout, not spinners |
+| Empty | `[default]` A composed first-use view: what will appear here, why it helps, and the first action or a template. Never a blank panel |
+| Error | `[default]` Inline and specific. `[ban]` `window.alert()` |
+| Success | Confirmed in words, close to where the action happened |
+| Links | `[ban]` Dead links. A control pointing at `#` is either wired up or visibly disabled. The current page is marked in navigation |
 
 ### 6.10 Ship list
 
-Gaps here make a page feel unfinished. Confirm each: footer links to the privacy policy and terms; a 404 page in the brand's style; form validation in the browser for required fields and email format; a favicon; consent or cookie handling where the law asks for it; a skip link that lets keyboard users jump past the navigation; a page title, meta description, `og:image` and other share tags; alt text for every image that carries meaning; landmark elements such as nav, main, article, aside and section; a route back from every page; and a pass at 390px wide with no sideways scrolling, labels contained inside their buttons, and the primary action visible without scrolling.
+A page missing these feels unfinished. Confirm each before calling it done.
+
+| Area | Item |
+|---|---|
+| Legal | Footer links to privacy policy and terms; consent or cookie handling where the law requires it |
+| Recovery | A 404 page in the brand's style; a way back from every page |
+| Forms | Browser validation for required fields and email format |
+| Sharing and search | Favicon; page title, meta description, `og:image` and the other share tags |
+| Access | Skip link past the navigation; alt text on every image that carries meaning; landmarks (`nav`, `main`, `article`, `aside`, `section`) |
+| Phone | Test at 390px: the page never scrolls horizontally, every label fits its button, and the main button is on screen at load |
 
 ### 6.11 Quick checklist
-- [ ] Type: faces per mode, no gradient text, no italics, no 900 weight, every size on the scale, every text element a named style.
-- [ ] Spacing only from §6.2; nested radii follow §6.3; no one-sided card borders or background gradients.
-- [ ] Hero text capped at 680px with meaningful breaks; icons from one approved family.
-- [ ] Motion uses the base curve, animates transform and opacity only, and respects reduced motion; no unthrottled scroll work.
-- [ ] No invented facts, no placeholder text, no filler words; states and ship list complete; 390px check done.
+
+- [ ] Type: faces fit the mode; no gradient text unless the brief unlocked the hero fade (§6.5); no italics; nothing above bold; display text at most 8xl; no off-scale sizes and no unnamed text styles.
+- [ ] Spacing only from §6.2; nested radii per §6.3; no one-sided borders, gradient backgrounds or doubled elevation.
+- [ ] Hero text at most 680px with meaningful breaks; one approved icon family.
+- [ ] Motion on the base curve; routine movement on transform and opacity; hover never moves the hovered box; reduced motion handled; no unthrottled scroll work.
+- [ ] No invented facts, placeholder copy or filler words; all §6.9 states present; ship list done; 390px check done.
 
 ## 7. Refine moves
 
-For improving what exists. Every move shares four rules: change only the named target (a colour, font, radius or shadow the system lacks needs a question first); work inside the current look, and if the underlying idea is the problem, recommend a redesign (§4.2) openly; name the problem with evidence (file, selector, measured value) before editing, and change factual copy only with approval; finish with **polish** and the §10 checks.
+For improving something that already exists. Start from the symptom, pick one move, and stay inside it.
 
-**bolder** (a part reads flat). The section usually skips moves its neighbours already make. Raise it to the system's own strongest level (display type at full strength, the signature motif, a density shift so it reads as a peak), make one decisive move, and settle everything around it; when everything is turned up, nothing leads. Strip the words out: the structure alone should still say what matters. More effects is not bolder.
+| Symptom | Move |
+|---|---|
+| A part reads flat or forgettable | bolder |
+| Too loud, too busy with colour or effects | quieter |
+| Too much on screen | distill |
+| Finished, but small things are off | polish (always the last move) |
+| Breaks with real-world data, slow networks or other languages | harden |
+| Words confuse people | clarify |
+| Wrong on phones, tablets, wide screens or touch | adapt |
+| First run is empty or bewildering | onboard |
+| The type feels off | typeset |
+| Flat, grey, or colour without logic | colorize |
+| Hierarchy or spacing is wrong | layout |
+| Changes happen without explanation | animate |
+| Correct but lifeless | delight |
+| Wants one spectacular technical moment | overdrive |
+| Slow | optimize |
 
-**quieter** (too loud). Lower saturation to roughly 70–85%, fewer colours, lighter weights (900 to 600, 700 to 500), smaller jumps in scale, more space, thinner or fewer borders, no glows or stacked shadows, motion travel of 10–20px. Keep a point of view and a few anchors; grey on white over identical cards is generic, not quiet. Secondary text on colour uses a darker shade of that colour.
+**Rules shared by every move**
+- *Scope is fixed.* Change the named target only. A new colour, face, radius or shadow that the system does not already have needs the person's agreement first.
+- *Evidence before edits.* Name the problem with something checkable (file, selector, measured value, screenshot) before touching it.
+- *Inside the current look.* If the real problem is the idea underneath, say so and recommend a redesign (§4.2) instead of polishing a look that should be replaced.
+- *Facts stay.* Rewriting factual copy needs approval (§2.2).
+- *Finish* with polish and the §10 checks.
 
-**distill** (cluttered). Find the one goal. One primary action, one or two secondary, the rest tucked away; no repeated information. One or two brand colours plus neutrals and semantic colours, one family, three or four sizes, two or three weights. Spacing instead of cards, never a card in a card. Shorter copy in active voice. Record what moved where; keep what people need to decide and every accessible name.
+### 7.1 Making it stronger or calmer
 
-**polish** (final pass). Sort each inconsistency: missing token, one-off that a shared component should replace, mismatch with similar areas, or local defect, and fix it at the narrowest correct level. Order: broken tasks and misleading state, missing states, flow and system drift, visual and motion detail, code cleanup. Cover the whole path; polish never hides a redesign.
+**bolder.** Usually the weak section is skipping the moves its neighbours make. Find the system's own loudest register (display type at full size, the signature motif, a change of density) and use it here once, decisively; then calm everything near it, because when everything is turned up, nothing leads. Check the result with the words removed: the shapes alone should still say what matters. More effects is not bolder.
+- *Done when* the section reads as a peak of the page in a squint test, using only tokens the system already had.
 
-**harden** (works only with ideal data). Try long and one-character text, emoji, accents, right-to-left and CJK scripts, huge numbers, a thousand rows and none; offline, slow and timed-out requests, 4xx and 5xx answers, permission errors, rate limits, double submits; translations a third longer, local dates, numbers, currencies and plurals. Clamp on purpose, give flex and grid children `min-width: 0`, use logical properties, whole translatable strings, server-side validation, phone inputs at 16px (iOS zooms smaller ones).
+**quieter.** Pull saturation down to roughly 70 to 85% of where it was, use fewer colours, step weights down (900 becomes 600, 700 becomes 500), shrink the jumps between sizes, add space, thin or remove borders, drop glows and stacked shadows, and shorten motion travel to 10 to 20px with a gentle ease-out. Keep the accent to roughly a tenth of the surface. Quiet is not grey: tint the neutrals, keep a few strong anchors and a point of view. A white page of grey type and matching tiles is not calm, just anonymous. On Persuade pages quieter means confident restraint; on Operate screens it means less visual noise per task.
+- *Done when* the page has one clear lead and nothing competes with it, and it still could not belong to another product.
 
-**clarify** (confusing words). Per state: the one fact needed now, the next action, context that changes the decision, the tone. Labels name the outcome as verb plus object. Destructive actions name object and consequence, prefer undo over a confirm dialog, and the confirm button repeats the action ("Delete project"), never "OK". Placeholders are examples, not labels. Errors: what failed, why if known, the way out; no raw codes, no jokes about money, privacy or lost work. Empty states distinguish first use, no results, filtered out, no access and failure. One term per concept.
+**distill.** Name the one goal of the screen. Keep one primary action and one or two secondary ones; move the rest behind a menu or a later step (progressive disclosure). Remove repeated information. Narrow the palette to one or two brand colours plus neutrals and status colours, one family, three or four sizes, two or three weights. Use spacing instead of boxes, and never nest a card in a card. Shorten copy and put it in the active voice. Keep everything people need to decide, and every accessible name.
+- *Avoid:* hiding things people use daily; mystery passed off as minimalism; removing labels that only seemed redundant.
+- *Done when* you can list what was removed or moved and where it went; good ideas that do not serve the goal were declined, not crammed in.
 
-**adapt** (other screens and inputs). Restructure instead of shrinking. Phones: one column, key content first, drawer or bottom navigation, targets of 44px or more, nothing hover-only. Tablets: list plus detail. Desktop: use the width up to a max, add shortcuts and fuller tables. Breakpoints where the content breaks, container queries for reused components, `pointer` and `hover` media queries for input, safe-area insets, `srcset` with `sizes`. Never drop core functions on small screens.
+### 7.2 Finishing and resilience
 
-**onboard** (first run, empty states). Get people to a first real success fast rather than touring every feature. Teach inside the real product, let experts skip, introduce features when first needed, ask the minimum at signup and say why. Tours: three to seven steps, skippable, replayable. Empty states say what will appear, why it helps, and offer the first action or a template.
+**polish.** First make sure a system exists (tokens, shared components); polishing without one only moves the drift around. Then classify each inconsistency, because the class decides where the fix goes:
 
-**typeset** (type feels off). Map roles (heading, body, label, metadata, data) and separate them with size, weight, spacing and tone together. Body 16px or more, 45–75 characters per line, leading tuned to face and width. Light-on-dark text wants a bit more leading, tracking and weight. Tabular figures for aligned numbers; load only weights in use, with metric-matched fallbacks; hand breaks only between phrases.
+| Kind | Fix at |
+|---|---|
+| A value that should be a token but is hard-coded | the token |
+| A one-off that a shared component should replace | the component |
+| Similar areas that disagree with each other | whichever is wrong, after deciding which is right |
+| A plain local mistake | the spot itself |
 
-**colorize** (flat or grey). Roles, not swatches: surfaces, text levels, action, focus and selection, borders, the four semantic states, data series. OKLCH for new palettes, chroma reduced near white and black. The strongest colour owns a region; the action colour stays off decoration. Never colour alone as a signal. Design dark mode, don't invert it.
+Work in this order: broken tasks and misleading states first; then missing states; then inconsistent flows and system drift; then visual and motion detail; code tidying last. Check the entire journey, not only the screen in the request, and do it three times: pointer, keyboard, finger. A detector's report is evidence, not proof. Polish never smuggles in a redesign.
 
-**layout** (hierarchy or spacing wrong). Squint: blurred, the page should still show primary, secondary and groups in order. Proximity before boxes; tight against generous gaps on a 4-based scale; `gap` for siblings. Repeated cards or columns must be truly equal in kind. DOM and focus order follow the visual order.
+**harden.** Assume the data is hostile and the network is bad. Try:
 
-**animate** (motion needed). Find the job: confirm an action, explain a change of state or place, keep continuity, point at what matters. Plan the focal moment, continuity, feedback and cost before code; a generic fade-and-rise is not a plan. Stagger only real lists, capped. CSS for simple states, Web Animations or the project's library for interruptible sequences, View Transitions for continuity. Timing: §6.7.
+| Category | Inputs to try |
+|---|---|
+| Text | one character, very long strings, emoji, accented letters, right-to-left text (Arabic, Hebrew, including joined Arabic letterforms), Chinese, Japanese and Korean |
+| Numbers and lists | zero items, one item, thousands of rows, very large numbers |
+| Network | offline, slow, timed out, 4xx and 5xx answers, permission errors, rate limits |
+| People | double submits, two people editing at once, an interrupted swipe or drag, a refresh in the middle of a flow |
+| Locale | translations about 30% longer than English, local formats for dates, numbers, currencies and plural forms |
+| Display | Windows high-contrast mode, 200% zoom |
 
-**delight** (character needed). One sentence: what should people feel, and why does it belong to this product? Spend it on effort worth acknowledging, an informative wait, a first use, a recovery, scaled to frequency and stakes. Never delay the task, fake progress, play unrequested sound or joke about a loss.
+Common fixes: clamp text on purpose (and show the full value somewhere); give flex and grid children `min-width: 0`; use logical properties (`margin-inline-start`) so right-to-left layouts flip; keep whole sentences as single translatable strings; validate on the server too; debounce rapid input; set `touch-action` on custom gestures; clean up listeners and timers so long sessions do not leak memory; give phone text inputs 16px type, because iOS zooms into anything smaller.
 
-**overdrive** (push technical limits). Propose before building; this move misfires most. Marketing: sensory (shaders, scroll-linked scenes). Product UI: felt (a dialog growing from its button, huge tables scrolling smoothly). One per page, fine without it, 60fps on a mid-range phone, heavy work started near the viewport and paused offscreen. If removing it changes nothing, remove it.
+### 7.3 Words, screens and first use
 
-**optimize** (slow). Measure, then fix the real bottleneck. Targets: LCP under 2.5s, INP under 200ms, CLS under 0.1. Usual fixes: right-sized images, lazy loading, split JavaScript, subset fonts, reserved media space, virtualised long lists.
+**clarify.** For every state, a message answers four things in this order of importance: the one fact the person needs now, the action they can take next, any context that would change that decision, and a tone that fits the moment.
+- Labels say what happens, as verb plus object ("Export invoices").
+- Destructive actions name the object and the consequence; offer undo where you can instead of a confirmation dialog; the confirming button repeats the action ("Delete project"), never "OK".
+- Placeholders show an example value; they never replace the label.
+- Errors say what went wrong, why if known, and the way out. No raw error codes. No jokes when money, privacy or work is at stake.
+- "Nothing here" has several causes, and each needs its own message: the person is new, the search matched nothing, the filters hide everything, they lack access, or loading failed.
+- One term per concept across the product; a short glossary helps when the domain has jargon.
+- Help text goes next to the field it explains. Images get alt text that says what they show and why; icon-only buttons get accessible names. Never show progress that is not real.
+- *Done when* the screen makes sense when read aloud, and still works at 200% zoom.
+
+**adapt.** Recompose for each context instead of shrinking one layout.
+
+| Context | Approach |
+|---|---|
+| Phone | one column; the key content first; drawer or bottom navigation; touch targets 44px or more; nothing that only works on hover; main actions within thumb reach |
+| Tablet | list beside detail |
+| Desktop | use the width up to a maximum; add shortcuts and fuller tables |
+| Landscape phone, print, email | check them separately; each has its own constraints |
+
+Breakpoints go where the content breaks, not at device widths. Reused components respond to their container (container queries). Input type is detected with the `pointer` and `hover` media queries; safe-area insets respect notches. Responsive images use `srcset` with `sizes`; remember that `display: none` still downloads what it hides. Emulators are a start; real devices settle it. Never remove a core function on small screens.
+
+**onboard.** The goal is a first real success, quickly, not a tour of every feature. Show rather than tell; teach inside the real product; let experts skip; introduce a feature at the moment it is first useful; ask for the minimum at signup and say why each field is needed. Tours, when used, run three to seven steps, can be skipped and can be replayed. Tooltips point at one thing each; announcements of new features appear once, where the feature is. An empty state follows §6.9: what will appear, why it is useful, how to start, a visual, and where to get help.
+
+### 7.4 Type, colour, space and motion
+
+**typeset.** Most type problems are role problems: a label and a timestamp that look identical, a heading that differs from body text only by size. Give every role its own mix of size, weight, spacing and colour, so two of the four always differ. The mechanical values are in §6.1; leading is the last thing to tune, per face and per column.
+
+**colorize.** Assign roles before picking hues (§6.4). The strongest colour owns a region rather than sprinkling across the page; the action colour stays off decoration; status colours always come with an icon or a word. Dark mode is designed separately.
+
+**layout.** Blur a screenshot until the text is unreadable. The most important element should still jump out first, then the supporting ones, and the groups should be visible as groups. Use proximity before boxes, tight against generous gaps on the §6.2 scale, and `gap` for siblings. Cards or columns shown side by side must be genuinely equal in kind. A screen reader and the Tab key should meet things in the same sequence the eye does.
+
+**animate.** First name the job: confirming an action, explaining a change of state or place, keeping continuity, or drawing the eye. Then choose the technique by that meaning:
+
+| Job | Typical technique |
+|---|---|
+| Continuity (this became that) | shared-element or View Transitions, FLIP |
+| Focus and depth | scale, blur, shadow on the focal element |
+| Reveal and composition | `clip-path`, masks, staged entrances |
+| Material and energy | springs or physics, only where the brand's character allows |
+
+Sketch the plan in four lines before coding (the one focal moment, what stays continuous, what gives feedback, what it costs on a weak phone); "everything fades up" is not a plan. Do not stack several techniques on one element. Stagger only real lists, and cap the total. Simple state changes belong in CSS; sequences that may be interrupted belong in the Web Animations API or whatever animation library the project already uses. Motion never justifies a new dependency. Set `will-change` only while something animates. Measure on the target devices. Timing values: §6.7.
+
+### 7.5 Character and performance
+
+**delight.** Start by writing down the intended feeling and the reason it fits this product, in a single sentence; if you cannot, skip the move. Spend it where effort deserves recognition, where a wait can inform, on a first use, or on a recovery, scaled to how often it happens and what is at stake. Never slow down the task, fake progress, play sound nobody asked for, or joke about a loss.
+
+**overdrive.** Propose it before building it; this is the move most likely to misfire. On marketing pages it is sensory (a shader, a scroll-linked scene); in product interfaces it is felt (a dialog that grows out of the button that opened it, a huge table that scrolls without a hitch). One per page; the page must work fully without it (progressive enhancement is not optional); 60 frames per second on a mid-range phone; heavy work starts only near the viewport and pauses offscreen. If removing it changes nothing, remove it.
+
+**optimize.** Measure first, then fix the real bottleneck. Targets: Largest Contentful Paint under 2.5s, Interaction to Next Paint under 200ms, Cumulative Layout Shift under 0.1. Usual suspects, by area:
+
+| Area | Typical fix |
+|---|---|
+| Images | right size and format, lazy loading below the fold, reserved dimensions |
+| JavaScript | split bundles, defer what is not needed for the first view |
+| CSS | remove unused rules, avoid huge selectors on hot paths |
+| Fonts | subset, preload the critical face, matched fallbacks |
+| Rendering | avoid reading and writing layout in the same frame; keep effects on the compositor |
+| Lists | virtualise long ones |
+| Network | cache headers, fewer round trips |
+| Monitoring | keep measuring real users after the fix |
 
 ## 8. Slop and quality rules
 
-_(Phase 4; target 40–60 rules, section ≤ 10 KB. Sources: impeccable `craft-floor` Refuse list and detector rule names, ai-design-skills pitfalls.)_
+_Not written yet (next phase). Until it is, the craft floor in §2.3 and the checks in §10 are the rule set; see the interim note in §1._
 
-Each rule is one row. **Method** is one of:
+Each rule will be one row. **Method** is one of:
 - `grep`: find it by searching code (class names, CSS properties, copy patterns).
 - `measure`: compute a number and compare it with a threshold (contrast ratio, line length, tracking, tap-target size).
 - `judge`: look at the rendered result and decide (identical card grids, template hero metrics).
 
-**Severity:** `P0` blocks shipping · `P1` fix before done · `P2` fix if cheap · `P3` nice to have.
+**Severity:** as in §9.6.
 
 | ID | Rule | Look for | Check | Method | Severity | Fix |
 |---|---|---|---|---|---|---|
@@ -391,69 +685,426 @@ Each rule is one row. **Method** is one of:
 
 ## 9. Critique and audit protocol
 
-A **critique** judges the design; an **audit** checks the implementation. Both report; neither fixes during the review.
+A **critique** asks whether the design is good for its people and its product. An **audit** asks whether the implementation is sound. Both produce a report; neither edits anything while reviewing.
 
-**Critique runs as two separate passes.** Make the design judgment first and only then read mechanical evidence, so tool output cannot steer taste. Where possible, give each pass to its own agent with no view of the other, and state in the report whether that happened.
+### 9.1 Running a critique
 
-*Pass A: design judgment* (the rendered page as well as the source).
-1. **Specificity verdict, first.** Could an unrelated product use this composition and visual language unchanged? Name the interchangeable choices.
-2. **Heuristics.** Score Nielsen's ten usability heuristics 0 to 4 (0 absent, 2 partial with real gaps, 4 excellent throughout): status always visible; words and order from the user's world; easy exit, undo and cancel; consistency with itself and the platform; errors prevented up front; options shown rather than remembered; shortcuts for experts; focused, minimal design; error messages that diagnose and help recover; help where it is needed. A heuristic that does not apply (often shortcuts or help on Persuade and Experience pages) is `n/a` and the maximum drops by 4. Bands by share of the applicable maximum: 90% excellent, 70% good, 50% acceptable, 30% poor, below that critical.
-3. **Cognitive load.** Check eight things: one focus for the main task; groups of at most four; related items grouped; clear hierarchy; one decision at a time; at most four visible options per decision; nothing to carry over from an earlier screen; complexity shown only when needed. Zero or one miss is fine, two or three need work, four or more is critical.
-4. **Emotional path.** Is there reassurance where stress peaks (payment, deletion, errors), and does it end well?
-5. **Personas.** Walk the main task as two or three of: a first-timer new to this kind of product; an expert in a hurry; a keyboard and screen-reader user; a one-handed phone user on a weak connection, often interrupted; a tester who tries odd inputs. Landing pages favour the first-timer, phone user and tester; dashboards the expert and screen-reader user. Add one or two from the brief and name the exact element that fails each.
+Judgement comes before measurement, so tool output cannot anchor taste. Run two passes:
+- **Pass A, judgement:** look at the rendered result and the source, then work through §9.2 to §9.4.
+- **Pass B, evidence:** run every mechanical check available (the §2.3 floor, any detector, screenshots at the §10 widths). Say exactly what was scanned; a clean scan of the wrong files is not a clean result.
 
-*Pass B: evidence.* Run the §8 `grep` and `measure` rules, any detector available, and screenshots at the §10 widths. Say what was scanned; an empty scan of the wrong files is not a clean result.
+If you can hand the passes to two separate agents that cannot see each other's work, do so. If you cannot, the report's first line says `DEGRADED: single context (<reason>)`. A critique that was degraded without saying so has failed.
 
-**Critique report**, in order: method (two independent passes, or one context and why); specificity verdict; heuristic table with total and band; two or three real strengths; three to five priority issues with severity, what, why it matters and a concrete fix; persona red flags; minor notes; then every finding as a row (`F1`…, severity, §8 `R-nnn` or heuristic, where, what, fix), noting which fixes lift each heuristic under 4.
+### 9.2 Scoring kit
 
-**Audit.** Score five dimensions 0 to 4, out of 20 (18 or more excellent, 14 good, 10 acceptable, 6 poor, lower critical):
-- *Accessibility:* contrast; keyboard paths and focus; semantics, headings and landmarks; labels and alt text; form errors; a real reduced-motion alternative rather than a global switch that kills useful feedback.
-- *Performance:* layout thrashing, unbounded paint effects, heavy assets and bundles, `will-change` left on.
-- *Theming:* hard-coded colours, broken dark mode, tokens used inconsistently.
-- *Responsive:* fixed widths; touch targets (44px recommended, 24px minimum under WCAG 2.2 unless spacing makes up for it); touch gestures that fail or steal page scroll; sideways scroll; text zoom; logical properties on right-to-left pages.
-- *Integrity:* is this a coherent system made for this product, or shortcuts and drift that any product could ship?
+**First, the specificity verdict.** Imagine a different product's name and content dropped in: would the layout, type and colours still fit? List every part that would. This comes before any score.
 
-Lead with pass or fail on integrity, then scores, then verified findings by severity (location, impact, standard broken, fix), with systemic patterns called out and few P3 items.
+**Then Nielsen's ten heuristics, 0 to 4 each.** The general anchors: 0 means absent; 1 means rare and mostly missing; 2 means present but with major gaps; 3 means solid with small gaps; 4 means excellent everywhere, not merely good enough.
 
-**Severity**, shared with §8: `P0` blocks the task; `P1` real difficulty or a WCAG AA failure, fix before release; `P2` annoying but has a workaround; `P3` polish. Anything people would contact support about is at least P1.
+| # | Heuristic | A 4 looks like | A 0 or 1 looks like |
+|---|---|---|---|
+| 1 | Status is visible | every action answers within a moment; progress, location and validation are always shown | clicks with no visible result; the person guesses |
+| 2 | The user's language and world | labels, order and icons match how people already talk about the task | internal or technical terms; an order that mirrors the database |
+| 3 | Control and freedom | undo, cancel, back and exit everywhere it matters | dead ends, irreversible steps, traps |
+| 4 | Consistency | the same thing looks and behaves the same everywhere, and platform conventions are honoured | each screen invents its own controls |
+| 5 | Preventing errors | risky inputs constrained, defaults sensible, destructive actions guarded | easy to make costly mistakes |
+| 6 | Recognition over recall | options visible, recent items and context carried forward | people must remember codes or earlier screens |
+| 7 | Speed for experts | shortcuts, bulk actions, saved settings | every task the long way |
+| 8 | Focused design | every element earns its place; hierarchy is clear | noise competes with the task |
+| 9 | Recovering from errors | messages say what happened and how to fix it, in plain words | codes, blame, or silence |
+| 10 | Help where needed | short help in context, searchable docs | nothing, or a manual nobody can find |
+
+Some heuristics do not fit some surfaces; expert shortcuts and documentation rarely matter on a selling or showcase page. Mark those `n/a` with a reason and score out of a smaller maximum, 4 less per skipped heuristic. Print the total over the applicable maximum (for example 24/32), never over 40 when some were not scored. Read the band from the percentage of the applicable maximum:
+
+| Share | Band |
+|---|---|
+| 90% and up | excellent |
+| 70% and up | good |
+| 50% and up | acceptable |
+| 30% and up | poor |
+| under 30% | critical |
+ Calibration: real products usually score in the 20s or low 30s out of 40, so a row of 4s needs evidence for every one.
+
+### 9.3 Cognitive load
+
+| Check | It fails when |
+|---|---|
+| One focus | the main task competes with other elements for attention |
+| Small chunks | a group holds more than four items |
+| Grouping | related items are not visibly together |
+| Hierarchy | it is not instantly clear what matters most |
+| One decision at a time | the person must settle several things at once |
+| Few options | a decision point shows more than four choices |
+| Nothing to remember | acting here needs information from an earlier screen |
+| Gradual detail | complexity shows before it is needed |
+
+Count the failures: zero or one is fine, two or three need work soon, four or more is critical.
+
+**Working memory.** People hold about four things at once. At any decision point, count the options, actions and facts on offer: up to four is comfortable, five to seven is a stretch (group them or disclose gradually), eight or more overloads. Practical caps: one primary action with one or two secondary ones and the rest in a menu; at most five top-level navigation items; at most four sibling choices per level in a docs sidebar; one reading path in an article, with related links gathered at the end; one decision per screen in a portfolio index.
+
+**Eight overload patterns, with fixes**
+
+| Pattern | What it looks like | Fix |
+|---|---|---|
+| Too many doors | ten or more equal options with no lead | categories, a recommended choice, progressive disclosure |
+| Carry it in your head | step 3 needs a value seen in step 1 | keep it visible, or repeat it where it is used |
+| Where am I? | no sign of location | breadcrumbs, active states, progress |
+| Insider words | jargon the person must translate | plain words; define unavoidable terms in place |
+| Flat volume | everything equally loud | one primary element, two or three secondary, the rest muted |
+| Same action, different behaviour | similar controls act differently across screens | one pattern per kind of action |
+| Juggling | reading, deciding and navigating at once | sequence the steps |
+| Tab hopping | one decision needs information from several screens or dialogs | bring that information together |
+
+### 9.4 Persona walk-through
+
+Walk the main task as two or three of these people and report the exact element that fails each, not general traits.
+
+| Persona | How they behave | Probe | Report when you see |
+|---|---|---|---|
+| The first-timer | reads everything, takes labels literally, hesitates on anything unfamiliar | Is the first action obvious within five seconds? Are icons labelled? Is there help at decision points and a way back at each step? | icon-only navigation; unexplained jargon; no visible help; unclear next step after an action; no confirmation that it worked |
+| The one-handed commuter | uses a thumb, gets interrupted, switches apps, has a weak connection | Are main actions in the lower half? Is progress kept after leaving? Usable on a slow network? Autofill and sensible defaults? Targets 44px or more? | key actions at the top; progress lost on interruption; typing where a choice would do; heavy assets on every page; small or crowded targets |
+| The keyboard and screen-reader user | moves by Tab and headings, may zoom to 200%, cannot see hover or colour-only cues | Can the whole flow be done by keyboard? Visible focus? Alt text? 4.5:1 contrast? Are loading, success and errors announced? | click-only controls; missing focus; meaning by colour alone; unlabelled fields; time limits without extension; custom widgets that break reading order |
+| The edge-case tester | treats every form as a puzzle to break: odd values, the back button, a reload halfway, the same flow in two windows | Feed it nothing, one item and thousands; very long strings, emoji, right-to-left script, cells pasted from a spreadsheet. Reload in the middle. | features that silently fail; technical errors shown raw or leaving the screen broken; empty results with no guidance; data lost on navigation; similar actions behaving differently |
+| The expert in a hurry | skips instructions, reaches for shortcuts and bulk actions, leaves if anything feels slow or patronising | Can the core task be done in about a minute? Keyboard shortcuts? Esc closes dialogs? Can onboarding be skipped? | forced tours; no keyboard route for main actions; slow unskippable animation; one-at-a-time work where batch is natural; confirmations for trivial actions |
+
+| Surface | Start with |
+|---|---|
+| Landing or marketing page | first-timer, edge-case tester, commuter |
+| Dashboard, admin, data-heavy screens | expert, keyboard and screen-reader user |
+| Shop and checkout | commuter, edge-case tester, first-timer |
+| Onboarding flow | first-timer, commuter |
+| Long forms and wizards | first-timer, keyboard and screen-reader user, commuter |
+
+If §3.1 records who the real users are, derive one or two extra personas from that record, each written as: role and name; two or three defining traits from that description; three or four behaviours; three or four things that would put them off. Never invent an audience that was not described.
+
+### 9.5 The critique report
+
+Lead with what the reader must act on, then the evidence:
+1. Method line: two independent passes, or `DEGRADED: single context (<reason>)`.
+2. Specificity verdict (§9.2).
+3. A short gut reaction: the strongest thing, the weakest thing, and the one change that would help most.
+4. Priority issues, three to five, most important first. Each: severity, the problem, who it hurts and how, and a concrete fix.
+5. What already works, two or three items, and why it works, so the fixes do not break it.
+6. Scores: the heuristic table (score and key issue per row, total over the applicable maximum, band) and the cognitive-load count.
+7. Persona red flags (§9.4), each tied to an element.
+8. Minor observations.
+9. Open questions: a few pointed questions that could unlock a better solution.
+10. Appendix: every finding as a row (`F1`…, severity, rule or heuristic, where, what, fix), noting which fixes would lift each heuristic scored below 4.
+
+Be direct. Name the element, the effect on people and the fix. Never soften a finding and never write "consider exploring".
+
+### 9.6 Audit
+
+Five dimensions, each 0 to 4, out of 20. Bands: 18 or more excellent, 14 good, 10 acceptable, 6 poor, below that critical.
+
+| Dimension | Checks | 4 means | 0 or 1 means |
+|---|---|---|---|
+| Accessibility | contrast; keyboard paths and focus; semantics, headings and landmarks; labels and alt text; form errors; a reduced-motion alternative that keeps useful feedback (a blanket "all durations 0.01ms" rule does not) | passes WCAG AA with no workarounds | core tasks impossible without a mouse or sight |
+| Performance | layout thrashing, unbounded paint effects, heavy assets and bundles, `will-change` left on permanently | meets the §7 optimize targets on a mid-range phone | visibly janky or slow to first content |
+| Theming | hard-coded colours, broken dark mode, tokens used inconsistently | every value from tokens; both themes designed | colours scattered through the code |
+| Responsive | fixed widths; touch targets (44px recommended, 24px the WCAG 2.2 minimum unless spacing compensates); gestures that fail or hijack page scroll; sideways scrolling; text zoom; right-to-left (logical properties; note that `left: 50%` plus `translateX(-50%)` centring works in both directions) | composed for each context | broken below desktop width |
+| Integrity | a coherent system made for this product, or shortcuts and drift any product could ship? | one system, clearly authored | a template with the logo swapped |
+
+The audit report opens with pass or fail on integrity and a short executive summary, then the scores, then verified findings by severity (location, impact, the standard broken, the fix). Call out systemic patterns (one cause, many symptoms), note what is done well, and keep P3 items few.
+
+**Severity, used by critiques, audits and §8:** `P0` blocks the task, fix now; `P1` causes real difficulty or fails WCAG AA, fix before release; `P2` irritating, but people can work around it, so it goes in the next round; `P3` cosmetic, with no real effect on users. Anything that would make people write to support is P1 or worse.
 
 ## 10. Verify before you call it done
 
-Check the rendered result in batches. If the app cannot run, use committed screenshots that match the current code.
+Check the rendered result in batches. No running app? Work from screenshots in the repo, after confirming they were taken from the current code. Every item gets a note saying how it was checked (measurement, screenshot, emulated device, real device); anything not checked is reported as not checked.
 
-- [ ] **Widths.** Screenshots at 390px, about 768px and 1280px or wider, plus the person's own width if known. No sideways scroll or clipped text; the primary action shows on the first phone screen.
-- [ ] **Contrast.** Body and placeholder text 4.5:1 or more; large text, controls, icons and focus rings 3:1 or more. Secondary text on a coloured surface is tinted from that colour, not grey.
-- [ ] **Type.** Body lines 65 to 75 characters; display text at most 6rem; tracking no tighter than -0.04em, with about -0.02em to -0.03em the more comfortable range; headings balanced; clear steps in size and weight. Tried with real copy at every width.
-- [ ] **Spacing and depth.** Tight inside groups, generous between them, more room above a heading than below. Shadows have an offset and soft blur (a coloured glow with no offset is decoration); elevation uses a border or a shadow, not both.
-- [ ] **States.** Every §6.9 state plus success seen; long, missing and translated content tried; full keyboard path works.
-- [ ] **Motion.** One authored moment instead of the same effect everywhere; checked once normally and once with reduced motion; content stays visible if scripts fail; loops stop offscreen.
-- [ ] **Browser details.** Selection colour, caret, scrollbars, focus ring, underline offset and tabular figures come from the palette instead of browser defaults.
-- [ ] **Copy and coverage.** Copy per §7 clarify, no invented claims; every brief requirement present and quick to find.
-- [ ] **Speed.** When the project runs: LCP under 2.5s, INP under 200ms, CLS under 0.1 on a throttled mid-range profile.
-- [ ] **Rules.** §8 table run; every P0 and P1 fixed or explicitly justified by the brief.
+**Measure**
+- [ ] Contrast meets the §6.1 thresholds, measured with a tool rather than judged by eye.
+- [ ] Type per §6.1: running text 65 to 75 characters per line (45 to 75 in narrow columns), display text no larger than 8xl, tracking no tighter than -0.04em.
+- [ ] Every spacing, size and radius value comes from §6.2, §6.1 and §6.3.
+- [ ] When the project runs: Largest Contentful Paint under 2.5s, Interaction to Next Paint under 200ms, Cumulative Layout Shift under 0.1, on a throttled mid-range profile.
 
-Say how each item was checked (screenshot, measurement, emulated or real device); anything unchecked is reported as unchecked.
+**Look** (screenshots at 390px, about 768px, and 1280px or wider, plus the person's own width if known)
+- [ ] No sideways scrolling or clipped text; the primary action is on the first phone screen.
+- [ ] The blur test from §7.4 layout passes: groups and their headings read as units.
+- [ ] Depth comes from shadows with an offset and blur, or from borders, not both on one element; no glow halos.
+- [ ] One authored motion moment rather than the same effect everywhere; checked once normally and once with reduced motion.
+- [ ] No browser default survived by accident (§6.4 last bullet).
+
+**Try**
+- [ ] Every §6.9 state, including success; long, missing and translated content; the full keyboard path.
+- [ ] Content stays visible with scripts off or failing; loops stop offscreen.
+- [ ] Every requirement in the brief is present and can be found in a few seconds; copy follows §7 clarify with no invented claims.
+- [ ] The §2.3 floor is clean, or each exception is justified by the brief.
 
 Optional: if impeccable is installed, run `npx impeccable detect <path>` and treat its findings as authoritative for the mechanical checks.
 
-## 11. Handoff log and changelog
+## 11. Credits and license notices
 
-| Date | Version | Change | Phase |
-|---|---|---|---|
-| 2026-12-10 | v0.0 | Skeleton: section outline, rules-table format, credits | 1 |
-| 2026-12-10 | v0.1-draft | Phase 2: §3, §5, §6 distilled from ai-design-skills `landing-page-design` | 2 |
-| 2026-12-10 | v0.2-draft | Phase 3: §1, §2, §4, §7, §9, §10 from impeccable; §6.1, §6.5, §6.7 reconciled | 3 |
-| 2026-12-10 | v0.0 | Owner decisions recorded: brief decides, no Figma/iOS/Android appendices, MIT, rule IDs renamed `R-nnn` | 1 |
+taste.md is an original work that distills ideas, rules and thresholds from the projects below, reorganised and rewritten in its own words. It does not reproduce their text. The repository's `CREDITS.md` and `licenses/` folder carry the same notices.
 
----
+**Sources**
+- **Impeccable** (https://github.com/pbakaus/impeccable), pinned at `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde`, licensed under Apache-2.0. Author: Paul Bakaus (named as author in the project's `package.json`; the project's `LICENSE` file contains no separate copyright line). Used for §1, §2, §4, §7, §9 and §10 (modes, precedence, direction finding, craft floor, refine moves, critique and audit) and the reconciliations in §2.4 and §6.
+- **AI Design Skills** (https://github.com/elayadesign/ai-design-skills), pinned at `elayadesign/ai-design-skills@456d9e0d3e2d84c748bb143c6ca3d90c45e16213`, MIT, Copyright (c) 2026 Elaya. Used for §3, §5 and §6 (its `landing-page-design` skill); a few general type and contrast facts overlap with its `figma-designer` skill.
+- **taste-skill** (https://github.com/Leonxlnx/taste-skill), MIT, Copyright (c) 2026 Leonxlnx. Indirect lineage only: AI Design Skills states that `landing-page-design` adapted content-realism, motion and navigation ideas from it. Not read directly.
+- Format reference: `smolboon/smort` (`smort.md`), the single-file layout this file follows. Not a design source.
 
-## Credits
+**Change notice (Apache-2.0, section 4(b)).** This file is a derivative of Impeccable that has been modified: its guidance was condensed, reorganised into a single file, rewritten in new wording, merged with material from AI Design Skills, and in places changed (for example gradient text and the tagline reveal are optional defaults here; §2.4 lists every such decision). Changes made 2026-12-10 by the taste project.
 
-taste.md is an original rewrite. It distills ideas, rules and thresholds from the projects below and does not reproduce their text. The full notices are in `CREDITS.md`.
+**NOTICE (Apache-2.0, section 4(d)).** Impeccable ships a `NOTICE.md` listing third-party material in its iOS and Android references, browser-extension fonts (OFL-1.1) and consent rules (MPL-2.0). None of that material is used in taste.md, so no further attribution notices apply.
 
-- **Impeccable** by Paul Bakaus (Renaissance Geek, Inc.), https://github.com/pbakaus/impeccable, Apache-2.0, pinned at `bd7958fb`. Source for §1, §2, §4, §7, §9 and §10 (modes, precedence, direction-finding, craft floor, refine moves, critique and audit) and the §6 reconciliations; Phase 4 adds the §8 rules.
-- **AI Design Skills** by Elaya, https://github.com/elayadesign/ai-design-skills, MIT, © 2026 Elaya, pinned at `456d9e0`. Source for the landing-page build playbook and the visual-system defaults (§3, §5 and §6 are distilled from its `landing-page-design` skill; its `figma-designer` skill is not used).
-- **taste-skill** by Leon Lin (Leonxlnx), https://github.com/Leonxlnx/taste-skill, MIT. Indirect lineage only: ai-design-skills' `landing-page-design` says it adapts content-realism and motion ideas from it.
-- **Format:** `smolboon/smort` `smort.md`, the single-file layout this file follows. Not a design source.
+No AGPL, noncommercial or use-restricted material is used. Impeccable's browser-extension assets, its iOS and Android references, its native-platform variants and its tool-only references are excluded.
 
-No AGPL, noncommercial or use-restricted material is used. Impeccable's browser-extension assets (MPL-2.0 consent rules, OFL-1.1 fonts) and its iOS/Android references are excluded.
+**License texts.** taste.md itself is released under the MIT license (see `LICENSE`). The upstream license texts follow unchanged.
+
+<details><summary>MIT license of AI Design Skills</summary>
+
+<!-- license-text:start licenses/MIT-ai-design-skills.txt -->
+```text
+MIT License
+
+Copyright (c) 2026 Elaya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+<!-- license-text:end -->
+</details>
+
+<details><summary>MIT license of taste-skill</summary>
+
+<!-- license-text:start licenses/MIT-taste-skill.txt -->
+```text
+MIT License
+
+Copyright (c) 2026 Leonxlnx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+<!-- license-text:end -->
+</details>
+
+<details><summary>Apache License 2.0 (Impeccable)</summary>
+
+<!-- license-text:start licenses/Apache-2.0.txt -->
+```text
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to the Licensor for inclusion in the Work by the copyright
+      owner or by an individual or Legal Entity authorized to submit on
+      behalf of the copyright owner. For the purposes of this definition,
+      "submitted" means any form of electronic, verbal, or written
+      communication sent to the Licensor or its representatives, including
+      but not limited to communication on electronic mailing lists, source
+      code control systems, and issue tracking systems that are managed by,
+      or on behalf of, the Licensor for the purpose of discussing and
+      improving the Work, but excluding communication that is conspicuously
+      marked or otherwise designated in writing by the copyright owner as
+      "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   Copyright 2025 Paul Bakaus
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+<!-- license-text:end -->
+</details>

@@ -16,6 +16,7 @@ Source: the owner approved all recommended defaults (relayed to the Taste execut
 ## D-011 No size cap (owner, 2026-12-10)
 
 There is no size cap on `taste.md`. Size is reported only (`scripts/check-size.mjs` always exits 0 for an existing file) and is never a reason to cut content. Supersedes the 45-60 KB target, the 70 KB ceiling and the per-phase budgets (25 KB, 45 KB, 10 KB for §8).
+
 ## D-006 (ASSUMED, pending owner confirmation, recorded 2026-12-10, Phase 3)
 
 Stay on the current lighter loop template (dev-loop-setup v2); no upgrade to smort v17. Assumed at the parent's instruction while the owner has not confirmed. Revisit in T-006.
@@ -23,3 +24,13 @@ Stay on the current lighter loop template (dev-loop-setup v2); no upgrade to smo
 ## D-010 Paraphrase report (Phase 3)
 
 `scripts/check-paraphrase.mjs` measures per-passage 5-gram density (d5) and stemmed content-word overlap with the closest upstream passage (cw). Phase 3 numbers: document d5 1.3%, max passage d5 21.4%, max cw 85% (factual lists). Limits: document 3%, passage d5 35%, cw 85%. Known gap: a deliberate close paraphrase of an impeccable paragraph planted in a scratch copy PASSED both this and the 8-word check. CI therefore runs it as a report only (`continue-on-error`), not as a gate, until the method is improved.
+
+**Superseded by D-012.** `check-paraphrase.mjs` was removed in the Phase 3 fix pass.
+
+## D-012 Sentence-level paraphrase gate (Phase 3 fix pass, after the independent review)
+
+Adopted the reviewer's sentence-aligned content-word LCS scorer (`scripts/sentence-lcs.mjs`) as a blocking CI gate (`scripts/check-paraphrase-gate.mjs`): Tier A flags a taste unit with >= 8 content words when lcs >= 5, cov >= 0.5 and dice >= 0.40 against its closest upstream unit. The gate fails on any flagged unit not on `verify/ratchet.json` (max now 0, may only fall), and on any section where > 35% of units match on a softer line with >= 60% monotone alignment to one upstream file. Fact lines (typeface and emblem name lists) are exempted by exact text in `verify/fact-lines.json`, each with a reason. The planted fixture `verify/planted-paraphrases.json` (16 positives, 14 negatives, written by the reviewer) is asserted in CI: Tier A catches 5/16 with 0/14 false positives, and a negative control that plants the caught positives into a copy of taste.md must fail. Tier B (MiniLM embeddings, `scripts/paraphrase-embed.py`, 8/16 caught, 0/14 FP) runs as a non-blocking CI job. Known limit: heavy paraphrases (about 6/16) pass both tiers; a human or second-agent read remains part of review.
+
+## D-013 Repo meta out of taste.md; license notices in (Phase 3 fix pass)
+
+taste.md no longer carries size, status, provenance chatter or the handoff log; the changelog lives in `CHANGELOG.md`. §11 is now "Credits and license notices": attribution, the Apache-2.0 §4(b) change notice, a §4(d) NOTICE statement, and the full MIT (ai-design-skills, taste-skill) and Apache-2.0 texts between `license-text` markers. `check-overlap.mjs` verifies each license block equals its file in `licenses/` byte for byte and caps the remaining excluded prose at 4,000 B. Impeccable's copyright: its LICENSE has no copyright line and its NOTICE.md lists only excluded third-party parts; taste credits "Paul Bakaus (author per package.json)" with no year. The earlier "© 2025 Paul Bakaus" and "Renaissance Geek, Inc." were not supported by the pinned sources and were removed.
