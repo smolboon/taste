@@ -1,0 +1,294 @@
+{
+ "R-001": {
+  "pos": [
+   "<a href=\"#\">Pricing</a>",
+   "<a href='javascript:void(0)'>"
+  ],
+  "neg": [
+   "<a href=\"/pricing\">Pricing</a>",
+   "<a href=\"#faq\">FAQ</a>"
+  ]
+ },
+ "R-002": {
+  "pos": [
+   "button:focus { outline: none; }",
+   "<button class=\"focus:outline-none\">"
+  ],
+  "neg": [
+   "button:focus-visible { outline: 2px solid #fff; }"
+  ]
+ },
+ "R-003": {
+  "pos": [
+   "<p>Lorem ipsum dolor sit amet</p>",
+   "<h1>Headline goes here</h1>"
+  ],
+  "neg": [
+   "<p>Invoices are sent the same day.</p>"
+  ]
+ },
+ "R-004": {
+  "pos": [
+   "Plans from {{price}} a month"
+  ],
+  "neg": [
+   "Plans from $49 a month",
+   "const tpl = `${price}`"
+  ]
+ },
+ "R-005": {
+  "pos": [
+   "window.addEventListener('scroll', onScroll)",
+   "el.onscroll = update"
+  ],
+  "neg": [
+   "new IntersectionObserver(cb)"
+  ]
+ },
+ "R-006": {
+  "pos": [
+   "<p class=\"eyebrow\">Features</p>",
+   "<span className=\"kicker\">New</span>"
+  ],
+  "neg": [
+   "<h2 class=\"section-title\">Features</h2>"
+  ]
+ },
+ "R-007": {
+  "pos": [
+   "window.alert('Failed')",
+   "  alert(err.message)"
+  ],
+  "neg": [
+   "showError('Upload failed')",
+   "toast.alert = true"
+  ]
+ },
+ "R-008": {
+  "pos": [
+   "<button>OK</button>",
+   "<button> Yes </button>"
+  ],
+  "neg": [
+   "<button>Delete project</button>",
+   "<button>Keep editing</button>"
+  ]
+ },
+ "R-009": {
+  "pos": [
+   "<button>Submit</button>",
+   "<a href=\"/x\"> Learn more </a>"
+  ],
+  "neg": [
+   "<button>Send invoice</button>"
+  ]
+ },
+ "R-010": {
+  "pos": [
+   "Supercharge your team",
+   "A world-class platform"
+  ],
+  "neg": [
+   "Reports finish in fifteen minutes"
+  ]
+ },
+ "R-011": {
+  "pos": [
+   ".panel { transition: height .3s; }",
+   ".x { transition-property: left; }"
+  ],
+  "neg": [
+   ".panel { transition: transform .3s; }"
+  ]
+ },
+ "R-012": {
+  "pos": [
+   "<audio src=\"a.mp3\" autoplay>",
+   "const s = new Audio('ding.mp3')"
+  ],
+  "neg": [
+   "<video src=\"a.mp4\" muted playsinline>"
+  ]
+ },
+ "R-013": {
+  "pos": [
+   "h1 { font-family: Impact, sans-serif; }",
+   "font-family: 'Fraunces', serif;",
+   "h1{font-family:\"Arial Black\"}"
+  ],
+  "neg": [
+   "font-family: 'Recoleta', serif;",
+   "h1 { font-family: system-ui; }"
+  ]
+ },
+ "R-014": {
+  "pos": [
+   "<h1 class=\"text-9xl\">",
+   "h1 { font-size: 128px; }"
+  ],
+  "neg": [
+   "<h1 class=\"text-8xl\">",
+   "h1 { font-size: 96px; }"
+  ]
+ },
+ "R-015": {
+  "pos": [
+   "<p class=\"text-[19px]\">",
+   "h2 { font-size: 22px; }"
+  ],
+  "neg": [
+   "<p class=\"text-lg\">",
+   "h2 { font-size: 24px; }"
+  ]
+ },
+ "R-016": {
+  "pos": [
+   "<h1 class=\"font-black\">",
+   "h1 { font-weight: 900; }"
+  ],
+  "neg": [
+   "<h1 class=\"font-semibold\">",
+   "h1 { font-weight: 600; }"
+  ]
+ },
+ "R-017": {
+  "pos": [
+   "<li>✓ Unlimited projects</li>",
+   "<span>🚀 Launch</span>",
+   "<span class=\"material-icons\">home</span>"
+  ],
+  "neg": [
+   "import { House } from '@phosphor-icons/react'",
+   "<li><svg aria-hidden=\"true\"></svg> Unlimited projects</li>"
+  ]
+ },
+ "R-018": {
+  "pos": [
+   "<div class=\"rounded-lg border-l-4 border-blue-500\">",
+   ".note { border-left: 4px solid red; }"
+  ],
+  "neg": [
+   "<div class=\"rounded-lg border border-zinc-800\">",
+   ".note { border: 1px solid #333; }"
+  ]
+ },
+ "R-019": {
+  "pos": [
+   ".h1 { background-clip: text; }",
+   "<h1 class=\"bg-clip-text text-transparent\">"
+  ],
+  "neg": [
+   ".h1 { background-color: #111; }"
+  ]
+ },
+ "R-020": {
+  "pos": [
+   "box-shadow: 4px 4px 0 #000;",
+   "<div class=\"shadow-[6px_6px_0_#000]\">",
+   "box-shadow: 0 0 24px #7c3aed;"
+  ],
+  "neg": [
+   "box-shadow: 0 8px 24px rgba(0,0,0,.2);",
+   "box-shadow: 0 0 0 1px #333;"
+  ]
+ },
+ "R-021": {
+  "pos": [
+   "toast.success('Saved!')",
+   "notify(\"Oops! Something broke\")"
+  ],
+  "neg": [
+   "toast.success('Invoice sent to Dana')",
+   "if (!ok) notify('Upload failed')"
+  ]
+ },
+ "R-022": {
+  "pos": [
+   "<div class=\"transition ease-in-out\">",
+   ".btn { transition: opacity .2s ease-in-out; }",
+   "<div class=\"animate-bounce\">"
+  ],
+  "neg": [
+   ".btn { transition: opacity .2s cubic-bezier(.22,1,.36,1); }",
+   "ease: \"power3.out\""
+  ]
+ },
+ "R-023": {
+  "pos": [
+   "<a class=\"hover:scale-105\">",
+   "<div class=\"hover:-translate-y-1\">"
+  ],
+  "neg": [
+   "<a class=\"hover:bg-zinc-800 active:scale-[.98]\">"
+  ]
+ },
+ "R-024": {
+  "pos": [
+   "em { font-style: italic; }",
+   "<span class=\"italic\">",
+   "p { hyphens: auto; }"
+  ],
+  "neg": [
+   "em { font-weight: 600; }",
+   "p { hyphens: manual; }"
+  ]
+ },
+ "R-025": {
+  "pos": [
+   "h1 { letter-spacing: -0.06em; }",
+   "<h1 class=\"tracking-[-.08em]\">"
+  ],
+  "neg": [
+   "h1 { letter-spacing: -0.02em; }"
+  ]
+ },
+ "R-026": {
+  "pos": [
+   ".icon { margin-left: 8px; }",
+   "<span class=\"mr-2\">"
+  ],
+  "neg": [
+   ".icon { margin-inline-start: 8px; }",
+   "<span class=\"me-2\">"
+  ]
+ },
+ "R-027": {
+  "pos": [
+   "<div class=\"p-[18px]\">",
+   ".a { gap: 10px; }"
+  ],
+  "neg": [
+   "<div class=\"p-4\">",
+   ".a { gap: 12px; }"
+  ]
+ },
+ "R-028": {
+  "pos": [
+   ".card { backdrop-filter: blur(12px); }",
+   "<div class=\"backdrop-blur-md\">"
+  ],
+  "neg": [
+   ".card { background: #1F1F1F; }"
+  ]
+ },
+ "R-029": {
+  "pos": [
+   "background: linear-gradient(90deg, #000, #333);",
+   "<div class=\"bg-gradient-to-r\">",
+   "background: repeating-linear-gradient(45deg, #000 0 2px, transparent 2px 8px);"
+  ],
+  "neg": [
+   "background: #181818;"
+  ]
+ },
+ "R-030": {
+  "pos": [
+   "<span class=\"num\">01</span>",
+   "<div>02.</div>"
+  ],
+  "neg": [
+   "<span>2024</span>",
+   "<td>12</td>"
+  ]
+ }
+}

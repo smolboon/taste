@@ -21,6 +21,12 @@ jobs:
         run: node scripts/check-outline.mjs
       - name: Outline-check negative controls
         run: node scripts/check-outline.mjs --self-test
+      - name: Install ripgrep (rule patterns are checked with it too)
+        run: command -v rg || (sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep)
+      - name: Section 8 rules (unique sequential IDs, grep patterns pass their fixtures in JS and ripgrep)
+        run: node scripts/check-rules.mjs --require-rg
+      - name: Rules-check negative controls
+        run: node scripts/check-rules.mjs --self-test
       - name: Overlap-check negative controls
         run: node scripts/check-overlap.mjs --self-test
       - name: Fetch pinned upstream sources (read-only, not committed)

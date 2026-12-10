@@ -25,14 +25,14 @@ Answer five questions in order. Each one points at the section that settles it.
 | Redesign | The whole look | What the product is, what it does, its facts | §4.2, then build in full; never a half-polished old look |
 | New (empty project) | Everything, chosen with the person | Nothing yet | §3, §4.2, §5, §6 |
 
-**Interim note on §8.** The numbered rules table (§8) is not written yet. Until it is, the craft floor in §2.3 is the rule set: wherever this file says "run §8", run the §2.3 list and the §10 checks instead.
+**Rules by ID.** §8 numbers every check as `R-nnn` with a method (`grep`, `measure`, `judge`) and a severity. Wherever this file says "run §8", sweep those rules in that order; §2.3 is their one-screen index.
 
 ## 2. Always-on rules and precedence
 
 ### 2.1 Who wins
 
 1. **The brief.** Anything the person or the brief states explicitly beats every `[default]` and every ordinary `[ban]` in this file. If you think a pinned choice is a mistake, say so once, then build it anyway; quietly nudging a clear brief toward your own preferences is a failure.
-2. **Two bans that nothing lifts.** The eyebrow label (§2.3) and hate or militarist emblems used as ornament (§2.3). The brief cannot unlock these two.
+2. **Two bans that nothing lifts.** The eyebrow label (R-006) and hate or militarist emblems used as ornament (R-046). The brief cannot unlock these two.
 3. **Ordinary bans** (`[ban]`). Hold unless the brief explicitly asks for the banned thing by name.
 4. **Defaults** (`[default]`). Used for whatever the brief leaves open.
 
@@ -55,66 +55,18 @@ Answer five questions in order. Each one points at the section that settles it.
 
 ### 2.3 The craft floor
 
-These are the habits that make output look machine-made or broken. Each row is a `[default]` the brief can overrule by asking for that exact thing, except where the row says `[ban]`. Where a row is not chosen on purpose, rework the element.
+The floor is the short list of habits that make output look machine-made or broken. Each one is written out once, as a numbered rule in §8 with what to look for, how to check it and the fix; this table only says where to find it. Every rule is a `[default]` the brief can overrule by naming that exact thing, except the ones marked `[ban]`. Anything on the list that nobody chose on purpose gets reworked.
 
-**The page as a whole**
-
-| You see | Why it fails | Do instead |
+| Area | What the floor rules out | Rules |
 |---|---|---|
-| Light or dark theme picked because "that is what this category does" | Ignores where the product is used | Decide from the setting: who, where, in what light (§4) |
-| The "big stat" hero: one oversized figure, a tiny label and a strip of lesser numbers in an accent colour | The stock analytics-hero, regardless of subject | Lead with the product working, or one real figure in context |
-| Rows of identical tiles (icon, short title, two lines of text) used as the backbone of the page | Any product could ship it; it carries no argument | Vary the form by content: a comparison, a sequence, one large example |
-| Section numbers such as 01 / 02 / 03 | Decoration posing as order | Keep numbers only where the order is real information (steps, a sequence) |
-| `[ban]` A small label parked above a heading as a recurring section device (the eyebrow or kicker). No exceptions | Pure ritual; it repeats what the heading says | Delete it; let the heading carry the section |
-| Striped or graph-paper backgrounds drawn with CSS patterns | Pattern pretending to be subject matter | Use them only when there really is a map, blueprint, chart or measuring tool underneath |
-
-**Cards, panels and dialogs**
-
-| You see | Why it fails | Do instead |
-|---|---|---|
-| A dialog popping over the page for an edit that could happen in place | Blocks the page for no reason | Inline editing, a disclosure, or a separate step |
-| A card inside a card | Two borders say the same thing twice | One container; group the inner parts with spacing |
-| An accent stripe on just one edge of a rounded card, however it is drawn (single-side border, inset shadow, `::before`) | Reads as a template's alert style | Mark the card as a whole: border all round, a background tint, or an icon or word at the start |
-| `[default]` A thin border under a wide soft shadow on the same card | Elevation declared twice | Pick one: border or shadow |
-| `[default]` Very round corners everywhere | Soft and generic | Cards around 12 to 16px radius; full pills only for small controls |
-| Frosted glass and blur as the general surface style | Decoration standing in for hierarchy | Blur only where it does a job, such as a floating navigation bar over content |
-| Solid drop shadows with zero blur, shifted down and right | Only belongs to a deliberate neobrutalist world | A soft shadow with an offset, or a border |
-| A coloured glow with no offset | Halo, not depth | Shadow with offset and soft blur, or none |
-| Decorative mini-charts, ring gauges and empty soft panels filling the space | Chrome filling the space where substance should be | The real content, or less of the page |
-
-**Letters and symbols**
-
-| You see | Why it fails | Do instead |
-|---|---|---|
-| `[default]` Letter-spacing tighter than -0.04em (most display type reads best between -0.02em and -0.03em) | Letters start to collide | Loosen to the comfortable range |
-| Headlines set in whatever heavy font the operating system ships (Impact, Arial Black, the default sans) on an otherwise custom look | The nearest installed font is not a choice | Find and self-host a face that matches the world |
-| Monospace used to look "technical" | A costume, not a role | Mono for code, data and measurements only |
-| Text filled with a gradient | Weakens legibility and reads as stock | Weight and size; the one exception is the brief-requested hero fade in §6.5 |
-| Emoji or Unicode symbols used as icons | Inconsistent weight, platform-dependent | Pick a single icon set, or draw your own SVGs, and keep every stroke the same width |
-
-**Pictures and ornament**
-
-| You see | Why it fails | Do instead |
-|---|---|---|
-| Hand-drawn wobble faked in code: jittery SVG paths, noise filters for paper grain | Reads as clip-art | Real illustration, or crisp diagrams, geometric vectors, line animation or shaders; otherwise none |
-| A circle, polygon or radial cutout faking the outline of a person or object in a photo | The mask shows at the edges | A real alpha cut-out asset |
-| `[ban]` Ornament taken from militarist, white-supremacist or hate-group imagery, including stylised variants. No exceptions. Examples: the Confederate battle flag, Nazi-era insignia, Rising Sun rays. Reporting on them factually is not ornament | Harmful whatever the intent | Neutral forms |
-
-**Truth**
-
-| You see | Why it fails | Do instead |
-|---|---|---|
-| Copy that names an idea only to wink at it, in place of saying what the product does | A joke is not a claim; the visitor learns nothing | Say plainly what is true |
-| Illustrative values that a visitor could take as real | Misleads even when well meant | Label them as sample data and list them for replacement (§4.2) |
-| Invented prices, metrics, customer names, quotes or logos on a real product | A false claim | Supplied facts only; mark gaps as `{{price}}`, `{{testimonial}}` (§6.8) |
-
-**Mechanics that always hold** (these are `[ban]`; the brief can lift them only by explicit words, and there is rarely a reason to)
-- Links and buttons that lead nowhere.
-- Leftover placeholder or filler copy in shipped work.
-- `window.alert()` for errors.
-- Hiding the keyboard focus indicator.
-- Work on every scroll event without throttling.
-- Motion that ignores `prefers-reduced-motion`.
+| Truth and copy | Claims nobody supplied (`[ban]`), leftover filler (`[ban]`), unfilled slots, believable samples, hype and in-jokes, vague button text, shouting messages | R-003, R-004, R-009, R-010, R-021, R-044, R-049 |
+| Page structure | Interchangeable pages, template first screens, rows of identical tiles, nested cards, eyebrow labels (`[ban]`, no exceptions), ornamental numbering, competing or broken primary actions, dialogs by reflex | R-006, R-030, R-037, R-041, R-050, R-051, R-052, R-053, R-054 |
+| Surfaces and shapes | Decoration in place of a real asset, hate or militarist emblems (`[ban]`, no exceptions), gradient text and fills, glass everywhere, one-edge stripes, decorative or doubled shadows, radii off the system, a theme picked by category habit | R-018, R-019, R-020, R-028, R-029, R-040, R-046, R-057, R-058 |
+| Type | Off-scale sizes, extra-heavy weights, italics and hyphenation, oversize display, tracking past -0.04em, bad measure, reflex or system display faces, mono as costume | R-013, R-014, R-015, R-016, R-024, R-025, R-038, R-056 |
+| Colour and icons | Contrast under AA, colour as the only signal, symbols or Material sets as icons | R-017, R-034, R-045 |
+| Motion | Ignoring reduced motion (`[ban]`), per-scroll work (`[ban]`), stock easings and bounce, animated layout, one reveal everywhere, hover that moves the box, content hidden until a script runs, unrequested sound or motion | R-005, R-011, R-012, R-022, R-023, R-032, R-033, R-055 |
+| States and access | Removed focus rings, `window.alert()` errors and dead links (all `[ban]`), missing states, blank empty states, OK buttons, placeholder labels, small targets, mouse-only use | R-001, R-002, R-007, R-008, R-031, R-042, R-043, R-047, R-048 |
+| Layout and delivery | The phone check, spacing off the scale, physical directions on right-to-left pages, slow pages, an incomplete ship list | R-026, R-027, R-035, R-036, R-039 |
 
 ### 2.4 Where the sources disagree, and what taste.md does
 
@@ -436,11 +388,11 @@ Need another style? Give it the next free number in the group it belongs to and 
 
 - `[default]` Only the framework's radius steps.
 - `[default]` **Nested shapes.** `inner = outer − gap`, applied whenever the gap between the two edges is below 32px. A result of 2 or less means the inner shape stays square. Worked case: outer 16, gap 8, inner 8 (`rounded-2xl` around `rounded-lg`).
-- `[default]` Cards around 12 to 16px; full pills only for small controls (§2.3).
+- `[default]` Cards around 12 to 16px; full pills only for small controls (R-040).
 
 ### 6.4 Surfaces, borders and colour roles
 
-- `[default]` A card's border goes all the way round or not at all; never on one side only (§2.3).
+- `[default]` A card's border goes all the way round or not at all; never on one side only (R-018).
 - `[default]` Background fills are flat colours; no gradient backgrounds.
 - `[default]` Elevation is declared once per element: a border or a shadow, not both. Shadows have an offset and a soft blur.
 - `[default]` Dark surfaces come from this set: `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`. Dark mode is designed, not computed by inverting the light theme.
@@ -451,11 +403,11 @@ Need another style? Give it the next free number in the group it belongs to and 
 
 - `[default]` Headline and subheadline are each at most 680px wide.
 - `[default]` Lines break where the thought breaks, never inside a phrase.
-- `[default]` No gradient text (§2.3). **Unlock:** only when the brief explicitly asks for it, the hero headline (and nothing else) may take a soft left-to-right fade: white to `#9B9B9B` on dark, black to `#666666` on light.
+- `[default]` No gradient text (R-019). **Unlock:** only when the brief explicitly asks for it, the hero headline (and nothing else) may take a soft left-to-right fade: white to `#9B9B9B` on dark, black to `#666666` on light.
 
 ### 6.6 Icons
 
-`[default]` Use Phosphor, Solar or Iconamoon, one family per project. Not Material Icons or Material Symbols. No emoji or Unicode symbols as icons (§2.3).
+`[default]` Use Phosphor, Solar or Iconamoon, one family per project. Not Material Icons or Material Symbols. No emoji or Unicode symbols as icons (R-017).
 
 ### 6.7 Motion
 
@@ -681,18 +633,95 @@ Sketch the plan in four lines before coding (the one focal moment, what stays co
 
 ## 8. Slop and quality rules
 
-_Not written yet (next phase). Until it is, the craft floor in §2.3 and the checks in §10 are the rule set; see the interim note in §1._
+Every rule below is one row: what it forbids or requires, what to look for, how to check, the method, the severity and the fix. Cite rules by ID in critiques, audits and hand-backs ("R-019, P2, hero headline"). The tags in §2.1 still decide who wins: a rule without `[ban]` is a `[default]` the brief can lift by naming the thing, and two of them (R-006, R-046) are never lifted.
 
-Each rule will be one row. **Method** is one of:
-- `grep`: find it by searching code (class names, CSS properties, copy patterns).
-- `measure`: compute a number and compare it with a threshold (contrast ratio, line length, tracking, tap-target size).
-- `judge`: look at the rendered result and decide (identical card grids, template hero metrics).
+**Method.**
+- `grep`: a pattern you can search code for. The pattern is the first code span in the Check cell; inside the table `\|` stands for `|`. Run it case-insensitively, for example `rg -i -e '<pattern>' src/`. A hit is a lead, not a verdict: read the match, and apply any exemption the Check cell names after the pattern. Patterns avoid lookaround and backreferences and are checked in both ripgrep and JavaScript; plain `grep -E` lacks `\d`, so prefer `rg` or `grep -P`.
+- `measure`: compute a number on the rendered page or the styles and compare it with the stated threshold.
+- `judge`: look at the rendered result and decide, writing down what you compared against.
 
-**Severity:** as in §9.6.
+**Severity** follows §9.6. A rule's listed severity is the usual case; raise it when the instance blocks a task or fails WCAG AA, and lower it only with a written reason.
+
+**Order of a sweep.** Run all `grep` rules first (cheap, catches the obvious), then the `measure` rules at the §10 widths, then the `judge` rules on screenshots. Report the scope of each pass.
+
+### 8.1 Search the code (`grep`)
+
+Run these first. Each pattern is a lead: open every hit and judge it in context.
 
 | ID | Rule | Look for | Check | Method | Severity | Fix |
 |---|---|---|---|---|---|---|
-| R-000 | _(example row: format only, not a rule)_ | | | | | |
+| R-001 | `[ban]` Dead links | Links or buttons pointing at `#` or nowhere | `href=['"]#['"]\|href=['"]javascript:void` | `grep` | P1 | Wire it up, or disable it visibly |
+| R-002 | `[ban]` Focus indicator removed | Outlines turned off with nothing visible in their place | `outline:\s*(none\|0)\b\|focus:outline-none\|focus-visible:outline-none`; then confirm a visible replacement ring | `grep` | P1 | A visible focus style at 3:1 contrast |
+| R-003 | `[ban]` Filler text left in shipped work | Latin dummy text, "your headline here", "placeholder" | `lorem ipsum\|dolor sit amet\|headline (goes )?here\|your (text\|title) here` | `grep` | P1 | Write the real copy or ask for it |
+| R-004 | Template slots shipped unfilled | Mustache-style gaps such as `{{price}}` still in production output | `\{\{\s*[a-z_][a-z0-9_]*\s*\}\}` | `grep` | P1 | Fill from supplied facts, or keep the page unpublished until they arrive |
+| R-005 | `[ban]` Work on every scroll event | Scroll listeners that run without throttling | `addEventListener\(\s*['"]scroll['"]\|onscroll\s*=`; then check for an animation-frame throttle | `grep` | P1 | `IntersectionObserver`, or throttle with `requestAnimationFrame` |
+| R-006 | `[ban]` Eyebrow labels above headings. No exceptions | A small label, kicker or overline parked above section headings | `\b(eyebrow\|kicker\|overline-label\|section-label)\b`; then confirm the rendered label sits above a heading | `grep` | P1 | Delete it; the heading carries the section |
+| R-007 | `[ban]` Browser alert dialogs for errors | `alert()` used to report problems | `\bwindow\.alert\(\|(^\|[^.\w])alert\(` | `grep` | P2 | Inline, specific error messages (§6.9) |
+| R-008 | Confirm buttons that say OK | Destructive or important confirmations labelled OK, Yes or Confirm | `>\s*(ok\|yes\|confirm)\s*<`; check the dialog's action | `grep` | P2 | Repeat the action: "Delete project" |
+| R-009 | Button text that names neither the action nor the payoff | Generic verbs on buttons and links | `>\s*(learn more\|submit\|click here\|read more)\s*<` | `grep` | P2 | Verb plus payoff: "Start the 14-day trial", "Download the template" |
+| R-010 | Hype vocabulary instead of a statement | Stock marketing phrases any product could use; copy that names an idea only to wink at it | `world[- ]class\|supercharge\|harness the power\|effortless\|revolutioni[sz]e\|cutting[- ]edge\|next[- ]level\|transform your workflow`; then read the headlines for in-jokes that replace a claim | `grep` | P2 | Say what the product does, with a number if there is one (§5.3) |
+| R-011 | Animating layout properties | Transitions on position offsets, sizes or margins | `transition(-property)?:[^;]*\b(top\|left\|right\|bottom\|width\|height\|margin)\b` | `grep` | P2 | Transforms or FLIP |
+| R-012 | Sound or motion nobody asked for | Autoplaying audio, loops that keep running offscreen | `<audio[^>]*\bautoplay\|new Audio\(`; then check for consent, and that loops pause offscreen | `grep` | P2 | Play only on request; pause loops outside the viewport |
+| R-013 | A display face nobody chose | Impact, Arial Black or the default sans setting headlines on a custom look; a face from the §4.2 reflex list on a selling or showcase page without a stated reason | `font-family:[^;]*(impact\|arial black)\|fraunces\|playfair\|cormorant\|newsreader\|space grotesk\|space mono\|plus jakarta\|instrument sans\|dm serif` | `grep` | P2 | Self-host a face from the subject's world, or record a reason only that face meets (§4.2) |
+| R-014 | Display type above the ceiling | Headlines larger than 8xl (96px) without a brief asking for it | `text-9xl\|font-size:\s*(9[7-9]\|[1-9]\d{2})px` | `grep` | P2 | Step down to 8xl or smaller |
+| R-015 | Off-scale font sizes | Arbitrary size values outside the utility scale | `text-\[\d+(\.\d+)?(px\|rem)\]\|font-size:\s*(13\|15\|17\|19\|21\|22\|26\|28\|32\|40)px` | `grep` | P2 | Round down to the scale step with its line height (§6.1) |
+| R-016 | Weights heavier than bold | 800 or 900 weights | `font-(extrabold\|black)\b\|font-weight:\s*(800\|900)` | `grep` | P2 | Bold at most; size carries the rest |
+| R-017 | Icons not drawn from one approved library | Ticks, stars, arrows, rockets and sparkles typed as characters; Material Icons or Material Symbols | `[✓✔✕✖★☆→←↑↓⚡✨🚀🔥]\|material-icons\|material-symbols\|@mui/icons-material` | `grep` | P2 | Stick to one family from §6.6 and one stroke width |
+| R-018 | Accent stripe on one edge of a card | One edge of a card picked out in colour, whether by a single-side border, an inset shadow or a `::before` bar | `border-(l\|r\|t\|b\|s\|e)-[2-8]\b\|border-(left\|right\|top\|bottom)(-width)?:\s*[2-9]px\|inset\s+[2-9]px\s+0` | `grep` | P2 | Treat the whole card instead: border all round, a background tint, or an icon or word leading the title |
+| R-019 | Gradient-filled text | Text painted with a gradient through background clipping | `background-clip:\s*text\|bg-clip-text` | `grep` | P2 | Weight and size; only the brief-requested hero fade is allowed (§6.5) |
+| R-020 | Shadows used as decoration | Solid zero-blur shadows shifted to the side (outside a neobrutalist world); coloured glows with no offset; a thin border under a wide soft shadow on one card (elevation said twice) | `box-shadow:\s*-?\d+px\s+-?\d+px\s+0(px)?\s+[#a-z]\|shadow-\[-?\d+px_-?\d+px_0\|box-shadow:\s*0(px)?\s+0(px)?\s+[1-9]\d*px`; then look at each card for a border plus a wide shadow | `grep` | P2 | A soft shadow with an offset, a border, or nothing; never both on one card |
+| R-021 | Shouting system messages | Exclamation marks or cheerful interjections in toasts, errors and confirmations | `(toast\|notify\|snackbar\|message)[.\w]*\(\s*['"][^'"]*![^'"]*['"]` | `grep` | P3 | Calm and exact: what happened, and what to do if anything (§6.8) |
+| R-022 | Easing off the base curve | `linear`, `ease-in-out` or plain `ease` on interface transitions; bounce or elastic on routine changes | `\bease-(linear\|in-out)\b\|transition[^;{]*\s(linear\|ease-in-out\|ease)\s*;\|\b(bounce\|elastic)\b`; bounce is fine when the brand's character asks for it | `grep` | P3 | The base curve (§6.7) |
+| R-023 | Hover that moves the hovered box | Scale or translate on the element under the pointer | `hover:(-?translate-[xy]\|scale)-`; or `:hover` rules that transform the same element | `grep` | P3 | Change colour or move a child; press may scale (§6.7) |
+| R-024 | Italics or automatic hyphenation in the interface | Italic labels, headings or body copy; words split with hyphens at line ends | `font-style:\s*italic\|\bitalic\b\|hyphens:\s*auto\|\bhyphens-auto\b`; quotations and titles of works are exempt from the italics part | `grep` | P3 | Upright type, weight for emphasis; turn hyphenation off and rewrite lines that break badly |
+| R-025 | Letter-spacing tighter than -0.04em | Display type squeezed until letters collide | `letter-spacing:\s*-0?\.(0[5-9]\|[1-9])\d*em\|tracking-\[-0?\.(0[5-9]\|[1-9])\d*em\]` | `grep` | P3 | -0.02em to -0.03em for large type |
+| R-026 | Physical directions on right-to-left pages | Left and right properties where the page supports RTL | `(margin\|padding)-(left\|right):\|\b(ml\|mr\|pl\|pr)-\d`; only when the product ships RTL locales | `grep` | P3 | Logical properties (`margin-inline-start`, `ms-`, `ps-`) |
+| R-027 | Spacing values outside the scale | Arbitrary paddings, margins and gaps | `\b(p\|m\|gap\|space-[xy])[trblxy]?-\[\d+(\.\d+)?px\]\|(padding\|margin\|gap):\s*(5\|6\|7\|10\|14\|18\|20\|22\|28\|30)px` | `grep` | P3 | Snap to the nearest §6.2 token |
+| R-028 | Glass as the general surface style | Blurred translucent panels on cards, sections and buttons | `backdrop-filter\|backdrop-blur`; more than the floating navigation fails | `grep` | P3 | Solid surfaces; keep blur for the navigation bar |
+| R-029 | Gradient or patterned background fills | Linear, radial or conic gradients as fills; stripes or graph-paper grids drawn in CSS as texture | `(linear\|radial\|conic)-gradient\(\|bg-gradient-to-\|repeating-(linear\|radial)-gradient`; legibility overlays on photos and patterns over a real map, chart or blueprint are exempt | `grep` | P3 | Flat fills from the palette (§6.4) |
+| R-030 | Decorative section numbers | Big "01 / 02 / 03" markers on sections whose order carries no meaning | `>\s*0[1-9]\s*[./·—-]?\s*<`; then check whether the order is real information | `grep` | P3 | Remove them, unless the sequence is real (steps, a process) |
+
+### 8.2 Measure (`measure`)
+
+Run these on the rendered page at the §10 widths, or on computed styles.
+
+| ID | Rule | Look for | Check | Method | Severity | Fix |
+|---|---|---|---|---|---|---|
+| R-031 | Touch targets too small | Tap areas under 44px (24px is the hard minimum) | Measure hit areas at phone width | `measure` | P1 | Enlarge to 44px or add spacing that compensates |
+| R-032 | Content hidden until a script runs | Sections that stay invisible if JavaScript fails | Load the page with JavaScript disabled; every section must be readable | `measure` | P1 | Visible by default; animate from a visible state |
+| R-033 | `[ban]` Motion that ignores reduced-motion settings | Animations and transitions with no `prefers-reduced-motion` handling | For each file with keyframes, transitions or animation libraries, confirm a reduced-motion branch exists and keeps meaningful feedback | `measure` | P1 | Drop travel, keep short fades and state changes (§6.7) |
+| R-034 | Contrast below WCAG AA | Body text and placeholders under 4.5:1; large text, controls, icons and focus rings under 3:1 | Measure each colour pair on its actual background, in every theme | `measure` | P1 | Adjust the lighter or darker side until the threshold is met |
+| R-035 | Slow pages | Largest Contentful Paint 2.5s or more, Interaction to Next Paint 200ms or more, Cumulative Layout Shift 0.1 or more | Measure on a throttled mid-range profile | `measure` | P1 | Fix the measured bottleneck (§7.5 optimize) |
+| R-036 | The phone check fails | Horizontal overflow, labels spilling out of buttons, the main action below the first screen | Screenshot at 390 by 844px; compare `scrollWidth` with the viewport; find the primary action | `measure` | P1 | Recompose for the narrow layout (§7.3 adapt); move or repeat the action higher |
+| R-037 | More than one primary action in the first screen | Two or more equally loud buttons competing above the fold | Screenshot at 390px and 1280px; count buttons with primary styling in view | `measure` | P1 | Keep one primary; demote the rest to secondary or text links |
+| R-038 | Lines too long or too short to read | Running text outside the measure | Measure characters per line at each width: 65 to 75 target, 45 to 75 tolerated | `measure` | P2 | Cap the column width (`max-width` in `ch`) |
+| R-039 | Ship list incomplete | Missing privacy and terms links, 404 page, favicon, title, description, share image, skip link, landmarks or alt text | Tick every §6.10 row against the build | `measure` | P2 | Add what is missing |
+| R-040 | Radii off the system | Cards above 16px radius, pills on large containers, nested shapes whose curves do not match | Read computed `border-radius`; for nested pairs with a gap under 32px, check inner = outer − gap (square when 2 or less) | `measure` | P3 | Cards 12 to 16px, pills only for small controls; recompute inner radii (§6.3) |
+
+### 8.3 Look and decide (`judge`)
+
+Run these on screenshots, writing down what you compared against.
+
+| ID | Rule | Look for | Check | Method | Severity | Fix |
+|---|---|---|---|---|---|---|
+| R-041 | The primary action does not work | A main button that errors, leads nowhere or needs a missing backend | Use it, end to end, on the running build | `judge` | P0 | Wire it up, or show a clear disabled state with the reason |
+| R-042 | Missing interaction states | A button that gives no sign it was pressed, a list that shows nothing while it loads, a form that fails silently | Take each control and each data view down the rows of the §6.9 table and note any row it lacks | `judge` | P1 | Add the missing states |
+| R-043 | Not usable without a mouse | Functions that appear only on hover; tab or reading order that jumps around the page | Complete the main tasks by touch only and by keyboard only; compare tab order with the visual order | `judge` | P1 | Make every function reachable by tap and keyboard; fix DOM order and avoid positive `tabindex` |
+| R-044 | `[ban]` Claims on a real product that nobody supplied | Prices, user counts, ratings, benchmarks, customer logos, quotes, integrations | Trace each claim on the page to the brief or a source the person gave; anything untraceable fails | `judge` | P1 | Replace with a marked slot (`{{price}}`) and list it for the person |
+| R-045 | Colour as the only signal | Status, errors or selection shown by colour alone | View in greyscale; can every state still be told apart? | `judge` | P1 | Add an icon, a word or a shape |
+| R-046 | `[ban]` Hate or militarist emblems as ornament. No exceptions | Symbols of militarism, supremacy or hate movements, stylised or not, used as decoration | Review every icon, pattern and illustration; factual documentation is exempt | `judge` | P1 | Replace with neutral forms |
+| R-047 | Blank empty states | Empty panels or a bare "No results" | Empty the view every way it can be emptied (a new account, a search with no match, filters that exclude everything, a user without permission, a failed request) and read what each one says | `judge` | P2 | Say what will appear, why it helps, and the first action (§6.9) |
+| R-048 | Placeholders used as labels | Inputs whose only label is the placeholder | Inspect each form field for a visible label and an accessible name | `judge` | P2 | Visible label; placeholder shows an example |
+| R-049 | Sample content that a visitor could believe | Invented people, numbers or companies in a demo without a sample label | Find every piece of illustrative data; check a visitor can tell it is sample, and that a replace-before-launch list exists | `judge` | P2 | Label it as sample and hand over the list (§4.2) |
+| R-050 | A card inside a card | Bordered or shadowed boxes nested in each other | Inspect the DOM or screenshot for container depth of two or more | `judge` | P2 | One container; group the inner parts with spacing |
+| R-051 | A modal by reflex | A dialog for edits or choices that need neither interruption nor locked focus | List every dialog; for each, ask whether inline, a disclosure or a separate step would do | `judge` | P2 | Move the task inline or into the flow |
+| R-052 | A template first screen | Text left with product right and logos beneath; a centred headline over three cards; or the big-stat hero (oversized figure, tiny caption, a strip of lesser numbers) | Grey out colour and imagery in a screenshot of the first screen and compare with these patterns | `judge` | P2 | Let the chosen world shape the structure (§4.3); lead with the product working |
+| R-053 | Rows of identical icon tiles as the page's backbone | Equal tiles of icon, short title and two lines, repeated as the main structure | Count sections built from equal tiles; more than one, or the only argument of the page, fails | `judge` | P2 | Vary the form by content: a comparison, a sequence, one large worked example |
+| R-054 | The page could belong to any product, or lands on a machine-default look | Composition, type and colour that survive swapping in another product's name; one of the four calibration looks (§4.2) when the brief left the look open | Run the §9.2 specificity verdict and list each interchangeable part; compare the result with the four calibration looks | `judge` | P2 | Rework the listed parts, starting with the first screen; if the whole look is the rut, return to direction finding (§4.2) |
+| R-055 | The same reveal on every section | Every block fading and rising into view the same way | Scroll the page; count sections with identical entrance motion | `judge` | P3 | One authored moment; most sections simply appear |
+| R-056 | Monospace as a technical costume | Mono used for headings, body or labels that are not code, data or measurements | Find mono font usage and check what each instance sets | `judge` | P3 | Mono only for code, data and measurements |
+| R-057 | Decoration standing in for a missing asset | Gradients, glass, icon squares, filler mini-charts or ring gauges where real content belongs; a circle or polygon mask faking a cut-out; paper grain or jittery paths faking hand-drawn work | Point at each decorative element and name the content it stands in for | `judge` | P3 | Make or source the real asset (an alpha cut-out, a real illustration, the real data); otherwise remove the decoration |
+| R-058 | Light or dark by category habit | A theme picked because the category usually looks that way | Ask for the one-sentence setting (who, where, what light); check the theme follows it | `judge` | P3 | Decide from the setting (§4.2); when dark, use the §6.4 surfaces |
 
 ## 9. Critique and audit protocol
 
@@ -702,7 +731,7 @@ A **critique** asks whether the design is good for its people and its product. A
 
 Judgement comes before measurement, so tool output cannot anchor taste. Run two passes:
 - **Pass A, judgement:** look at the rendered result and the source, then work through §9.2 to §9.4.
-- **Pass B, evidence:** run every mechanical check available (the §2.3 floor, any detector, screenshots at the §10 widths). Say exactly what was scanned; a clean scan of the wrong files is not a clean result.
+- **Pass B, evidence:** run every mechanical check available (the §8 `grep` and `measure` rules, any detector, screenshots at the §10 widths). Say exactly what was scanned; a clean scan of the wrong files is not a clean result.
 
 If you can hand the passes to two separate agents that cannot see each other's work, do so. If you cannot, the report's first line says `DEGRADED: single context (<reason>)`. A critique that was degraded without saying so has failed.
 
@@ -841,7 +870,7 @@ Check the rendered result in batches. No running app? Work from screenshots in t
 - [ ] Every §6.9 state, including success; long, missing and translated content; the full keyboard path.
 - [ ] Content stays visible with scripts off or failing; loops stop offscreen.
 - [ ] Every requirement in the brief is present and can be found in a few seconds; copy follows §7 clarify with no invented claims.
-- [ ] The §2.3 floor is clean, or each exception is justified by the brief.
+- [ ] Every §8 rule passes, or each exception is justified by the brief and listed with its rule ID.
 
 Optional: if impeccable is installed, run `npx impeccable detect <path>` and treat its findings as authoritative for the mechanical checks.
 

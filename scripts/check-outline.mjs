@@ -47,7 +47,7 @@ function selfTest(taste, credits) {
   const mutations = {
     "drop section 8 heading": [taste.replace(/^## 8\. .*$/m, ""), credits],
     "swap sections 3 and 4": [swap(taste, /^## 3\. /m, /^## 4\. /m, /^## 5\. /m), credits],
-    "drop rules-table header": [taste.replace(TABLE, "| x |"), credits],
+    "drop rules-table header": [taste.replace(new RegExp(TABLE.source, "gm"), "| x |"), credits], // every §8.x table carries the header
     "remove MIT from taste.md": [taste.replaceAll("MIT", "M-I-T"), credits],
     "remove impeccable pin from credits": [taste, credits.replace("pbakaus/impeccable@bd7958fb", "x")],
     "add a T-007 rule id": [taste + "\n| T-007 | x | x | x | grep | P2 | x |\n", credits],
