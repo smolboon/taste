@@ -41,8 +41,8 @@ Builder scores only; no verifier has re-scored. Δ is against the first audit of
 | 9 | RAM usage | n/a proposed | – | | no runtime |
 | 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 6.7 KB. Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
 | 11 | Capabilities | scored | 3.0 | 0.0 | product not written (sections 1–11 are outlines in this PR) |
-| 12 | Features | scored | 4.0 | 0.0 | outline, rule-table format, credits, size ceiling; decisions now reflected in §2 |
-| 13 | Functionality | scored | 8.0 | 0.0 | size ceiling seen failing in self-test; outline check seen rejecting 6 mutations |
+| 12 | Features | scored | 4.0 | 0.0 | outline, rule-table format, credits, size report; decisions now reflected in §2 |
+| 13 | Functionality | scored | 8.0 | 0.0 | size check is report-only since D-011; outline check seen rejecting 6 mutations |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | Phase 5 eval |
 | 17 | Review rigor | unscored | – | | no independent review |
 | 18 | Sanity | scored | 8.0 | 0.0 | CI green |

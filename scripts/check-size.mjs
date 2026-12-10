@@ -1,70 +1,43 @@
 #!/usr/bin/env node
-// Size check for taste.md. Zero dependencies (Node >= 18).
-// Usage: node scripts/check-size.mjs [file]      exit 1 if file > hard ceiling
-//        node scripts/check-size.mjs --self-test  proves the check fails above the ceiling
+// Size report for taste.md. Report only: the owner removed every size cap (2026-12-10, D-011).
+// Size is never a reason to fail CI or to cut content. Zero dependencies (Node >= 18).
+// Usage: node scripts/check-size.mjs [file]      prints bytes; always exits 0 when the file exists
+//        node scripts/check-size.mjs --self-test  proves a very large file still exits 0
 import { statSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-// 1 KB = 1000 bytes (decimal, stricter than KiB).
-export const TARGET_MIN = 45_000;
-export const TARGET_MAX = 60_000;
-export const CEILING = 70_000;
-
-export function classify(bytes) {
-  if (bytes > CEILING) return "fail";
-  if (bytes < TARGET_MIN) return "under-target";
-  if (bytes > TARGET_MAX) return "over-target";
-  return "in-target";
+export function report(bytes) {
+  return `${bytes} bytes (${(bytes / 1000).toFixed(2)} KB, 1 KB = 1000 bytes) · report only, no cap`;
 }
 
 function check(file) {
-  const bytes = statSync(file).size;
-  const state = classify(bytes);
-  const kb = (bytes / 1000).toFixed(2);
-  console.log(`${file}: ${bytes} bytes (${kb} KB) · target ${TARGET_MIN / 1000}-${TARGET_MAX / 1000} KB · ceiling ${CEILING / 1000} KB · ${state}`);
-  if (state === "fail") {
-    console.error(`FAIL: ${file} is ${bytes - CEILING} bytes over the ${CEILING / 1000} KB hard ceiling.`);
-    return 1;
-  }
-  if (state !== "in-target") console.log(`note: ${state} (informational in Phases 1-4; must be in-target at release, Phase 5).`);
+  console.log(`${file}: ${report(statSync(file).size)}`);
   return 0;
 }
 
 function selfTest() {
   const dir = mkdtempSync(join(tmpdir(), "taste-size-"));
   const self = fileURLToPath(import.meta.url);
-  const cases = [
-    ["at-ceiling", CEILING, 0],
-    ["over-ceiling", CEILING + 1, 1],
-  ];
   let ok = true;
-  for (const [name, size, want] of cases) {
-    const f = join(dir, `${name}.md`);
+  for (const size of [10, 70_001, 250_000]) {
+    const f = join(dir, `s${size}.md`);
     writeFileSync(f, "x".repeat(size));
     const r = spawnSync(process.execPath, [self, f], { encoding: "utf8" });
-    const pass = r.status === want;
+    const pass = r.status === 0 && r.stdout.includes(`${size} bytes`);
     ok &&= pass;
-    console.log(`self-test ${name}: ${size} bytes -> exit ${r.status} (want ${want}) ${pass ? "ok" : "MISMATCH"}`);
+    console.log(`self-test ${size} bytes -> exit ${r.status}, reported ${pass ? "ok" : "MISMATCH"}`);
   }
-  for (const [bytes, want] of [[1000, "under-target"], [TARGET_MIN, "in-target"], [TARGET_MAX, "in-target"], [TARGET_MAX + 1, "over-target"], [CEILING + 1, "fail"]]) {
-    const got = classify(bytes);
-    const pass = got === want;
-    ok &&= pass;
-    console.log(`self-test classify(${bytes}) = ${got} (want ${want}) ${pass ? "ok" : "MISMATCH"}`);
-  }
+  const missing = spawnSync(process.execPath, [self, join(dir, "nope.md")], { encoding: "utf8" });
+  ok &&= missing.status !== 0;
+  console.log(`self-test missing file -> exit ${missing.status} (want non-zero) ${missing.status !== 0 ? "ok" : "MISMATCH"}`);
   rmSync(dir, { recursive: true, force: true });
   return ok ? 0 : 1;
 }
 
 const args = process.argv.slice(2);
-if (args[0] === "--self-test") process.exit(selfTest());
+if (args.includes("--self-test")) process.exit(selfTest());
 const file = args[0] ?? join(fileURLToPath(new URL(".", import.meta.url)), "..", "taste.md");
-try {
-  process.exit(check(file));
-} catch (e) {
-  console.error(`FAIL: cannot read ${file}: ${e.message}`);
-  process.exit(1);
-}
+try { process.exit(check(file)); } catch (e) { console.error(`FAIL: cannot read ${file}: ${e.message}`); process.exit(1); }

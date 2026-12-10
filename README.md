@@ -11,12 +11,12 @@ Nothing is vendored and there are no dependencies. See [CREDITS.md](./CREDITS.md
 ## Use
 Give an agent `taste.md` with: `Follow taste.md for this UI.`
 
-## Size budget
-Target 45–60 KB, hard ceiling 70 KB (1 KB = 1000 bytes).
+## Checks
+No size cap (owner decision D-011, 2026-12-10): size is reported only and is never a reason to cut content.
 
 ```bash
-node scripts/check-size.mjs             # fails (exit 1) above 70 KB
-node scripts/check-size.mjs --self-test # proves the ceiling check fails when it should
+node scripts/check-size.mjs             # reports taste.md bytes (never fails on size)
+node scripts/check-size.mjs --self-test # proves a large file still passes
 node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 ```
@@ -26,18 +26,18 @@ Owner decisions (2026-12-10): the brief decides when sources disagree; MIT; no F
 
 The content is written in phases (one draft PR each):
 
-| Phase | Scope | Size budget (cumulative) |
-|---|---|---|
-| 1 | Scaffold, credits, size check, smort loop docs | skeleton |
-| 2 | Distill ai-design-skills (§3, §5, §6) | ≤ 25 KB |
-| 3 | Distill impeccable (§2, §4, §7, §9, §10) | ≤ 45 KB |
-| 4 | Design checks as numbered text rules (§8) | section ≤ 10 KB |
-| 5 | Eval on fixtures, trim, release v0.1 | 45–60 KB |
+| Phase | Scope |
+|---|---|
+| 1 | Scaffold, credits, size report, smort loop docs |
+| 2 | Distill ai-design-skills (§3, §5, §6) |
+| 3 | Distill impeccable (§2, §4, §7, §9, §10) |
+| 4 | Design checks as numbered text rules (§8) |
+| 5 | Eval on fixtures, release v0.1 |
 
 ## Repo layout
 - `taste.md`: the deliverable
 - `CREDITS.md`, `licenses/`: attribution and upstream license texts
-- `scripts/`: size and outline checks (Node, no dependencies)
+- `scripts/`: size report and outline checks (Node, no dependencies)
 - `docs/`: condensed plan and owner decision records
 - Loop docs (smort, template 2026-11-20.v2): `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`
 

@@ -13,9 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: taste.md size (fails above 70 KB)
+      - name: taste.md size (report only, no cap)
         run: node scripts/check-size.mjs
-      - name: Size-check self-test
+      - name: Size-report self-test
         run: node scripts/check-size.mjs --self-test
       - name: Outline, credits and rule-ID format
         run: node scripts/check-outline.mjs

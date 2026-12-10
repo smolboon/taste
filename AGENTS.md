@@ -36,7 +36,7 @@ Each rule is absolute. If a task seems to need breaking one, park the task (1.6)
 - No spending. Never print, log or commit secrets.
 - Never copy text under AGPL, noncommercial or use-restricted terms (e.g. Impeccable's `extension/` assets: MPL-2.0, OFL-1.1).
 - Rewrite upstream content in taste's own words; keep the credits in `CREDITS.md`.
-- `taste.md` must stay at or below 70,000 bytes (hard ceiling); target 45–60 KB at release.
+- `taste.md` has no size cap (D-011); its size is reported by `check-size.mjs` and is never a reason to cut content.
 Do not touch these PRs, branches or paths in any way: `main` (never push); upstream clones are read-only.
 1.1 **One draft PR per project (default mode).** One feature branch and one draft PR against `main`; tasks are commits on it. Before opening a PR, check for an open one and push to it. Never stack PRs on intermediate branches. Parallel-lanes mode (TASKS.md §7) is the only exception and needs an owner decision (D-nnn).
 1.2 **Merging.** Only the configured merger (`PROGRAM.md` §0: owner) merges, and only PRs listed merge-ready in a gate brief. Nobody else merges or pushes to `main`. No force-push to `main`, no admin overrides, no auto-merge.
@@ -74,7 +74,7 @@ No Python in the repo. (One-off analysis scripts on the box are allowed, but the
 Any runtime dependency, `package.json`, or build step for the deliverable; copying upstream text; vendoring either upstream.
 
 ### 2.5 Budgets
-The budget is the measured baseline on `main`, recorded in ARCHITECTURE-TDD.md §13; a PR may not regress it by more than 5%. `taste.md` has an absolute ceiling of 70,000 bytes (target 45,000 to 60,000 at release).
+The budget is the measured baseline on `main`, recorded in ARCHITECTURE-TDD.md §13; a PR may not regress it by more than 5%. `taste.md` has no size cap (D-011); only its size is reported.
 
 MUST: record measured numbers next to budgets (ARCHITECTURE-TDD.md §13), with the hardware and backend they ran on.
 MUST NOT: raise a budget to make an audit pass; override one only through an ADR. A budget that conflicts with an owner hard rule (§1.0) does not apply.
@@ -84,8 +84,8 @@ MUST NOT: raise a budget to make an audit pass; override one only through an ADR
 Run the gate command locally before pushing; CI runs the same set.
 
 ```bash
-node scripts/check-size.mjs               # taste.md <= 70,000 bytes; reports the 45-60 KB band
-node scripts/check-size.mjs --self-test   # proves the ceiling check fails when it should
+node scripts/check-size.mjs               # reports taste.md bytes (no cap)
+node scripts/check-size.mjs --self-test   # proves the report never fails on size
 node scripts/check-outline.mjs            # sections, credits, rule-ID format; --self-test has negative controls
 # Verification scripts: inventory in TASKS.md §6.1
 ```

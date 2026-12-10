@@ -6,7 +6,7 @@ taste v0.0 (skeleton, Phase 1) · 2026-12-10 · License: MIT (see `LICENSE`; sou
 >
 > **Status.** This is the Phase 1 skeleton. Headings and the rules-table format are fixed; the content of each section is written in Phases 2–4. A section marked _(Phase n)_ is not written yet. Do not treat an empty section as "no rules".
 
-**Size budget:** target 45–60 KB, hard ceiling 70 KB (70,000 bytes). Checked by `scripts/check-size.mjs`. Design rules are numbered `R-nnn` (task IDs in the repo use `T-nnn`).
+Design rules are numbered `R-nnn`.
 
 **Provenance (pinned upstream commits this file is distilled from):**
 - Impeccable: `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10), Apache-2.0.

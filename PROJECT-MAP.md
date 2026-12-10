@@ -63,10 +63,10 @@ SYS taste
 | Field | Value |
 |---|---|
 | Purpose | Ship one self-contained design-rules file, taste.md, for coding agents |
-| Responsibilities | Distill two upstreams in taste's own words; keep attribution; stay within size budget |
+| Responsibilities | Distill two upstreams in taste's own words; keep attribution |
 | Non-responsibilities | Running or shipping a detector; vendoring upstream |
 | Requirements traced | FR-001–FR-005, NFR-001–NFR-003 |
-| Budgets / baselines | taste.md ≤ 70,000 bytes ceiling; target 45,000–60,000 at release. Measured 6,583 bytes on 2026-12-10, box (Linux x86_64) |
+| Budgets / baselines | No size cap (D-011); size reported. Measured 6,583 bytes on 2026-12-10, box (Linux x86_64) |
 | Status | in-progress |
 | Source path | `.` |
 | Risks | Upstream drift; verbatim copying (guarded by the overlap check from Phase 2) |
@@ -81,7 +81,7 @@ SYS taste
 | Interfaces | Markdown read by an agent; section numbering stable |
 | Inputs / outputs | upstream content (ideas only) / one markdown file |
 | Requirements traced | FR-001, FR-002 |
-| Budgets | ≤ 70,000 bytes |
+| Budgets | none (size reported, D-011) |
 | Status | in-progress (skeleton with all headings) |
 | Source path | `taste.md` |
 | Dependencies | X-001, X-002 (content sources, read-only, not linked) |
@@ -136,7 +136,7 @@ SYS taste
 | Field | Value |
 |---|---|
 | Level, parent | subsystem of SYS |
-| Purpose | Automated checks that enforce the size ceiling and the scaffold structure |
+| Purpose | Automated checks that report size and enforce the scaffold structure |
 | Interfaces | exit code 0 pass / 1 fail; CI job `docs` |
 | Requirements traced | NFR-001 |
 | Status | built (Phase 1) |
@@ -147,7 +147,7 @@ SYS taste
 ### S2.C1 Size check / S2.C2 Outline check / S2.C3 CI
 | Field | Value |
 |---|---|
-| Purpose | S2.C1: fail above 70,000 bytes, report target band. S2.C2: require sections 1–11 in order, the credits heading, rules-table header, credit needles and `R-nnn` rule IDs (6 negative controls in `--self-test`). S2.C3: run both on PRs |
+| Purpose | S2.C1: report taste.md bytes (no cap). S2.C2: require sections 1–11 in order, the credits heading, rules-table header, credit needles and `R-nnn` rule IDs (6 negative controls in `--self-test`). S2.C3: run both on PRs |
 | Status | built (Phase 1) |
 
 ### S3 Licensing and attribution

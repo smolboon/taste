@@ -14,7 +14,7 @@ Toolchain versions (observed 2026-12-10 on the box): Node v24.22.1, Python 3.13.
 |---|---|
 | Summary | taste is a repository whose product is one markdown file, `taste.md`. Supporting parts: size and outline checks (Node, no dependencies), attribution files, and the smort loop docs. |
 | PRD version | 0.1 draft (`PRD.md`) |
-| Requirements covered / not yet | Covered in Phase 1: FR-003 (credits), NFR-001 (ceiling enforced), NFR-002 (license review), NFR-003 (draft PR). Not yet: FR-001/FR-002 (content), FR-004, FR-005. |
+| Requirements covered / not yet | Covered in Phase 1: FR-003 (credits), NFR-001 (size reported), NFR-002 (license review), NFR-003 (draft PR). Not yet: FR-001/FR-002 (content), FR-004, FR-005. |
 | Out of scope | PRD.md §7 |
 | Project map | PROJECT-MAP.md (draft) |
 
@@ -56,7 +56,7 @@ GitHub repo `smolboon/taste` (public). Default branch `main`; the owner is the o
 Check output in CI logs. CI on PR #1 is the evidence source (see AUDIT-LOG.md).
 
 ## 12. Testing (TDD)
-- Size check: built-in `--self-test` runs the CLI on a 70,000-byte file (expect 0) and a 70,001-byte file (expect 1), and checks `classify()` at each band boundary.
+- Size report: built-in `--self-test` runs the CLI on 10, 70,001 and 250,000-byte files (all must exit 0) and on a missing file (must fail). There is no cap (D-011).
 - Outline check: required headings in order, credit needles, no `T-nnn` ids in taste.md; `--self-test` applies 6 mutations that must each be rejected.
 - Content quality (Phase 5): fixture prompts; compare agent findings with upstream `impeccable detect`.
 
@@ -64,7 +64,7 @@ Check output in CI logs. CI on PR #1 is the evidence source (see AUDIT-LOG.md).
 
 | Metric | Budget | Measured | Measured on |
 |---|---|---|---|
-| taste.md size | ≤ 70,000 bytes ceiling; 45,000–60,000 target at release | 6,583 bytes | box, Linux x86_64, 2026-12-10 |
+| taste.md size | reported only, no cap (D-011) | 6,583 bytes | box, Linux x86_64, 2026-12-10 |
 
 ## 14. Development progress (hot: integration lane only)
 Phase 1 in review (draft PR #1). Phase 2 stacked on it.

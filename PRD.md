@@ -33,7 +33,7 @@ Evidence: owner's request, 2026-12-10 21:29 and 21:30 (Europe/Amsterdam): merge 
 
 | ID | Metric | Definition (exact formula) | Baseline | Target | Deadline | Source / instrument |
 |---|---|---|---|---|---|---|
-| SM-1 | Size | bytes of `taste.md` (1 KB = 1000 bytes) | skeleton (Phase 1; see `check-size` output) | 45,000–60,000 at release; never > 70,000 | Phase 5 | `node scripts/check-size.mjs` |
+| SM-1 | Size | bytes of `taste.md` (1 KB = 1000 bytes) | skeleton (Phase 1; see `check-size` output) | reported only, no cap (D-011) | n/a | `node scripts/check-size.mjs` |
 | SM-2 | Check coverage (guardrail on quality) | detector findings on fixtures that an agent following only taste.md also reports / all detector findings | n/a | ≥ 80% (proposal; owner can change) | Phase 5 | Phase 5 eval fixtures vs upstream `impeccable detect` |
 | SM-3 | Cold start | a fresh agent resumes from §1 START HERE alone | n/a | pass | Phase 5 | Phase 5 cold-start test |
 
@@ -53,7 +53,7 @@ Evidence: owner's request, 2026-12-10 21:29 and 21:30 (Europe/Amsterdam): merge 
 
 | ID | Category | Requirement | Measure | Target | Priority | Constituents (PROJECT-MAP.md) |
 |---|---|---|---|---|---|---|
-| NFR-001 | Size | taste.md stays small enough for one prompt | file bytes | target 45–60 KB, ceiling 70 KB | Must | S1, S2 |
+| NFR-001 | Size | taste.md size is reported; no cap (owner, D-011) | file bytes | reported in CI | Should | S1, S2 |
 | NFR-002 | Licensing | No AGPL, noncommercial or use-restricted text | license review of sources | 0 such sources used | Must | S3 |
 | NFR-003 | Process | Work lands through draft PRs on the smort loop; only the owner merges | PR state | 0 agent merges | Must | S4 |
 
