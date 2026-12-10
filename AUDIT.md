@@ -6,52 +6,52 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (Phase 3 re-review fix audit, on `taste/phase-3-impeccable`) · Commit: `89f8257` · Auditor: Taste executor (builder self-audit) · Verifier: second independent review (REVIEW-2, of `c92e51b`; overall 5.5, lowest 11 and 24 tied). The fixes in `89f8257` are **not yet re-verified** · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-10 (Phase 4 audit, on `taste/phase-4-rules`) · Commit: `f8be1a9` · Auditor: Taste executor (builder self-audit) · Verifier: none yet for Phase 4; REVIEW-2 scored Phase 3 at `c92e51b` (5.5) and its fixes (`89f8257`) are not yet re-verified · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | **5.5** (11 Capabilities: FR-004 §8 is Phase 4) · unscored 8 · n/a 1 proposed (9 RAM usage) |
-| Previous audit | Builder fix-pass 5.5; REVIEW-2 of `c92e51b`: 5.5 (11 and 24 tied) |
-| Scored domains at target (≥ 9.5) | 0/16 |
-| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 empty (FR-004), the fix pass needs a re-review, stack must merge #1 → #2 → #3 |
-| CI | `89f8257`: run 48661918955, jobs `docs` and `paraphrase-embedding-report` success. Earlier `42c1826`: run 48658439737 |
+| Overall (lowest scored domain) | **5.5** (25 Merge readiness) · unscored 9 (10 Lightweightedness now unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
+| Previous audit | Phase 3 after REVIEW-2 fixes: 5.5 (11 Capabilities). REVIEW-2 of `c92e51b`: 5.5 |
+| Scored domains at target (≥ 9.5) | 0/15 |
+| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 and the Phase 3 fixes are unreviewed; four stacked drafts must merge #1 → #2 → #3 → #4 with owner approval |
+| CI | `f8be1a9`: run 48662611766, jobs `docs` (incl. ripgrep install, rules check, rules negative controls) and `paraphrase-embedding-report` success. Phase 3 head `1f95fdf`: run 48662555055 success |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | §8 rules table still empty; the §2.3 floor stands in (FR-004 unmet) | 11 | certain × M | T-004 |
+| 1 | §8 rules have only been checked mechanically (IDs, patterns vs fixtures); no agent has swept a real page with them, so false-positive rates and judge-rule clarity are unknown | 24, 11 | M × M | T-005 |
 | 2 | Paraphrase gates are lexical (Tier A) and embedding-based (Tier B, report only); heavy paraphrase passes both (about 6/16 planted cases). The restored material was written right after reading upstream and the first draft tripped Tier A on 46 of 110 units, so the gate shaped the final wording | 24 | M × M | re-review by a second reader (T-005) |
 | 3 | No agent has yet been run with taste.md; no fixture evals | 24, 14-16 | certain × M | T-005 |
 
 ## 2. Scorecard
 
-Builder scores after the fix pass. "Review" is the independent reviewer's score of the pre-fix head `e1303a0` (blank where the reviewer did not score). Δ is against the review score where one exists, else against the Phase 2 builder score.
+Builder scores after Phase 4. "Review" is REVIEW-2's score of `c92e51b` (blank or – where it did not score). Δ is against the review score where one exists, else against the previous builder score.
 
 | # | Domain | State | Builder | Review | Δ | Evidence |
 |---|---|---|---|---|---|---|
 | 1 | Architecture | scored | 7.0 | – | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
 | 2, 3 | Memory, Swarm | unscored | – | | | |
-| 4 | Soundness | scored | 7.0 | 6.0 | +1.0 | all nine review contradictions fixed (hover vs press; one line-length rule 65-75 with 45-75 tolerated; display ceiling 8xl; agent-specific rules tagged `default`; gradient unlock in §6.11; tagline reveal in §2.4 and §6.7; precedence states the two unliftable bans; full spacing token table; 30% translation growth). The "own words" claim is now backed by a gate, but the gate is lexical |
+| 4 | Soundness | scored | 7.0 | 7.0 | 0.0 | all nine review contradictions fixed (hover vs press; one line-length rule 65-75 with 45-75 tolerated; display ceiling 8xl; agent-specific rules tagged `default`; gradient unlock in §6.11; tagline reveal in §2.4 and §6.7; precedence states the two unliftable bans; full spacing token table; 30% translation growth). The "own words" claim is now backed by a gate, but the gate is lexical |
 | 5 | Security | scored | 8.0 | 8.0 | 0.0 | no secrets, CI `contents: read`; the new CI job installs `fastembed` from PyPI (unpinned, report-only job) |
 | 6 | Safety | scored | 7.0 | 7.5 | -0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
 | 7 | Skills / tools | scored | 7.0 | 6.5 | +0.5 | the gate now scores 5-7 content-word units too (listed every run, blocking above a count ratchet `shortA.max` 4); `fastembed==0.9.1`, `numpy==2.5.5` pinned on Python 3.13. Catch rate on the planted set unchanged (5/16 A, 8/16 B) |
-| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 6.5 | +0.5 | repo meta removed from taste.md; decision tables (§1 jobs, §4.1 mode matrix, §7 symptom→move); interim rule replaces dead §8 references. File is long (93 KB, 16 KB of it license texts) |
+| 8 | Ergonomics (incl. LLM usability) | scored | 7.5 | 7.0 | +0.5 | §8 is a sweep in order (grep, then measure, then judge), every row has a recipe and a fix; §2.3 is a one-table ID index; interim note gone. File is 110.6 KB (16 KB licence texts) |
 | 9 | RAM usage | n/a proposed | – | | | no runtime |
-| 10 | Lightweightedness | scored | 6.0 | – | -0.5 | taste.md 93,475 B (report only, D-011; size is not a reason to cut). Loop docs unchanged ~103 KB |
-| 11 | Capabilities | scored | 5.5 | 5.0 | +0.5 | FR-001 better (no dead refs, no meta), FR-002 gate-backed, FR-003 met inside the file (§11), FR-005 met; FR-004 (§8 rules) still unmet, a Must. Anchor 6 = "Musts missing" caps this below 6 |
-| 12 | Features | scored | 6.5 | 5.5 | +1.0 | restored: craft floor (§2.3), direction contract, composition tests, truth vs demonstration, mode self-checks and sample-screen content, heuristic anchors and calibration, working-memory caps, eight overload patterns, five personas with probes and a selection table, project-persona template, report order, audit anchors and RTL notes, refine-move depth (polish taxonomy, harden matrix, adapt table, animate by meaning, optimize table), DESIGN.md outline, discovery cadence, headline patterns, tagline reveal recipe, token table |
-| 13 | Functionality | scored | 7.5 | 6.0 | +1.5 | every check has a self-test or negative control; the gate fails on 5 planted paraphrases (CI step) |
+| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 110,554 B |
+| 11 | Capabilities | scored | 7.0 | 5.5 | +1.5 | FR-004 built: 58 R-rules (grep 30, measure 10, judge 18; P0 1, P1 18, P2 24, P3 15), each with look-for, check, method, severity, fix; FR-001-005 all present. Not 8: nothing is verified by an agent eval yet |
+| 12 | Features | scored | 7.5 | 7.0 | +0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
+| 13 | Functionality | scored | 7.5 | 7.0 | +0.5 | `check-rules.mjs`: 30 grep patterns pass their positive and negative fixtures in JS and ripgrep; 11 mutations rejected; outline self-test now removes every §8 header |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
-| 17 | Review rigor | scored | 6.5 | 6.5 | 0.0 | second review acted on item by item (D-015); its fixes are not yet re-verified |
+| 17 | Review rigor | scored | 6.0 | 6.5 | -0.5 | §8 and the Phase 3 fixes have had no independent read yet |
 | 18 | Sanity | scored | 8.0 | 8.0 | 0.0 | CI run 48658439737 `docs` job success; local runs of every check exit 0 |
 | 19 | Hygiene | scored | 7.0 | 6.0 | +1.0 | false copyright claim corrected in §11, CREDITS (2 places) and D-013 (with a correction note); one `figma-designer` wording in D-004, §11, CREDITS; T-004 size line dropped |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
-| 23 | Verifiability | scored | 7.0 | 6.0 | +1.0 | planted fixture committed and asserted; ratchet file; reviewer's method adopted; still no `scripts/verify/*` and no re-verification |
-| 24 | QA / output quality | scored | 6.0 | 5.5 | +0.5 | the 16 avoidable short near-copies listed in REVIEW-2 rewritten (builder scorer: short flagged 12 → 4, the 4 are facts: contrast thresholds, claim types, share tags, score bands; the reviewer's own scorer counted 22, so counts are scorer-dependent); §2.3 regrouped by where the problem shows, §4.3 a when-to-test table with taste's own examples, §9.3 grouped by cost; §4.2 "before the web"; Arabic-script table in §7. Tier B ≥ 0.70 rose 21 → 26 of 281 units, mostly meaning-preserving rewrites of facts and the new Arabic-script table. Not re-verified; no agent has used the file |
-| 25 | Merge readiness | scored | 6.0 | 5.5 | +0.5 | the four REVIEW-2 merge blockers for phase 3 are addressed (copyright, short near-copies, §2.3/§4.3/§9.3 mirrors, §11 wording); needs re-verification and owner approval; stack order #1 → #2 → #3 → #4 |
+| 23 | Verifiability | scored | 7.0 | 7.0 | 0.0 | planted fixture committed and asserted; ratchet file; reviewer's method adopted; still no `scripts/verify/*` and no re-verification |
+| 24 | QA / output quality | scored | 6.0 | 5.5 | +0.5 | Phase 3 fixes (short near-copies 12 → 4 facts, three mirrors regrouped); §8 written from taste's own recipes, ordered by method and severity (no upstream list order), no detector names; gate: Tier A 0/284, short 4/378 (ratchet 4), no mirrored section; Tier B ≥ 0.70 23/284, two of them §8 cells (shadow look-for, stripe fix). Not higher: unreviewed, no agent eval |
+| 25 | Merge readiness | scored | 5.5 | 5.5 | 0.0 | four stacked drafts; Phase 3 fixes and Phase 4 both awaiting independent review; owner approval needed; CI green on each head |
 
-Overall = lowest scored domain: **5.5** (11 Capabilities; §8 lands in Phase 4). Not at target.
+Overall = lowest scored domain: **5.5** (25 Merge readiness). Not at target.
 
 ## 3. Findings (all domains)
 
@@ -71,6 +71,8 @@ Overall = lowest scored domain: **5.5** (11 Capabilities; §8 lands in Phase 4).
 | 19-02 | P3 | Template-format slots remain in loop docs | grep | keep (format templates); fill as used | T-006 | open |
 | 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
 | 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
+| 11-02 | P1 | §8 rules table empty (FR-004) | taste.md §8 | write 40-60 rules with checks | T-004 | fixed in Phase 4 (58 rules, D-014) |
+| 24-04 | P2 | §8 grep patterns are fixture-tested only; real-code false-positive rate unknown | check-rules.mjs | run the sweep on two or three real repos and record hit precision | T-005 | open |
 | 24-03 | P1 | REVIEW-2: false copyright claim; short near-copies outside the gate; §2.3/§4.3/§9.3 mirrors; §11 overstated; "fifty years"; vague RTL; figma-designer wording; T-004 size line; fastembed unpinned | REVIEW-2 §6 | fix all | T-003 | fixed in `89f8257` (D-015); re-verification pending |
 | 24-01 | P2 | Verbatim and lexical gates miss heavy paraphrase | planted fixture: 6/16 pass both tiers | Phase 5: second-agent read of the flagged list and the whole file | T-005 | open (narrowed by D-012) |
 | 24-02 | P2 | §11 is exempt from the overlap checks | check-overlap.mjs | license blocks must equal `licenses/*` byte for byte; other prose capped at 4,000 B | – | fixed (D-013) |

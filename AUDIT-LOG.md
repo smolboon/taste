@@ -173,3 +173,23 @@ Domains audited: 7, 17, 19, 24, 25 · Overall (lowest scored): 5.5 (11 Capabilit
 ### Gate decisions
 - CI run 48661918955 on `89f8257`: `docs` success (incl. the new short-unit line: 4 ≤ ratchet 4), `paraphrase-embedding-report` success with the pinned versions.
 
+## 2026-12-10 (Phase 4: §8 rules table)
+
+Audit run: ad hoc, 23:30 · Branch head: `f8be1a9` (taste/phase-4-rules, stacked on `1f95fdf`) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 8, 10, 11, 12, 13, 17, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 3 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 8 | Ergonomics | 7.0 | 7.5 | 7.5 | +0.5 | #4 / T-004 | sweep order, ID index in §2.3, interim note removed |
+| 10 | Lightweightedness | 6.0 | unscored | – | – | measurement change (D-011) | size reported only: 110,554 B |
+| 11 | Capabilities | 5.5 | 7.0 | 7.0 | +1.5 | #4 / T-004, D-014 | 58 rules; FR-004 built, not eval-verified |
+| 12 | Features | 7.0 | 7.5 | 7.5 | +0.5 | #4 | rules table |
+| 13 | Functionality | 7.5 | 7.5 | 7.5 | 0.0 | #4 | check-rules with fixtures and 11 mutations (REVIEW-2 had 7.0) |
+| 17 | Review rigor | 6.5 | 6.0 | 6.0 | -0.5 | #4 | §8 unreviewed |
+| 25 | Merge readiness | 6.0 | 5.5 | 5.5 | -0.5 | #4 | four stacked drafts, two unreviewed layers |
+
+### Gate decisions
+- CI run 48662611766 on `f8be1a9`: `docs` success (ripgrep installed; `check-rules --require-rg` PASS; rules negative controls PASS; paraphrase gate Tier A 0, short 4 ≤ 4), `paraphrase-embedding-report` success.
+- Pushes: `taste/phase-4-rules` was rebased twice onto the updated Phase 3 head and pushed with `--force-with-lease=taste/phase-4-rules:<expected sha>` each time; Phase 3 pushes were fast-forward. Nothing pushed to `main`; nothing merged.
+
