@@ -27,3 +27,8 @@ jobs:
         run: scripts/fetch-upstream.sh
       - name: No shared 8-word run with either upstream
         run: node scripts/check-overlap.mjs
+      - name: Paraphrase self-test
+        run: node scripts/check-paraphrase.mjs --self-test
+      - name: Close-paraphrase report (informational; known gap, see D-010)
+        continue-on-error: true
+        run: node scripts/check-paraphrase.mjs --top 10

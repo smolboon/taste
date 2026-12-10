@@ -4,7 +4,7 @@ taste distills design guidance from two upstream projects. Their text is rewritt
 
 | Source | Pinned commit | License | Used for | License text |
 |---|---|---|---|---|
-| [Impeccable](https://github.com/pbakaus/impeccable), © 2025 Paul Bakaus | `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10) | Apache-2.0 | Modes, precedence, craft floor, refine moves, critique rubric, audit severities, design-check rules | `licenses/Apache-2.0.txt` |
+| [Impeccable](https://github.com/pbakaus/impeccable), © 2025 Paul Bakaus | `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10) | Apache-2.0 | Phase 3 (`taste.md` §1, §2, §4, §7, §9, §10 and the §6.1/§6.5/§6.7 reconciliations): modes, precedence, direction-finding, craft floor, refine moves, critique and audit. Distilled from `skill/SKILL.src.md` and `skill/reference/*.md`, excluding `ios.md`, `android.md`, `*.native.md`, `live*.md`, `hooks.md`, `doctor.md`; no extension code or fonts. Phase 4 adds the §8 rules | `licenses/Apache-2.0.txt` |
 | [AI Design Skills](https://github.com/elayadesign/ai-design-skills), © 2026 Elaya | `elayadesign/ai-design-skills@456d9e0d3e2d84c748bb143c6ca3d90c45e16213` (2026-11-02) | MIT | Phase 2 (`taste.md` §3, §5, §6): intake, landing-page structure, conversion and copy rules, the visual-system defaults. Only `skills/landing-page-design/SKILL.md` was distilled; `figma-designer` was not (D-004). Rules about not inventing facts and reduced motion trace to a contribution by @allen-baler in that project | `licenses/MIT-ai-design-skills.txt` |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill), © 2026 Leonxlnx (Leon Lin) | not read directly | MIT | Indirect lineage: ai-design-skills says `landing-page-design` adapts content-realism and motion ideas from it | `licenses/MIT-taste-skill.txt` |
 
@@ -26,3 +26,7 @@ taste itself is MIT (see `LICENSE`), approved by the owner on 2026-12-10 (D-003)
 
 ## Name note
 Leonxlnx/taste-skill is a separate project also called "taste". It is credited for lineage only and is not a direct source.
+
+## Apache-2.0 §4(b) change notice (Impeccable)
+
+taste.md does not contain Impeccable's files. Its Phase 3 sections are a rewritten, condensed distillation in taste's own words. Changes made relative to the source: all text rewritten and shortened (about 379 KB of source reduced to about 23 KB); tool-specific steps (the `impeccable` CLI, subagent orchestration, live mode, snapshot storage, comp generation) removed; personas renamed by role; content reorganised into taste's numbering; conflicts with ai-design-skills resolved by taste (gradient hero text is off by default and only an explicit brief unlocks it; typefaces are chosen by mode; motion favours one authored moment). Impeccable is not responsible for these changes.

@@ -16,3 +16,10 @@ Source: the owner approved all recommended defaults (relayed to the Taste execut
 ## D-011 No size cap (owner, 2026-12-10)
 
 There is no size cap on `taste.md`. Size is reported only (`scripts/check-size.mjs` always exits 0 for an existing file) and is never a reason to cut content. Supersedes the 45-60 KB target, the 70 KB ceiling and the per-phase budgets (25 KB, 45 KB, 10 KB for §8).
+## D-006 (ASSUMED, pending owner confirmation, recorded 2026-12-10, Phase 3)
+
+Stay on the current lighter loop template (dev-loop-setup v2); no upgrade to smort v17. Assumed at the parent's instruction while the owner has not confirmed. Revisit in T-006.
+
+## D-010 Paraphrase report (Phase 3)
+
+`scripts/check-paraphrase.mjs` measures per-passage 5-gram density (d5) and stemmed content-word overlap with the closest upstream passage (cw). Phase 3 numbers: document d5 1.3%, max passage d5 21.4%, max cw 85% (factual lists). Limits: document 3%, passage d5 35%, cw 85%. Known gap: a deliberate close paraphrase of an impeccable paragraph planted in a scratch copy PASSED both this and the 8-word check. CI therefore runs it as a report only (`continue-on-error`), not as a gate, until the method is improved.
