@@ -86,3 +86,20 @@ Domains audited: 1, 5, 9, 12, 17, 23, 25 · Overall (lowest scored): 7.9 (RAM us
 ## Log
 
 <!-- Append entries below this line. -->
+
+## 2026-12-10 (day 0, Phase 1 baseline)
+
+Audit run: Phase 1 PR audit, ~22:00 · PR #1 head `a3906ca` (no `main`) · Auditor: Taste executor (builder) · Verifier: none
+Domains audited: 1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 18, 19, 23, 24, 25 · Overall (lowest scored): 4.0 (25 Merge readiness) · Unscored: 12 (one of them, 9 RAM usage, proposed n/a) · At target: 0/13
+
+### Proof of work: T-001
+- Commit SHA: `a3906ca0c0f5e5200795dc73893ba15889e3da8b` · Branch: `taste/phase-1-scaffold` · Base: `bootstrap/empty-base` (`365a9ca`, empty root)
+- Gate run: GitHub Actions `checks`, run 48643522643, on `pull_request`, success. Steps "taste.md size", "Size-check self-test", "Outline and credits" all success.
+- Commands → exit code (CI log):
+  - `node scripts/check-size.mjs` → 0: `taste.md: 6583 bytes (6.58 KB) · target 45-60 KB · ceiling 70 KB · under-target`
+  - `node scripts/check-size.mjs --self-test` → 0: 70,000 bytes → exit 0; 70,001 bytes → exit 1; band boundaries ok
+  - `node scripts/check-outline.mjs` → 0: `PASS: outline and credits complete`
+- Local re-run: not completed. The box was overloaded (load average ~100–190) and `node` did not start within 20 s.
+- Verbatim overlap (ad hoc, not committed): 8-word runs shared between taste.md and upstream `.md` files: 0 (impeccable), 0 (ai-design-skills).
+- Measurements: taste.md 6,583 bytes. Upstream relevant text: impeccable `skill/SKILL.src.md` + 44 `skill/reference/*.md` = 378,891 bytes; ai-design-skills two SKILL.md = 44,194 bytes; total 423,085 bytes. Needed ratio to reach 45–60 KB: ~11–14% (core sources excluding tool/platform refs and Figma: ~13–18%). Measured on: box, Linux x86_64.
+- ASSUMPTIONS: profile cli; gates 07:00 and 21:30; MIT license; usage cap 70%. Unknowns: owner answers to Q-01–Q-04.

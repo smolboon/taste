@@ -91,39 +91,46 @@ SYS taste
 | Field | Value |
 |---|---|
 | Purpose | Tell an agent how to read and apply the file |
-| Status | planned (Phase 3) · Source path | `taste.md` §1 |
+| Status | planned (Phase 3) |
+| Source path | `taste.md` §1 |
 
 ### S1.C2 Rules and precedence (§2)
 | Field | Value |
 |---|---|
 | Purpose | Always-on rules and conflict resolution: brief > bans > defaults |
-| Requirements traced | FR-005 · Status | planned (Phase 3) · Source path | `taste.md` §2 |
+| Requirements traced | FR-005 |
+| Status | planned (Phase 3) |
+| Source path | `taste.md` §2 |
 | Risks | Q-01 (default look) open |
 
 ### S1.C3 Context and modes (§3–§4)
 | Field | Value |
 |---|---|
 | Purpose | Brief intake and the four visitor modes (Persuade, Operate, Read, Experience) |
-| Status | planned (Phases 2–3) · Source path | `taste.md` §3–§4 |
+| Status | planned (Phases 2–3) |
+| Source path | `taste.md` §3–§4 |
 
 ### S1.C4 Playbooks (§5–§7, §11)
 | Field | Value |
 |---|---|
 | Purpose | Build playbook, visual-system defaults, refine moves, optional appendices |
-| Status | planned (Phases 2–3) · Source path | `taste.md` §5–§7, §11 |
+| Status | planned (Phases 2–3) |
+| Source path | `taste.md` §5–§7, §11 |
 
 ### S1.C5 Checks and verification (§8–§10)
 | Field | Value |
 |---|---|
 | Purpose | Numbered slop/quality rules (T-nnn), critique and audit protocol, done checklist |
-| Requirements traced | FR-004 · Status | planned (Phases 3–4); table format fixed |
+| Requirements traced | FR-004 |
+| Status | planned (Phases 3–4); table format fixed |
 | Acceptance criteria | 40–60 rules, each with ID, severity, method, fix; section ≤ 10 KB |
 
 ### S1.C6 Credits and changelog (§12, Credits)
 | Field | Value |
 |---|---|
 | Purpose | Provenance and attribution inside the single file |
-| Requirements traced | FR-003 · Status | built (Phase 1) |
+| Requirements traced | FR-003 |
+| Status | built (Phase 1) |
 
 ### S2 Checks
 | Field | Value |
@@ -131,7 +138,8 @@ SYS taste
 | Level, parent | subsystem of SYS |
 | Purpose | Automated checks that enforce the size ceiling and the scaffold structure |
 | Interfaces | exit code 0 pass / 1 fail; CI job `docs` |
-| Requirements traced | NFR-001 · Status | built (Phase 1) |
+| Requirements traced | NFR-001 |
+| Status | built (Phase 1) |
 | Source path | `scripts/`, `.github/workflows/checks.yml` |
 | Tests | `node scripts/check-size.mjs --self-test` |
 | Dependencies | X-003 Node |
@@ -146,14 +154,16 @@ SYS taste
 | Field | Value |
 |---|---|
 | Purpose | Project license and upstream notices |
-| Requirements traced | FR-003, NFR-002 · Status | built (Phase 1); taste license pending owner (Q-03) |
+| Requirements traced | FR-003, NFR-002 |
+| Status | built (Phase 1); taste license pending owner (Q-03) |
 | Source path | `LICENSE`, `CREDITS.md`, `licenses/` |
 
 ### S4 Loop docs and README
 | Field | Value |
 |---|---|
 | Purpose | smort gated loop: rules, program, PRD, map, design, tasks, audits |
-| Requirements traced | NFR-003 · Status | built (Phase 1, draft; templates partly unfilled, see AUDIT.md) |
+| Requirements traced | NFR-003 |
+| Status | built (Phase 1, draft; templates partly unfilled, see AUDIT.md) |
 
 ## 3. Dependencies
 
