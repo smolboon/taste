@@ -43,6 +43,10 @@ function loadDocs() {
 // Body only: everything from the first "## Credits" heading on (credits and license notices) is excluded.
 export const body = (t) => { const i = t.search(/^## (?:11\. )?Credits\b/m); return i < 0 ? t : t.slice(0, i); };
 const flagA = (r) => r.n >= A.minN && r.best && r.best.s.lcs >= A.minLcs && r.best.s.cov >= A.cov && r.best.s.dice >= A.dice;
+// Short units (5-7 content words) sit below Tier A's minN. Same thresholds; reported, and blocking only above the
+// count ratchet in verify/ratchet.json (shortA.max, may only shrink). Added after the Phase 3 re-review (REVIEW-2 §6.2).
+const SHORT_MIN = 5;
+const flagShort = (r) => r.n >= SHORT_MIN && r.n < A.minN && r.best && r.best.s.lcs >= Math.min(A.minLcs, r.n) && r.best.s.cov >= A.cov && r.best.s.dice >= A.dice;
 const flagSoft = (r) => r.n >= A.minN && r.best && r.best.s.lcs >= SOFT.minLcs && r.best.s.cov >= SOFT.cov && r.best.s.dice >= SOFT.dice;
 const readJson = (p, d) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : d);
 
@@ -59,6 +63,7 @@ export function evaluate(tasteText, docs) {
   const isFact = (t) => facts.some((f) => t.includes(f) || f.includes(t));
   const r = scan(body(tasteText), docs, { minLcs: 0, cov: 0, dice: 0 });
   const flagged = r.res.filter((x) => flagA(x) && !isFact(x.text));
+  const short = r.res.filter((x) => flagShort(x) && !isFact(x.text));
   // structure check per section
   const struct = [];
   for (const [sec, txt] of sections(body(tasteText))) {
@@ -74,7 +79,7 @@ export function evaluate(tasteText, docs) {
     const mono = m.length ? bestRun / m.length : 0;
     struct.push({ sec, units: rs.length, matched: m.length, share, mono, fail: share > 0.35 && mono >= 0.6 && m.length >= 3 });
   }
-  return { r, flagged, struct };
+  return { r, flagged, short, struct };
 }
 
 function selfTest() {
@@ -96,7 +101,7 @@ function selfTest() {
 }
 
 function report(text, docs, top) {
-  const { r, flagged, struct } = evaluate(text, docs);
+  const { r, flagged, short, struct } = evaluate(text, docs);
   const ratchet = readJson(join(root, "verify", "ratchet.json"), { tierA: { max: 0, units: [] } });
   const known = new Set(ratchet.tierA.units);
   const fresh = flagged.filter((x) => !known.has(x.text));
@@ -104,13 +109,20 @@ function report(text, docs, top) {
   console.log(`taste units >= ${A.minN} content words: ${units8} · Tier A flagged: ${flagged.length} · on ratchet: ${flagged.length - fresh.length} · new: ${fresh.length} · ratchet max: ${ratchet.tierA.max}`);
   [...flagged].sort((a, b) => b.best.s.dice - a.best.s.dice).slice(0, top).forEach((f, i) =>
     console.log(`${i + 1}. lcs ${f.best.s.lcs} cov ${f.best.s.cov.toFixed(2)} dice ${f.best.s.dice.toFixed(2)} · ${f.best.u.file}\n   T: ${f.text.slice(0, 180)}\n   U: ${f.best.u.text.slice(0, 180)}`));
+  const shortMax = ratchet.shortA?.max ?? Infinity;
+  const units57 = r.res.filter((x) => x.n >= SHORT_MIN && x.n < A.minN).length;
+  console.log(`short units (${SHORT_MIN}-${A.minN - 1} content words): ${units57} · flagged at Tier A thresholds: ${short.length} · ratchet max: ${shortMax}`);
+  [...short].sort((a, b) => b.best.s.dice - a.best.s.dice).slice(0, top).forEach((f, i) =>
+    console.log(`  s${i + 1}. lcs ${f.best.s.lcs}/${f.n} dice ${f.best.s.dice.toFixed(2)} · ${f.best.u.file}\n     T: ${f.text.slice(0, 160)}\n     U: ${f.best.u.text.slice(0, 160)}`));
+  const shortOver = short.length > shortMax;
+  if (shortOver) console.log(`  SHORT FAIL: ${short.length} short flagged > ratchet ${shortMax}`);
   const sf = struct.filter((s) => s.fail);
   console.log(`structure: ${struct.length} sections checked; worst: ${[...struct].sort((a, b) => b.share - a.share).slice(0, 5).map((s) => `§${s.sec} ${(s.share * 100).toFixed(0)}% matched, ${(s.mono * 100).toFixed(0)}% monotone`).join("; ")}`);
   sf.forEach((s) => console.log(`  STRUCTURE FAIL §${s.sec}: ${s.matched}/${s.units} units match upstream, ${(s.mono * 100).toFixed(0)}% in one file's order`));
-  const bad = fresh.length + sf.length + (flagged.length > ratchet.tierA.max ? 1 : 0);
+  const bad = fresh.length + sf.length + (flagged.length > ratchet.tierA.max ? 1 : 0) + (shortOver ? 1 : 0);
   fresh.forEach((f) => console.log(`  NEW FLAG: "${f.text.slice(0, 120)}"`));
-  console.log(bad ? `FAIL: paraphrase gate` : `PASS: paraphrase gate (Tier A ${flagged.length} <= ratchet ${ratchet.tierA.max}, no new flags, no mirrored section)`);
-  return { bad, flagged };
+  console.log(bad ? `FAIL: paraphrase gate` : `PASS: paraphrase gate (Tier A ${flagged.length} <= ratchet ${ratchet.tierA.max}, short ${short.length} <= ${shortMax}, no new flags, no mirrored section)`);
+  return { bad, flagged, short };
 }
 
 if (args.includes("--self-test")) process.exit(selfTest());
@@ -131,12 +143,14 @@ if (args.includes("--negative-control")) {
   console.log(`negative control: planted ${caught.length} fixture paraphrases -> gate ${bad ? "FAILED as required (ok)" : "PASSED (WRONG)"}`);
   process.exit(bad && caught.length ? 0 : 1);
 }
-const { bad, flagged } = report(taste, docs, Number(opt("--top", "20")));
+const { bad, flagged, short } = report(taste, docs, Number(opt("--top", "20")));
 if (args.includes("--write-ratchet")) {
   const p = join(root, "verify", "ratchet.json"); const old = readJson(p, { tierA: { max: Infinity, units: [] } });
   if (flagged.length > old.tierA.max) { console.error(`refusing: ${flagged.length} flagged > ratchet max ${old.tierA.max}`); process.exit(1); }
-  writeFileSync(p, JSON.stringify({ ...old, tierA: { max: flagged.length, units: flagged.map((f) => f.text) } }, null, 2) + "\n");
-  console.log(`ratchet written: max ${flagged.length}`); process.exit(0);
+  const oldShort = old.shortA?.max ?? Infinity;
+  if (short.length > oldShort) { console.error(`refusing: ${short.length} short flagged > ratchet max ${oldShort}`); process.exit(1); }
+  writeFileSync(p, JSON.stringify({ ...old, tierA: { max: flagged.length, units: flagged.map((f) => f.text) }, shortA: { max: short.length, units: short.map((f) => f.text) } }, null, 2) + "\n");
+  console.log(`ratchet written: Tier A max ${flagged.length}, short max ${short.length}`); process.exit(0);
 }
 process.exit(bad ? 1 : 0);
 }

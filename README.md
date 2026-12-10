@@ -21,10 +21,10 @@ node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
 node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; license blocks in §11 must equal licenses/*
-node scripts/check-paraphrase-gate.mjs  # sentence-level close-paraphrase gate (Tier A) + ratchet + section structure (D-012)
+node scripts/check-paraphrase-gate.mjs  # sentence-level close-paraphrase gate (Tier A) + ratchet + section structure (D-012) + short-unit (5-7 words) count ratchet (D-015)
 node scripts/check-paraphrase-gate.mjs --self-test         # planted fixture: >= 5/16 caught, 0/14 false positives
 node scripts/check-paraphrase-gate.mjs --negative-control  # planted paraphrases in a copy must fail
-python3 scripts/paraphrase-embed.py --top 20               # Tier B embedding report (needs `pip install fastembed numpy`; non-blocking)
+python3 scripts/paraphrase-embed.py --top 20               # Tier B embedding report (needs `pip install fastembed==0.9.1 numpy==2.5.5`; non-blocking)
 ```
 
 ## Status

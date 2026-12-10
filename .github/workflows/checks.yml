@@ -44,11 +44,11 @@ jobs:
           node-version: 24
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Fetch pinned upstream sources (read-only, not committed)
         run: scripts/fetch-upstream.sh
       - name: Install fastembed
-        run: pip install fastembed numpy
+        run: pip install fastembed==0.9.1 numpy==2.5.5  # pinned to the versions the local Tier B numbers were measured with
       - name: Tier B planted-fixture rate
         run: python3 scripts/paraphrase-embed.py --self-test
       - name: Tier B report (top 20, cosine >= 0.70)
