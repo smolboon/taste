@@ -6,27 +6,27 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (day 0, re-scored after owner decisions) · Commit: PR #1 head `053d160` (base `main`) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-10 (Phase 2 audit, on the Phase 2 branch) · Commit: Phase 2 branch, stacked on PR #1 (head recorded in AUDIT-LOG.md) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | 3.0 (11 Capabilities) · unscored 9 · n/a 1 proposed (9 RAM usage, owner approval pending) |
-| Previous audit | reported overall 4.0 (Merge readiness) at `db12441`. **That was wrong**: Capabilities was already scored 3.0, so overall was 3.0. Counts were also wrong (it said unscored 12 and 0/13; the real figures were unscored 9, scored 15, 0/15). See AUDIT-LOG.md correction |
+| Overall (lowest scored domain) | 4.0 (11 Capabilities) · unscored 9 · n/a 1 proposed (9 RAM usage, owner approval pending) |
+| Previous audit | 3.0 (11 Capabilities) at `fb8260f` (Phase 1). Before that, reported overall 4.0 (Merge readiness) at `db12441`. **That was wrong**: Capabilities was already scored 3.0, so overall was 3.0. Counts were also wrong (it said unscored 12 and 0/13; the real figures were unscored 9, scored 15, 0/15). See AUDIT-LOG.md correction |
 | Scored domains at target (≥ 9.5) | 0/15 |
 | Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready anyway: no independent verifier, loop scripts missing |
-| CI | GitHub Actions `checks`, run 48647548351 on `053d160`: size, size self-test, outline, outline negative controls all success |
+| CI | Phase 1 head `053d160`: run 48647548351 success. Phase 2: see AUDIT-LOG.md (run id recorded after the PR's checks finish) |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | The deliverable is mostly unwritten (Phase 1 is scaffolding) | 11 | certain × M | T-002 to T-005 |
+| 1 | The deliverable is about one third written: §3, §5, §6 exist; §2, §4, §7 to §10 are outlines | 11 | certain × M | T-003 to T-005 |
 | 2 | No independent verifier and no `scripts/verify/*`; every score is a builder self-score | 23, 17 | H × M | T-006, owner picks a verifier |
 | 3 | Loop docs (~103 KB) outweigh the product; trim only saved ~5 KB | 10 | H × L | D-006 (owner) |
 
 ## 2. Scorecard
 
-Builder scores only; no verifier has re-scored. Δ is against the first audit of this PR (`a3906ca`).
+Builder scores only; no verifier has re-scored. Δ is against the Phase 1 re-score (`fb8260f`).
 
 | # | Domain | State | Builder | Δ | Evidence |
 |---|---|---|---|---|---|
@@ -39,20 +39,20 @@ Builder scores only; no verifier has re-scored. Δ is against the first audit of
 | 7 | Skills / tools | scored | 7.0 | 0.0 | size and outline checks with self-tests exist; loop scripts missing |
 | 8 | Ergonomics | scored | 7.5 | 0.0 | README lists the commands; decisions in `docs/decisions/` |
 | 9 | RAM usage | n/a proposed | – | | no runtime |
-| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 6.7 KB. Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
-| 11 | Capabilities | scored | 3.0 | 0.0 | product not written (sections 1–11 are outlines in this PR) |
-| 12 | Features | scored | 4.0 | 0.0 | outline, rule-table format, credits, size report; decisions now reflected in §2 |
-| 13 | Functionality | scored | 8.0 | 0.0 | size check is report-only since D-011; outline check seen rejecting 6 mutations |
+| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 21.9 KB (Phase 2 cap 25 KB). Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
+| 11 | Capabilities | scored | 4.0 | +1.0 | Phase 2 wrote §3, §5, §6 (landing-page half). Not yet: impeccable modes, precedence rules, refine moves, the R-nnn rules table, critique protocol, verify list (FR-004 and FR-005 unmet) |
+| 12 | Features | scored | 5.0 | +1.0 | brief intake, 12-part page structure, layout choice, conversion and copy rules, a tagged (`default`/`ban`) visual system, states and ship list; still no rules table or refine moves |
+| 13 | Functionality | scored | 8.0 | 0.0 | size report (no cap, D-011) and outline checks as before; overlap check: self-test 5/5, plus a negative control with a real upstream sentence inserted into taste.md → exit 1 (18-word run reported) |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | Phase 5 eval |
 | 17 | Review rigor | unscored | – | | no independent review |
 | 18 | Sanity | scored | 8.0 | 0.0 | CI green |
 | 19 | Hygiene | scored | 7.0 | +0.5 | `T-`/`R-` ID clash fixed and enforced by check; ~131 template-format slots remain (proof-of-work and gate templates, intentional) plus empty `.gitkeep` dirs |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | |
-| 23 | Verifiability | scored | 8.0 | +0.5 | outline check now has negative controls (6/6 rejected); local re-run succeeded after load dropped. Still no independent verifier and no loop scripts |
-| 24 | QA / output quality | scored | 6.0 | 0.0 | taste.md has no real content yet to review |
-| 25 | Merge readiness | scored | 6.0 | +2.0 | PR targets `main`; owner decisions resolved; still no verifier, so not merge-ready by the loop's own rule |
+| 23 | Verifiability | scored | 8.0 | 0.0 | outline check now has negative controls (6/6 rejected); local re-run succeeded after load dropped. Still no independent verifier and no loop scripts |
+| 24 | QA / output quality | scored | 6.0 | 0.0 | overlap check: 0 shared 8-word runs with either upstream (longest run 7 words with ai-design-skills, 6 with impeccable). But nobody else has read the content, and no agent has been run with taste.md yet (Phase 5). The first pass of the check found 21 runs, which I rewrote; the passing text was shaped by the check |
+| 25 | Merge readiness | scored | 6.0 | 0.0 | Phase 2 PR is stacked on PR #1 (base = phase-1 branch) and cannot merge before it; no verifier |
 
-Overall = lowest scored domain: **3.0** (11 Capabilities).
+Overall = lowest scored domain: **4.0** (11 Capabilities).
 
 ## 3. Findings (all domains)
 
@@ -64,6 +64,10 @@ Overall = lowest scored domain: **3.0** (11 Capabilities).
 | 19-02 | P3 | Template-format slots remain in loop docs | grep | keep (format templates); fill as used | T-006 | open |
 | 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
 | 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
+| 24-01 | P2 | Overlap check passes at 8 words but the longest shared run is 7. It catches verbatim runs only; close paraphrase and the order of ideas follow upstream (this is a derivative work; credited) | scripts/check-overlap.mjs output | Phase 5: add a human or second-agent read; consider a lower threshold or a similarity measure | T-005 | open |
+| 24-02 | P2 | Text after `## Credits` is exempt from the check; guarded only by a 4,000-byte cap on that section | check-overlap.mjs | acceptable; revisit if credits grow | – | open |
+| 4-01 | P3 | Distillation fidelity was self-checked against the source tables (scale, text styles, spacing, radius, palette, timings) but not by a second reader | – | verifier reads §6 against `landing-page-design` | T-005 | open |
+| 12-01 | P3 | Hero gradient-text default conflicts with impeccable's slop stance; marked opt-in, to be reconciled in Phase 3 | taste.md §6.5 | resolve in T-003/T-004 | T-003 | open |
 | 1-01 | P3 | Plan: "tiny TS" size check; shipped plain Node `.mjs` | scripts/check-size.mjs | accept | – | open |
 | 7-01 | P3 | No routines (gates, nightly audit) were created by this run | dev-loop-setup "Start the loop" | parent bot creates them if the owner wants them | – | open |
 
