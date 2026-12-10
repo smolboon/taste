@@ -27,8 +27,29 @@ jobs:
         run: scripts/fetch-upstream.sh
       - name: No shared 8-word run with either upstream
         run: node scripts/check-overlap.mjs
-      - name: Paraphrase self-test
-        run: node scripts/check-paraphrase.mjs --self-test
-      - name: Close-paraphrase report (informational; known gap, see D-010)
-        continue-on-error: true
-        run: node scripts/check-paraphrase.mjs --top 10
+      - name: Paraphrase gate self-test (planted fixture, Tier A must catch >= 5/16 with 0/14 false positives)
+        run: node scripts/check-paraphrase-gate.mjs --self-test
+      - name: Paraphrase gate negative control (planted paraphrases in a copy of taste.md must fail the gate)
+        run: node scripts/check-paraphrase-gate.mjs --negative-control
+      - name: Paraphrase gate (Tier A sentence LCS, ratchet verify/ratchet.json, section structure)
+        run: node scripts/check-paraphrase-gate.mjs --top 20
+  paraphrase-embedding-report:
+    # Tier B: MiniLM embedding similarity. Report only (needs a model download), never blocks.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned upstream sources (read-only, not committed)
+        run: scripts/fetch-upstream.sh
+      - name: Install fastembed
+        run: pip install fastembed numpy
+      - name: Tier B planted-fixture rate
+        run: python3 scripts/paraphrase-embed.py --self-test
+      - name: Tier B report (top 20, cosine >= 0.70)
+        run: python3 scripts/paraphrase-embed.py --top 20 | tee -a "$GITHUB_STEP_SUMMARY"

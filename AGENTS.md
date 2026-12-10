@@ -19,7 +19,7 @@ Every agent working in this repo follows these rules. Owner hard rules (§1.0) o
 | Profile | cli (ASSUMPTION: a docs/markdown project with Node check scripts; none of the four profiles fits exactly): `web`, `native-desktop`, `cli` or `ml-service` (§2.1) |
 | Docs | `PRD.md`, `PROJECT-MAP.md` (constituents and dependencies), `ARCHITECTURE-TDD.md`, `TASKS.md` + `tasks/`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md` (map) |
 | Loop settings (gates, merger, channels, usage cap, delivery mode, verifier, freeze) | `PROGRAM.md` §0 |
-| Gate command (the local gate, §6.3) | node scripts/check-size.mjs && node scripts/check-size.mjs --self-test && node scripts/check-outline.mjs |
+| Gate command (the local gate, §6.3) | node scripts/check-size.mjs && node scripts/check-outline.mjs && node scripts/check-outline.mjs --self-test && node scripts/check-overlap.mjs --self-test && scripts/fetch-upstream.sh && node scripts/check-overlap.mjs && node scripts/check-paraphrase-gate.mjs --self-test && node scripts/check-paraphrase-gate.mjs --negative-control && node scripts/check-paraphrase-gate.mjs |
 | Preview / production | n/a / GitHub release tag (Phase 5) |
 | Required env vars (names only) | none |
 | Open PR(s) | Phase 1 draft PR (see AUDIT-LOG.md) |

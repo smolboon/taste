@@ -4,7 +4,9 @@
 //   node scripts/check-overlap.mjs [--upstream .upstream] [--n 8]   (run scripts/fetch-upstream.sh first)
 //   node scripts/check-overlap.mjs --self-test                      (needs no upstream; plants copied text)
 // Words = lowercase [a-z0-9]+ tokens, so punctuation, case and markdown syntax cannot hide a copy.
-// The "## Credits" section is excluded: it must name the sources and may quote their names and licenses.
+// The credits section ("## 11. Credits and license notices") is excluded: it must name the sources and carry their license texts.
+// Guard: license texts sit between <!-- license-text:start <file> --> and <!-- license-text:end --> and must equal that
+// file under licenses/ byte for byte; everything else in the excluded section must stay under CREDITS_MAX_BYTES.
 // Limits (honest): this catches verbatim runs, not close paraphrase; a run of N-1 words passes.
 import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -16,7 +18,7 @@ const words = (t) => t.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 const INFO_K = 5; // runs of at least this many words are reported for information
 
 export function stripCredits(text) {
-  const i = text.search(/^## Credits\b/m);
+  const i = text.search(/^## (?:11\. )?Credits\b/m);
   return i < 0 ? text : text.slice(0, i);
 }
 
@@ -53,7 +55,21 @@ export function sharedRuns(tw, docs, minLen) {
   return runs.map((r) => ({ file: r.file, start: r.start, len: r.end - r.start + minLen }));
 }
 
-const CREDITS_MAX_BYTES = 4000; // anything after "## Credits" is not compared, so keep that section small
+const CREDITS_MAX_BYTES = 4000; // excluded prose outside verified license blocks must stay small
+// Returns { prose, problems }: the excluded section minus verified license blocks, and any block that does not match its file.
+export function creditsGuard(tasteText, readLicense) {
+  const i = tasteText.search(/^## (?:11\. )?Credits\b/m);
+  let sec = i < 0 ? "" : tasteText.slice(i);
+  const problems = [];
+  sec = sec.replace(/<!-- license-text:start (\S+) -->\n```text\n([\s\S]*?)\n```\n<!-- license-text:end -->/g, (_, file, body) => {
+    let want = null;
+    try { want = readLicense(file).replace(/\n+$/, ""); } catch { problems.push(`license block names a missing file: ${file}`); return ""; }
+    if (body !== want) problems.push(`license block for ${file} differs from the file`);
+    return "";
+  });
+  if (/license-text:start/.test(sec)) problems.push("malformed license block");
+  return { prose: sec, problems };
+}
 
 function evaluate(tasteText, docs, n) {
   const tw = words(stripCredits(tasteText));
@@ -81,6 +97,15 @@ function selfTest() {
     ok &&= good;
     console.log(`self-test ${name}: ${good ? "ok" : "WRONG"}`);
   }
+  const lic = (f) => (f === "licenses/X.txt" ? "MIT text\nline two\n" : (() => { throw new Error("nope"); })());
+  const block = (f, b) => `\n## 11. Credits and license notices\nshort\n<!-- license-text:start ${f} -->\n\`\`\`text\n${b}\n\`\`\`\n<!-- license-text:end -->\n`;
+  const g1 = creditsGuard("body" + block("licenses/X.txt", "MIT text\nline two"), lic);
+  const g2 = creditsGuard("body" + block("licenses/X.txt", "MIT text\nsmuggled upstream prose"), lic);
+  const g3 = creditsGuard("body" + block("licenses/Y.txt", "anything"), lic);
+  for (const [name, good] of [["matching license block is stripped", g1.problems.length === 0 && !g1.prose.includes("MIT text")],
+    ["edited license block is rejected", g2.problems.length > 0], ["license block naming a missing file is rejected", g3.problems.length > 0]]) {
+    ok &&= good; console.log(`self-test ${name}: ${good ? "ok" : "WRONG"}`);
+  }
   rmSync(dir, { recursive: true, force: true });
   return ok ? 0 : 1;
 }
@@ -101,8 +126,11 @@ try {
 }
 const taste = readFileSync(join(root, "taste.md"), "utf8");
 let bad = 0;
-const creditsBytes = Buffer.byteLength(taste.slice(taste.search(/^## Credits\b/m) >= 0 ? taste.search(/^## Credits\b/m) : taste.length));
-if (creditsBytes > CREDITS_MAX_BYTES) { console.log(`  CREDITS section is ${creditsBytes} bytes (> ${CREDITS_MAX_BYTES}); it is excluded from the comparison, so it must stay small`); bad++; }
+const guard = creditsGuard(taste, (f) => readFileSync(join(root, f), "utf8"));
+const creditsBytes = Buffer.byteLength(guard.prose);
+guard.problems.forEach((p) => { console.log(`  CREDITS: ${p}`); bad++; });
+if (creditsBytes > CREDITS_MAX_BYTES) { console.log(`  CREDITS prose is ${creditsBytes} bytes (> ${CREDITS_MAX_BYTES}) outside verified license blocks; it is excluded from the comparison, so it must stay small`); bad++; }
+else console.log(`  credits section: ${creditsBytes} bytes of prose (<= ${CREDITS_MAX_BYTES}) plus verified license blocks`);
 for (const d of dirs) {
   const files = mdFiles(d);
   if (files.length === 0) { console.error(`FAIL: no markdown under ${d}`); process.exit(1); }

@@ -2,7 +2,7 @@
 // Structure check for taste.md. Zero dependencies (Node >= 18).
 //   node scripts/check-outline.mjs              check taste.md + CREDITS.md
 //   node scripts/check-outline.mjs --self-test  negative controls: each mutation below must make the check fail
-// Checks: sections 1-11 + Credits in order, rules-table header, credit needles,
+// Checks: sections 1-11 in order (11 = credits and license notices), rules-table header, credit needles,
 // design-rule IDs use R-nnn (a T-nnn id in taste.md would clash with task IDs).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +14,7 @@ const HEADINGS = [
   /^## 1\. START HERE/m, /^## 2\. Always-on rules and precedence/m, /^## 3\. Brief and project context/m,
   /^## 4\. Modes/m, /^## 5\. Build playbook/m, /^## 6\. Visual system defaults/m, /^## 7\. Refine moves/m,
   /^## 8\. Slop and quality rules/m, /^## 9\. Critique and audit protocol/m,
-  /^## 10\. Verify before you call it done/m, /^## 11\. Handoff log and changelog/m, /^## Credits/m,
+  /^## 10\. Verify before you call it done/m, /^## 11\. Credits and license notices/m,
 ];
 const TABLE = /^\| ID \| Rule \| Look for \| Check \| Method \| Severity \| Fix \|$/m;
 const NEEDLES = [

@@ -1,0 +1,10 @@
+{
+  "fixture": {
+    "minCaught": 5,
+    "maxFalsePositives": 0
+  },
+  "tierA": {
+    "max": 0,
+    "units": []
+  }
+}

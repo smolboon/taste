@@ -20,7 +20,11 @@ node scripts/check-size.mjs --self-test # proves a large file still passes
 node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
-node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; --self-test plants copies
+node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; license blocks in §11 must equal licenses/*
+node scripts/check-paraphrase-gate.mjs  # sentence-level close-paraphrase gate (Tier A) + ratchet + section structure (D-012)
+node scripts/check-paraphrase-gate.mjs --self-test         # planted fixture: >= 5/16 caught, 0/14 false positives
+node scripts/check-paraphrase-gate.mjs --negative-control  # planted paraphrases in a copy must fail
+python3 scripts/paraphrase-embed.py --top 20               # Tier B embedding report (needs `pip install fastembed numpy`; non-blocking)
 ```
 
 ## Status
@@ -39,7 +43,9 @@ The content is written in phases (one draft PR each):
 ## Repo layout
 - `taste.md`: the deliverable
 - `CREDITS.md`, `licenses/`: attribution and upstream license texts
-- `scripts/`: size report and outline checks (Node, no dependencies)
+- `scripts/`: size report, outline, overlap and paraphrase checks (Node, no dependencies; the optional Tier B report needs Python + fastembed)
+- `verify/`: paraphrase-gate ratchet, fact-line exemptions, planted-paraphrase fixture
+- `CHANGELOG.md`: version history (kept out of `taste.md`)
 - `docs/`: condensed plan and owner decision records
 - Loop docs (smort, template 2026-11-20.v2): `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`
 
