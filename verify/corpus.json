@@ -1,0 +1,12 @@
+{
+  "note": "Five public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). Only frontend files are scanned.",
+  "extensions": ["tsx", "jsx", "html", "astro", "vue", "svelte", "css"],
+  "skipDirs": ["node_modules", "dist", "build", ".next", ".git", "public", "vendor"],
+  "repos": [
+    { "name": "shadcn-ui/taxonomy", "url": "https://github.com/shadcn-ui/taxonomy", "commit": "298a8857c7128a0d121e7f699dfd729f23b3966d", "paths": ["."] },
+    { "name": "tailwindlabs/tailwindcss.com", "url": "https://github.com/tailwindlabs/tailwindcss.com", "commit": "7f92c2213315c195dae583d68752da4042da3ade", "paths": ["src"] },
+    { "name": "cruip/open-react-template", "url": "https://github.com/cruip/open-react-template", "commit": "9da36763df216be7840f3c063edcdcaf7862401e", "paths": ["."] },
+    { "name": "ixartz/Astro-boilerplate", "url": "https://github.com/ixartz/Astro-boilerplate", "commit": "59205bc6cf56fd984c7ad1cb9f3e8ed86e0b3884", "paths": ["."] },
+    { "name": "withastro/astro", "url": "https://github.com/withastro/astro", "commit": "9a70050340f4190e355a1cc86fe86f4c1e34d963", "paths": ["examples"] }
+  ]
+}

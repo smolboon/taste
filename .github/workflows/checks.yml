@@ -59,3 +59,16 @@ jobs:
         run: python3 scripts/paraphrase-embed.py --self-test
       - name: Tier B report (top 20, cosine >= 0.70)
         run: python3 scripts/paraphrase-embed.py --top 20 | tee -a "$GITHUB_STEP_SUMMARY"
+  corpus-sweep:
+    # Sweeps the §8 grep rules over 5 pinned open-source frontends and prints hits per rule per repo. Report only, never blocks.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fetch the pinned corpus (shallow, read-only, not committed)
+        run: node scripts/corpus-sweep.mjs --fetch
+      - name: Hits per rule per repo
+        run: node scripts/corpus-sweep.mjs --md | tee -a "$GITHUB_STEP_SUMMARY"
