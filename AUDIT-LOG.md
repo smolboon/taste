@@ -103,3 +103,25 @@ Domains audited: 1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 18, 19, 23, 24, 25 · Overall
 - Verbatim overlap (ad hoc, not committed): 8-word runs shared between taste.md and upstream `.md` files: 0 (impeccable), 0 (ai-design-skills).
 - Measurements: taste.md 6,583 bytes. Upstream relevant text: impeccable `skill/SKILL.src.md` + 44 `skill/reference/*.md` = 378,891 bytes; ai-design-skills two SKILL.md = 44,194 bytes; total 423,085 bytes. Needed ratio to reach 45–60 KB: ~11–14% (core sources excluding tool/platform refs and Figma: ~13–18%). Measured on: box, Linux x86_64.
 - ASSUMPTIONS: profile cli; gates 07:00 and 21:30; MIT license; usage cap 70%. Unknowns: owner answers to Q-01–Q-04.
+
+## 2026-12-10 (re-score after owner decisions)
+
+Audit run: ~22:30 · PR #1 head `053d160` (base `main`) · Auditor: Taste executor (builder) · Verifier: none
+Domains re-scored: 6, 10, 19, 23, 25 changed; others re-read, unchanged · Overall (lowest scored): 3.0 (11 Capabilities) · Unscored: 9 · n/a proposed: 1 · At target: 0/15
+
+Correction to 2026-12-10 (day 0): overall was reported as 4.0 (25 Merge readiness). The scorecard already had 11 Capabilities at 3.0, so the lowest scored domain, and therefore overall, was 3.0. The counts "unscored 12, 0/13" were also wrong; the scorecard had 15 scored, 9 unscored and 1 proposed n/a. Also corrected: loop docs were ~105 KB, not "~95 KB".
+
+### Domain deltas (builder scores; none verified)
+| # | Domain | Before | After | Cause | Evidence |
+|---|---|---|---|---|---|
+| 6 | Safety | 7.0 | 7.5 | main/default-branch change done only on explicit owner approval | owner message, `gh api` outputs |
+| 19 | Hygiene | 6.5 | 7.0 | `R-nnn` IDs enforced by check | outline self-test |
+| 23 | Verifiability | 7.5 | 8.0 | outline negative controls 6/6; local runs now complete | `node scripts/check-outline.mjs --self-test` |
+| 25 | Merge readiness | 4.0 | 6.0 | PR on `main`; decisions resolved; verifier still missing | `gh pr view 1` |
+
+### Proof of work: T-001 (update)
+- Commit `053d160` · Gate run: GitHub Actions `checks` run 48647548351, success (steps: size, size self-test, outline, outline negative controls).
+- Branch work done on owner approval: `main` created at `365a9ca`, default branch `main`, PR #1 retargeted to `main`, `bootstrap/empty-base` deleted.
+- Local (box, load average ~2): `node scripts/check-size.mjs` → 0 (6,699 B); `--self-test` → 0; `node scripts/check-outline.mjs` → 0; `--self-test` → 0 (baseline plus 6 rejected mutations).
+- Measured on: box, Linux x86_64, Node v24.22.1.
+- ASSUMPTIONS: profile cli; gates 07:00 and 21:30; usage cap 70%. Unknowns: independent verifier identity.

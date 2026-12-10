@@ -6,68 +6,66 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (day 0, Phase 1 baseline) · Commit: PR #1 head `a3906ca` (no `main` yet) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-10 (day 0, re-scored after owner decisions) · Commit: PR #1 head `053d160` (base `main`) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | 4.0 (25 Merge readiness) · unscored 12 · n/a 0 proposed (owner to approve n/a) |
-| Trend | day 0 |
-| Scored domains at target (≥ 9.5) | 0/13 |
-| Merge blocked? | yes: base-branch question, open owner decisions, no independent verifier |
-| CI | GitHub Actions `checks` on PR #1, run 48643522643, success (size, self-test, outline steps all success) |
+| Overall (lowest scored domain) | 3.0 (11 Capabilities) · unscored 9 · n/a 1 proposed (9 RAM usage, owner approval pending) |
+| Previous audit | reported overall 4.0 (Merge readiness) at `db12441`. **That was wrong**: Capabilities was already scored 3.0, so overall was 3.0. Counts were also wrong (it said unscored 12 and 0/13; the real figures were unscored 9, scored 15, 0/15). See AUDIT-LOG.md correction |
+| Scored domains at target (≥ 9.5) | 0/15 |
+| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready anyway: no independent verifier, loop scripts missing |
+| CI | GitHub Actions `checks`, run 48647548351 on `053d160`: size, size self-test, outline, outline negative controls all success |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | PR base is `bootstrap/empty-base`, not `main`; repo default branch is `taste/phase-1-scaffold` | 25 | H × M | owner decision |
-| 2 | Owner questions open (default look, license, appendices, detector hint) | 11 | H × M | D-002–D-004 |
-| 3 | Loop docs are ~95 KB of the ~139 KB repo and still carry ~137 template slots | 10, 19 | M × L | trim / fill in a later task |
+| 1 | The deliverable is mostly unwritten (Phase 1 is scaffolding) | 11 | certain × M | T-002 to T-005 |
+| 2 | No independent verifier and no `scripts/verify/*`; every score is a builder self-score | 23, 17 | H × M | T-006, owner picks a verifier |
+| 3 | Loop docs (~103 KB) outweigh the product; trim only saved ~5 KB | 10 | H × L | D-006 (owner) |
 
 ## 2. Scorecard
 
-Builder scores only. No verifier has re-scored.
+Builder scores only; no verifier has re-scored. Δ is against the first audit of this PR (`a3906ca`).
 
-| # | Domain | State | Builder | Evidence |
-|---|---|---|---|---|
-| 1 | Architecture | scored | 7.0 | PROJECT-MAP.md lists every tracked path (checked with `git ls-files`); edges and cycles hand-checked only; `scripts/verify/project-map` missing; some module cards lack required fields |
-| 2 | Memory (agent) | unscored | – | no session history yet |
-| 3 | Swarm | unscored | – | single builder |
-| 4 | Soundness | scored | 7.5 | CI log: size 6,583 bytes, self-test 7/7 ok, outline PASS. Pinned SHAs match local clones (`bd7958fb`, `456d9e0`) |
-| 5 | Security | scored | 8.0 | no secrets; CI `permissions: contents: read`; no dependencies added |
-| 6 | Safety | scored | 7.0 | nothing pushed to `main`, nothing merged. But the feature branch was force-pushed once (rebase onto the empty root) and an extra branch `bootstrap/empty-base` was created |
-| 7 | Skills / tools | scored | 7.0 | two check scripts exist and run in CI; loop scripts (TASKS.md §6.1) missing |
-| 8 | Ergonomics | scored | 7.5 | README has the three check commands; taste.md marks unwritten sections "(Phase n)" |
-| 9 | RAM usage | n/a proposed | – | no runtime |
-| 10 | Lightweightedness | scored | 6.5 | taste.md 6,583 B (fine); loop docs ~95 KB, AGENTS.md 27.8 KB; smort template version 2026-11-20.v2 while smolboon/smort ships 2026-12-03.v17 |
-| 11 | Capabilities | scored | 3.0 | Phase 1 scope done; the product (design rules) is not written: sections 1–11 are placeholders |
-| 12 | Features | scored | 4.0 | outline, rules-table format, credits, size ceiling present; content absent by design in Phase 1 |
-| 13 | Functionality | scored | 8.0 | checks behave as specified incl. negative case (70,001 bytes → exit 1, CI self-test) |
-| 14 | Wiring over allow | unscored | – | n/a-like; no permissions beyond CI read |
-| 15 | Wiring Q&A | unscored | – | |
-| 16 | E2E testing | unscored | – | Phase 5 eval |
-| 17 | Review rigor | unscored | – | no independent review |
-| 18 | Sanity | scored | 8.0 | CI job green on PR head `a3906ca` |
-| 19 | Hygiene | scored | 6.5 | ~118 template slots left as `<…>` in loop docs; 4 empty `.gitkeep` folders; rule-ID prefix `T-` in taste.md §8 collides with task IDs `T-nnn` |
-| 20 | Hardness | unscored | – | |
-| 21 | Holistic | unscored | – | |
-| 22 | A/B testing | unscored | – | |
-| 23 | Verifiability | scored | 7.5 | size check seen failing (self-test); outline check not yet seen failing (no negative control); local re-run blocked by box load (load avg ~100–190) |
-| 24 | QA / output quality | scored | 6.0 | 8-word-run overlap of taste.md with both upstreams: 0 hits (ad hoc script, not committed); docs otherwise unreviewed |
-| 25 | Merge readiness | scored | 4.0 | draft PR against `bootstrap/empty-base`; owner decisions open; no verifier |
+| # | Domain | State | Builder | Δ | Evidence |
+|---|---|---|---|---|---|
+| 1 | Architecture | scored | 7.0 | 0.0 | PROJECT-MAP lists every tracked path (hand check with `git ls-files`); edges and cycles hand-checked; `scripts/verify/project-map` missing |
+| 2 | Memory (agent) | unscored | – | | |
+| 3 | Swarm | unscored | – | | |
+| 4 | Soundness | scored | 7.5 | 0.0 | CI run 48647548351 green; pinned SHAs match the upstream clones |
+| 5 | Security | scored | 8.0 | 0.0 | no secrets, no dependencies, CI `contents: read` |
+| 6 | Safety | scored | 7.5 | +0.5 | `main` created and bootstrap branch deleted only on the owner's explicit approval; no merge; one earlier force-push of the feature branch (disclosed) |
+| 7 | Skills / tools | scored | 7.0 | 0.0 | size and outline checks with self-tests exist; loop scripts missing |
+| 8 | Ergonomics | scored | 7.5 | 0.0 | README lists the commands; decisions in `docs/decisions/` |
+| 9 | RAM usage | n/a proposed | – | | no runtime |
+| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 6.7 KB. Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
+| 11 | Capabilities | scored | 3.0 | 0.0 | product not written (sections 1–11 are outlines in this PR) |
+| 12 | Features | scored | 4.0 | 0.0 | outline, rule-table format, credits, size ceiling; decisions now reflected in §2 |
+| 13 | Functionality | scored | 8.0 | 0.0 | size ceiling seen failing in self-test; outline check seen rejecting 6 mutations |
+| 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | Phase 5 eval |
+| 17 | Review rigor | unscored | – | | no independent review |
+| 18 | Sanity | scored | 8.0 | 0.0 | CI green |
+| 19 | Hygiene | scored | 7.0 | +0.5 | `T-`/`R-` ID clash fixed and enforced by check; ~131 template-format slots remain (proof-of-work and gate templates, intentional) plus empty `.gitkeep` dirs |
+| 20–22 | Hardness, Holistic, A/B testing | unscored | – | | |
+| 23 | Verifiability | scored | 8.0 | +0.5 | outline check now has negative controls (6/6 rejected); local re-run succeeded after load dropped. Still no independent verifier and no loop scripts |
+| 24 | QA / output quality | scored | 6.0 | 0.0 | taste.md has no real content yet to review |
+| 25 | Merge readiness | scored | 6.0 | +2.0 | PR targets `main`; owner decisions resolved; still no verifier, so not merge-ready by the loop's own rule |
+
+Overall = lowest scored domain: **3.0** (11 Capabilities).
 
 ## 3. Findings (all domains)
 
 | ID | Severity | Finding | Evidence | Recommendation | Task | Status |
 |---|---|---|---|---|---|---|
-| 25-01 | P1 | No `main` branch; PR base is `bootstrap/empty-base`; default branch is `taste/phase-1-scaffold` | `gh api repos/smolboon/taste` default_branch | Owner picks base; create `main` from empty root or rename default | – | open |
-| 11-01 | P1 | Owner questions Q-01–Q-04 unanswered | PRD.md §11 | Queue for next gate | – | open |
-| 19-01 | P2 | `T-` prefix used for both design rules (taste.md §8 `T-000`) and tasks (`tasks/T-001`) | taste.md §8, tasks/ | Use `R-nnn` for design rules | T-004 | open |
-| 19-02 | P2 | Loop docs keep ~137 template slots and example rows | grep `<` counts | Fill or trim; consider upgrading to smort 2026-12-03.v17 templates | T-006 | open |
-| 23-01 | P2 | Outline check never seen failing; loop verify scripts missing | scripts/ | Add negative control; build `scripts/verify/gate` | T-006 | open |
-| 7-01 | P3 | Plan asked for a "tiny TS" size check; shipped plain Node `.mjs` (no TS toolchain needed) | scripts/check-size.mjs | Accept, or convert if owner wants TS | – | open |
-| 24-01 | P2 | No committed verbatim-overlap check against upstream text | ad hoc python run | Commit the check (T-006) | T-006 | open |
-| 1-01 | P3 | Plan says one draft PR per phase; loop default is one draft PR per project | PLAN.md §6, AGENTS.md 1.1 | Owner confirms per-phase PRs | – | open |
+| 25-01 | P1 | No `main` branch; PR base was `bootstrap/empty-base` | owner decision 2026-12-10 | `main` created from `365a9ca`, default branch set, PR retargeted, bootstrap branch deleted | – | fixed (this PR) |
+| 11-01 | P1 | Owner questions Q-01 to Q-04 | PRD.md §11 | decided D-002 to D-005 | – | fixed (this PR) |
+| 19-01 | P2 | `T-` prefix for both rules and tasks | taste.md §8 | `R-nnn`, enforced by `check-outline` | – | fixed (this PR) |
+| 19-02 | P3 | Template-format slots remain in loop docs | grep | keep (format templates); fill as used | T-006 | open |
+| 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
+| 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
+| 1-01 | P3 | Plan: "tiny TS" size check; shipped plain Node `.mjs` | scripts/check-size.mjs | accept | – | open |
+| 7-01 | P3 | No routines (gates, nightly audit) were created by this run | dev-loop-setup "Start the loop" | parent bot creates them if the owner wants them | – | open |
 
 ## 4. Domains
 
