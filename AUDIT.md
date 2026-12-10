@@ -6,17 +6,17 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (Phase 4 audit, on `taste/phase-4-rules`) · Commit: `f8be1a9` · Auditor: Taste executor (builder self-audit) · Verifier: none yet for Phase 4; REVIEW-2 scored Phase 3 at `c92e51b` (5.5) and its fixes (`89f8257`) are not yet re-verified · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-10 (Phase 4 audit after REVIEW-3 fixes, on `taste/phase-4-rules`) · Commit: `55f9a3c` · Auditor: Taste executor (builder self-audit) · Verifier: none yet for Phase 4; REVIEW-2 scored Phase 3 at `c92e51b` (5.5) and its fixes (`89f8257`) are not yet re-verified · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
 | Overall (lowest scored domain) | **5.5** (25 Merge readiness) · unscored 9 (10 Lightweightedness now unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
-| Previous audit | Phase 3 after REVIEW-2 fixes: 5.5 (11 Capabilities). REVIEW-2 of `c92e51b`: 5.5 |
+| Previous audit | Phase 4 first pass `f8be1a9`: 5.5 (25 Merge readiness); REVIEW-3 of `d3d9953`: 5.5 (24 QA and 25 Merge readiness tied). REVIEW-3 passed the Phase 3 fixes |
 | Scored domains at target (≥ 9.5) | 0/15 |
 | Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 and the Phase 3 fixes are unreviewed; four stacked drafts must merge #1 → #2 → #3 → #4 with owner approval |
-| CI | `f8be1a9`: run 48662611766, jobs `docs` (incl. ripgrep install, rules check, rules negative controls) and `paraphrase-embedding-report` success. Phase 3 head `1f95fdf`: run 48662555055 success |
+| CI | `55f9a3c` (REVIEW-3 fixes): run 48667177579 all three jobs (`docs`, `paraphrase-embedding-report`, `corpus-sweep`) success. `f8be1a9`: run 48662611766, jobs `docs` and `paraphrase-embedding-report` success. Phase 3 head `1f95fdf`: run 48662555055 success |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
@@ -39,17 +39,17 @@ Builder scores after Phase 4. "Review" is REVIEW-2's score of `c92e51b` (blank o
 | 8 | Ergonomics (incl. LLM usability) | scored | 7.5 | 7.0 | +0.5 | §8 is a sweep in order (grep, then measure, then judge), every row has a recipe and a fix; §2.3 is a one-table ID index; interim note gone. File is 110.6 KB (16 KB licence texts) |
 | 9 | RAM usage | n/a proposed | – | | | no runtime |
 | 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 110,554 B |
-| 11 | Capabilities | scored | 7.0 | 5.5 | +1.5 | FR-004 built: 58 R-rules (grep 30, measure 10, judge 18; P0 1, P1 18, P2 24, P3 15), each with look-for, check, method, severity, fix; FR-001-005 all present. Not 8: nothing is verified by an agent eval yet |
+| 11 | Capabilities | scored | 7.0 | 5.5 | +1.5 | FR-004 built: 57 R-rules (grep 31, measure 7, judge 19; P0 1, P1 16, P2 22, P3 18), each with look-for, check, method, severity, fix; severity tied to impact and kept apart from ban status. Not 8: nothing is verified by an agent eval, and recall is unmeasured |
 | 12 | Features | scored | 7.5 | 7.0 | +0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
-| 13 | Functionality | scored | 7.5 | 7.0 | +0.5 | `check-rules.mjs`: 30 grep patterns pass their positive and negative fixtures in JS and ripgrep; 11 mutations rejected; outline self-test now removes every §8 header |
+| 13 | Functionality | scored | 8.0 | 7.0 | +1.0 | `check-rules.mjs` 57 rules: methods fit checks, severity matches impact, 31 grep patterns pass invented and real-code fixtures in JS and ripgrep, clearing clauses must clear and not clear a true positive; 23 mutations rejected. `corpus-sweep.mjs` reproduces from an empty `.corpus/` |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
 | 17 | Review rigor | scored | 6.0 | 6.5 | -0.5 | §8 and the Phase 3 fixes have had no independent read yet |
 | 18 | Sanity | scored | 8.0 | 8.0 | 0.0 | CI run 48658439737 `docs` job success; local runs of every check exit 0 |
 | 19 | Hygiene | scored | 7.0 | 6.0 | +1.0 | false copyright claim corrected in §11, CREDITS (2 places) and D-013 (with a correction note); one `figma-designer` wording in D-004, §11, CREDITS; T-004 size line dropped |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
-| 23 | Verifiability | scored | 7.0 | 7.0 | 0.0 | planted fixture committed and asserted; ratchet file; reviewer's method adopted; still no `scripts/verify/*` and no re-verification |
-| 24 | QA / output quality | scored | 6.0 | 5.5 | +0.5 | Phase 3 fixes (short near-copies 12 → 4 facts, three mirrors regrouped); §8 written from taste's own recipes, ordered by method and severity (no upstream list order), no detector names; gate: Tier A 0/284, short 4/378 (ratchet 4), no mirrored section; Tier B ≥ 0.70 23/284, two of them §8 cells (shadow look-for, stripe fix). Not higher: unreviewed, no agent eval |
-| 25 | Merge readiness | scored | 5.5 | 5.5 | 0.0 | four stacked drafts; Phase 3 fixes and Phase 4 both awaiting independent review; owner approval needed; CI green on each head |
+| 23 | Verifiability | scored | 7.5 | 7.0 | +0.5 | committed pinned corpus sweep and real-code fixtures with provenance; hand-labelled noise estimates in `verify/corpus-fp-estimates.json`. Still no `scripts/verify/*`, no independent verifier, labels by one person |
+| 24 | QA / output quality | scored | 6.0 | 5.5 | +0.5 | REVIEW-3's noisy rules fixed and measured on real code (table in changes/T-004: e.g. focus 79% → 25%, glass 69% → 0%, accent stripe 86% → 33%, RTL 152 → 0 hits, slots 8 → 0), Tailwind v4 and video misses added. Not raised above 6.0: gradient and eyebrow rules remain broad, labels are mine, recall is unmeasured, no agent has used §8 |
+| 25 | Merge readiness | scored | 5.5 | 5.5 | 0.0 | four stacked drafts; the REVIEW-3 fixes on #4 and the earlier layers have no independent re-read; owner approval needed; CI on `55f9a3c` run 48667177579 success |
 
 Overall = lowest scored domain: **5.5** (25 Merge readiness). Not at target.
 
@@ -72,7 +72,8 @@ Overall = lowest scored domain: **5.5** (25 Merge readiness). Not at target.
 | 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
 | 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
 | 11-02 | P1 | §8 rules table empty (FR-004) | taste.md §8 | write 40-60 rules with checks | T-004 | fixed in Phase 4 (58 rules, D-014) |
-| 24-04 | P2 | §8 grep patterns are fixture-tested only; real-code false-positive rate unknown | check-rules.mjs | run the sweep on two or three real repos and record hit precision | T-005 | open |
+| 24-04 | P2 | §8 grep patterns were fixture-tested only; real-code false-positive rate unknown | REVIEW-3 | committed corpus sweep over five pinned repos, real-code fixtures, before/after noise table | T-004 | partly fixed (D-016): estimates by one labeller, recall unmeasured, no blind pass; T-005 continues |
+| 24-05 | P1 | REVIEW-3: noisy R-026, R-029, R-002, R-015, R-028, R-018, R-024, R-004; misses (Tailwind v4, tracking-tighter, video, visual eyebrow); severity vs ban inconsistent; overlaps; R-033 method | REVIEW-3 | D-016 | T-004 | fixed in `55f9a3c`; re-review pending |
 | 24-03 | P1 | REVIEW-2: false copyright claim; short near-copies outside the gate; §2.3/§4.3/§9.3 mirrors; §11 overstated; "fifty years"; vague RTL; figma-designer wording; T-004 size line; fastembed unpinned | REVIEW-2 §6 | fix all | T-003 | fixed in `89f8257` (D-015); re-verification pending |
 | 24-01 | P2 | Verbatim and lexical gates miss heavy paraphrase | planted fixture: 6/16 pass both tiers | Phase 5: second-agent read of the flagged list and the whole file | T-005 | open (narrowed by D-012) |
 | 24-02 | P2 | §11 is exempt from the overlap checks | check-overlap.mjs | license blocks must equal `licenses/*` byte for byte; other prose capped at 4,000 B | – | fixed (D-013) |

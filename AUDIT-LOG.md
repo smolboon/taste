@@ -193,3 +193,21 @@ Domains audited: 8, 10, 11, 12, 13, 17, 24, 25 · Overall (lowest scored): 5.5 (
 - CI run 48662611766 on `f8be1a9`: `docs` success (ripgrep installed; `check-rules --require-rg` PASS; rules negative controls PASS; paraphrase gate Tier A 0, short 4 ≤ 4), `paraphrase-embedding-report` success.
 - Pushes: `taste/phase-4-rules` was rebased twice onto the updated Phase 3 head and pushed with `--force-with-lease=taste/phase-4-rules:<expected sha>` each time; Phase 3 pushes were fast-forward. Nothing pushed to `main`; nothing merged.
 
+## 2026-12-10 (Phase 4 after REVIEW-3: noise, misses, consistency, corpus sweep)
+
+Audit run: ad hoc, after REVIEW-3 · Branch head: `55f9a3c` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 11, 13, 23, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 4 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 11 | Capabilities | 7.0 | 7.0 | 7.0 | 0.0 | #4 / D-016 | 57 rules; severity vs ban separated |
+| 13 | Functionality | 7.5 | 8.0 | 8.0 | +0.5 | #4 | 23 mutations; methods, severity, clears and real-code fixtures checked |
+| 23 | Verifiability | 7.0 | 7.5 | 7.5 | +0.5 | #4 | committed pinned corpus sweep and labelled noise estimates |
+| 24 | QA / output quality | 6.0 | 6.0 | 6.0 | 0.0 | #4 | REVIEW-3 had 5.5; noise cut on named rules, recall and gradient/eyebrow breadth unaddressed |
+| 25 | Merge readiness | 5.5 | 5.5 | 5.5 | 0.0 | #4 | no independent re-read of the fixes |
+
+### Gate decisions
+- Local gates all green on `55f9a3c` (outline, rules 57 + 23 mutations, overlap, paraphrase gate Tier A 0, short 4). One 12-word run of font sizes in a rule's regex tripped the overlap check and was reordered.
+- Pushed with a plain fast-forward push (`d3d9953..55f9a3c`); no force push, nothing pushed to `main`, nothing merged. CI run 48667177579: `docs`, `paraphrase-embedding-report`, `corpus-sweep` all success.
+
