@@ -1,0 +1,162 @@
+{
+ "_note": "Seeded positives written by the executor from each rule's Look-for text, including syntax variants; recall = share reported at line level (gates assumed open). These seeds were written while the patterns were being fixed, so they are not blind; verify/recall-seeds-review4.json holds the reviewer's seeds.",
+ "rules": {
+  "R-001": [
+   "<a href=\"#\">Pricing</a>",
+   "<a href='#'>Docs</a>",
+   "<a href=\"\">Contact</a>",
+   "<Link to=\"#\">Plans</Link>",
+   "<a href=\"javascript:void(0)\">Buy</a>",
+   "<a href=\"javascript:;\">More</a>",
+   "<NuxtLink to=\"#\">Blog</NuxtLink>",
+   "<a :href=\"'#'\">Team</a>"
+  ],
+  "R-002": [
+   "button:focus { outline: none; }",
+   "a:focus { outline: 0; }",
+   "<button class=\"focus:outline-none\">",
+   "<a class=\"outline-hidden\">",
+   ".input { outline: none !important; }",
+   "*:focus { outline-style: none; }",
+   ".btn:focus { outline: 0 solid transparent; }",
+   "<input class=\"focus-visible:outline-none\">"
+  ],
+  "R-004": [
+   "@keyframes pulse { to { opacity: .5 } }",
+   ".spinner { animation: spin 1s linear infinite; }",
+   "<div class=\"animate-spin\">",
+   "<div class=\"animate-[wiggle_1s_ease-in-out_infinite]\">",
+   "import { motion } from \"framer-motion\"",
+   "import { motion } from \"motion/react\"",
+   "gsap.to(\".box\", { x: 100 })",
+   ".fade { animation-name: fade; }",
+   "<div class=\"animate-bounce\">",
+   "import { animate } from \"motion\""
+  ],
+  "R-009": [
+   "<p>Lorem ipsum dolor sit amet.</p>",
+   "<h1>Your headline here</h1>",
+   "<p>Your text here</p>",
+   "description: \"dolor sit amet, consectetur\"",
+   "<h2>Headline goes here</h2>",
+   "<p>Placeholder text</p>",
+   "<p>Sed ut perspiciatis unde omnis</p>",
+   "<p>Your title here</p>"
+  ],
+  "R-011": [
+   ".panel { transition: width .3s; }",
+   ".x { transition: height 200ms ease-out; }",
+   ".x { transition-property: margin-left; }",
+   "<div class=\"transition-[height]\">",
+   "<div class=\"transition-width\">",
+   ".x { transition: top .2s, left .2s; }",
+   ".x { transition: all .3s; }",
+   "<div class=\"transition-all duration-300\">"
+  ],
+  "R-015": [
+   "<p class=\"text-[13px]\">",
+   "<p class=\"text-[15px]/6\">",
+   "p { font-size: 13px; }",
+   "h2 { font-size: 22px; }",
+   "<p class=\"text-[1.3rem]\">",
+   "p { font-size: 0.82rem; }",
+   "<span class=\"text-[0.8125rem]\">",
+   "p { font-size: 15px; }"
+  ],
+  "R-017": [
+   "<span>→</span>",
+   "<li>✓ Fast</li>",
+   "<span>★★★★★</span>",
+   "<h3>✨ New</h3>",
+   "<span>⚡</span>",
+   "<span class=\"material-icons\">home</span>",
+   "<span class=\"material-symbols-outlined\">search</span>",
+   "<span>↗</span>",
+   "<span>▶ Play</span>",
+   "<b>🚀 Launch</b>"
+  ],
+  "R-018": [
+   ".a { margin-left: 8px; }",
+   ".a { padding-right: 4px; }",
+   ".a { border-left: 1px solid; }",
+   ".a { left: 0; }",
+   ".a { right: 8px; }",
+   ".a { text-align: left; }",
+   ".a { float: right; }",
+   ".a { padding: 0 0 0 10px; }",
+   "<div class=\"ml-2\">",
+   "<div class=\"pr-4\">",
+   "<div class=\"left-0\">",
+   "<div class=\"text-right\">",
+   "<div class=\"rounded-l-md\">",
+   "<div class=\"border-l-2\">"
+  ],
+  "R-021": [
+   ".a { transition: opacity .2s linear; }",
+   ".a { transition: color .2s ease; }",
+   ".a { transition: all .3s ease-in-out; }",
+   "<div class=\"ease-in-out\">",
+   "<div class=\"ease-linear\">",
+   ".a { animation: pop .4s cubic-bezier(.68,-.55,.27,1.55); }",
+   "<div class=\"ease-in\">",
+   ".a { transition-timing-function: linear; }"
+  ],
+  "R-023": [
+   "h1 { font-style: italic; }",
+   "<p class=\"italic\">",
+   "<em class=\"italic\">x</em>",
+   "p { hyphens: auto; }",
+   "<p class=\"hyphens-auto\">",
+   ".lead { font-style: oblique; }"
+  ],
+  "R-025": [
+   "<div class=\"p-[13px]\">",
+   "<div class=\"mt-[18px]\">",
+   "<div class=\"gap-[22px]\">",
+   ".a { padding: 10px; }",
+   ".a { margin: 0 10px; }",
+   ".a { padding-left: 10px; }",
+   ".a { gap: 14px; }",
+   "<div class=\"space-y-[7px]\">"
+  ],
+  "R-026": [
+   "<div class=\"border-l-4 border-blue-500 p-4\">",
+   ".card { border-left: 4px solid var(--accent); }",
+   "<div class=\"border-s-4\">",
+   ".card { border-inline-start: 4px solid red; }",
+   "<div class=\"border-l-[4px]\">",
+   ".card { box-shadow: inset 4px 0 0 red; }",
+   ".card::before { width: 4px; background: red; }",
+   "<div class=\"border-t-4 border-indigo-500\">"
+  ],
+  "R-027": [
+   ".card { backdrop-filter: blur(12px); }",
+   "<div class=\"backdrop-blur-md bg-white/30\">",
+   ".card { -webkit-backdrop-filter: blur(8px); }",
+   ".card { backdrop-filter: saturate(1.8) blur(20px); }",
+   "<div class=\"backdrop-blur\">",
+   "<div style=\"backdrop-filter: blur(4px)\">"
+  ],
+  "R-028": [
+   ".hero { background: linear-gradient(90deg, #000, #333); }",
+   "<div class=\"bg-gradient-to-r from-red-500 to-blue-500\">",
+   "<div class=\"bg-linear-to-br from-indigo-500 to-purple-500\">",
+   ".a { background-image: radial-gradient(circle, #f0f, #0ff); }",
+   ".a { background: conic-gradient(red, blue); }",
+   "<div class=\"bg-[radial-gradient(#ccc_1px,transparent_0)]\">",
+   ".a { background: repeating-linear-gradient(45deg, #000 0 2px, transparent 2px 8px); }",
+   "<div class=\"bg-radial from-sky-400\">"
+  ],
+  "R-031": [
+   "<p class=\"eyebrow\">Features</p>",
+   "<p class=\"text-xs uppercase tracking-widest\">Pricing</p>",
+   "<p class=\"tracking-wider uppercase\">New</p>",
+   "<small class=\"uppercase tracking-[.2em]\">Why</small>",
+   "<p class=\"uppercase [letter-spacing:0.1em]\">About</p>",
+   "<p style=\"text-transform: uppercase; letter-spacing: 2px\">Team</p>",
+   "<span class=\"kicker\">Story</span>",
+   ".label { text-transform: uppercase;\n  letter-spacing: .1em; }",
+   "<p class=\"text-sm font-semibold uppercase tracking-wide text-indigo-600\">Deploy faster</p>"
+  ]
+ }
+}

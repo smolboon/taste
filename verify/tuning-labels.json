@@ -1,0 +1,2523 @@
+{
+ "_note": "Per-hit labels for the TUNING corpus (verify/corpus.json set 'tuning') at the current patterns. Labeller: the executor, after seeing the hits, so these are optimistic by construction; REVIEW-4 found the executor's earlier labels 10-30 points optimistic. Where REVIEW-4 §3 labelled a hit, its label is used and cited in 'by'. These labels never decide a tier; only verify/heldout-labels.json does.",
+ "commits": {
+  "shadcn-ui/taxonomy": "298a8857c7128a0d121e7f699dfd729f23b3966d",
+  "tailwindlabs/tailwindcss.com": "7f92c2213315c195dae583d68752da4042da3ade",
+  "cruip/open-react-template": "9da36763df216be7840f3c063edcdcaf7862401e",
+  "ixartz/Astro-boilerplate": "59205bc6cf56fd984c7ad1cb9f3e8ed86e0b3884",
+  "withastro/astro": "9a70050340f4190e355a1cc86fe86f4c1e34d963"
+ },
+ "hits": [
+  {
+   "rule": "R-002",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/editor.tsx:154",
+   "text": "className=\"w-full resize-none appearance-none overflow-hidden bg-transparent text-5xl font-bold focus:outline-none\"",
+   "label": "TP",
+   "clause": "control loses its outline with no focus style on the line or in the neighbouring rules",
+   "by": "executor"
+  },
+  {
+   "rule": "R-002",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/ui/command.tsx:49",
+   "text": "\"placeholder:text-foreground-muted flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50\",",
+   "label": "TP",
+   "clause": "control loses its outline with no focus style on the line or in the neighbouring rules",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/billing-form.tsx:74",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/editor.tsx:143",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/post-create-button.tsx:74",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/post-operations.tsx:103",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/ui/skeleton.tsx:9",
+   "text": "className={cn(\"animate-pulse rounded-md bg-muted\", className)}",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/user-auth-form.tsx:85",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/user-auth-form.tsx:111",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/user-name-form.tsx:113",
+   "text": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "tailwind.config.js:75",
+   "text": "animation: {",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/search.tsx:32",
+   "text": "<kbd className=\"pointer-events-none absolute right-1.5 top-1.5 hidden h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10p",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/ui/calendar.tsx:37",
+   "text": "\"text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-016",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "app/(marketing)/blog/page.tsx:49",
+   "text": "<h2 className=\"text-2xl font-extrabold\">{post.title}</h2>",
+   "label": "TP",
+   "clause": "800/900 weight",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/mdx-components.tsx:88",
+   "text": "\"mt-6 border-l-2 pl-6 italic [&>*]:text-muted-foreground\",",
+   "label": "FP",
+   "clause": "blockquote, quotations are exempt",
+   "by": "REVIEW-4 §3 #5"
+  },
+  {
+   "rule": "R-025",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/ui/scroll-area.tsx:36",
+   "text": "\"h-full w-2.5 border-l border-l-transparent p-[1px]\",",
+   "label": "FP",
+   "clause": "1px scrollbar track inset, not a spacing decision",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/ui/scroll-area.tsx:38",
+   "text": "\"h-2.5 border-t border-t-transparent p-[1px]\",",
+   "label": "FP",
+   "clause": "1px scrollbar track inset, not a spacing decision",
+   "by": "executor"
+  },
+  {
+   "rule": "R-026",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "components/callout.tsx:17",
+   "text": "className={cn(\"my-6 flex items-start rounded-md border border-l-4 p-4\", {",
+   "label": "TP",
+   "clause": "accent stripe on a card or callout",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "shadcn-ui/taxonomy",
+   "at": "app/api/og/route.tsx:40",
+   "text": "? \"linear-gradient(90deg, #000 0%, #111 100%)\"",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-002",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v1-5/demo.tsx:36",
+   "text": "<Combobox.Button className=\"absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none\">",
+   "label": "TP",
+   "clause": "control loses its outline with no focus style on the line or in the neighbouring rules",
+   "by": "executor"
+  },
+  {
+   "rule": "R-002",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/StateAttributesExample.tsx:17",
+   "text": "\"rounded-md bg-indigo-600 px-5 py-2.5 text-sm leading-5 font-semibold text-white focus:outline-hidden\",",
+   "label": "TP",
+   "clause": "control loses its outline with no focus style on the line or in the neighbouring rules",
+   "by": "executor"
+  },
+  {
+   "rule": "R-002",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/anchor-positioning.tsx:25",
+   "text": "\"w-52 origin-top-left rounded-xl border p-1 text-sm/6 backdrop-blur focus:outline-none\",",
+   "label": "FP",
+   "clause": "popup container, not a control",
+   "by": "REVIEW-4 §3 #2"
+  },
+  {
+   "rule": "R-002",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/tabs.tsx:49",
+   "text": "\"group grid place-items-center gap-4 border-r border-r-gray-950/10 p-6 font-mono text-sm/7 focus:outline-none dark:border-r-white/10\",",
+   "label": "TP",
+   "clause": "control loses its outline with no focus style on the line or in the neighbouring rules",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/globals.css:18",
+   "text": "@keyframes flash-code {",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/dynamic-viewport-example.tsx:4",
+   "text": "import { motion, useMotionValueEvent, useScroll, type Transition } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/example.tsx:4",
+   "text": "import { motion, useMotionValue, useTransform } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer/animation.tsx:4",
+   "text": "import { useInView } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:4",
+   "text": "import { motion } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/transforms-3d.tsx:3",
+   "text": "import { motion } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/transitions-section.tsx:3",
+   "text": "import { motion } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section/dark-mode.tsx:3",
+   "text": "import { motion, useMotionValue, useTransform } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section/dark-mode.tsx:52",
+   "text": "<div className=\"absolute inset-1 rounded-full bg-sky-500 not-in-data-dragging:animate-ping\" />",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/resizable.tsx:4",
+   "text": "import { motion, type MotionValue, useMotionValue, useTransform } from \"framer-motion\";",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-005",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/media.tsx:12",
+   "text": "<video autoPlay playsInline loop muted className={videoClasses} {...props} />",
+   "label": "TP",
+   "clause": "muted looping autoplay video with no pause control",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/content.tsx:40",
+   "text": "parts.push(elementName === \"p\" ? \"  Lorem ipsum dolor sit amet...\\n\" : \"  <!-- ... -->\\n\");",
+   "label": "FP",
+   "clause": "docs code-sample generator, not page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-010",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:93",
+   "text": "Okay, it’s not exactly cutting edge, but just throw a screen size in front of literally any utility to",
+   "label": "TP",
+   "clause": "stock marketing phrase or a wink at one",
+   "by": "executor"
+  },
+  {
+   "rule": "R-012",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/tooltip.tsx:179",
+   "text": "window.addEventListener(\"scroll\", checkTooltipState, { passive: true });",
+   "label": "FP",
+   "clause": "handler defers its work to requestAnimationFrame",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/[slug]/page.tsx:81",
+   "text": "<h1 className=\"inline-block max-w-(--breakpoint-md) text-[2.5rem]/10 tracking-tight text-pretty text-gray-950 max-lg:font-medium lg:text-6xl dark:text-gray-200\"",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/[slug]/page.tsx:152",
+   "text": "<h1 className=\"max-w-[40ch] text-[2.5rem]/[2.75rem] tracking-tight text-pretty text-gray-950 sm:text-[3.5rem]/[3.75rem] dark:text-white\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:64",
+   "text": "\"font-mono text-[0.8125rem]/6 font-medium tracking-widest text-pretty uppercase\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:82",
+   "text": "<p className=\"mt-6 max-w-[40ch] text-[2.5rem]/[2.75rem] tracking-tight text-pretty sm:text-[3.5rem]/[3.75rem]\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:268",
+   "text": "\"rounded-full px-2.5 py-0.5 text-[0.6875rem]/5 font-medium\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/build-anything-section.tsx:38",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/editor.tsx:12",
+   "text": "<div className=\"with-line-numbers text-[13px]/6 *:*:p-3!\">{children}</div>",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:118",
+   "text": "<h2 className=\"mt-4 px-2 text-[2.5rem]/10 font-medium tracking-tighter max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:206",
+   "text": "\"text-[0.8125rem]/[1.5rem]\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:250",
+   "text": "\"text-[0.8125rem]/[1.5rem]\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:275",
+   "text": "\"text-[0.8125rem]/[1.5rem]\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:79",
+   "text": "<span className=\"font-mono text-[1.0625rem] text-sky-500 dark:text-sky-400\">flex</span>,{\" \"}",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:80",
+   "text": "<span className=\"font-mono text-[1.0625rem] text-sky-500 dark:text-sky-400\">pt-4</span>,{\" \"}",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:81",
+   "text": "<span className=\"font-mono text-[1.0625rem] text-sky-500 dark:text-sky-400\">text-center</span> and{\" \"}",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:82",
+   "text": "<span className=\"font-mono text-[1.0625rem] text-sky-500 dark:text-sky-400\">rotate-90</span> that can be",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/partners-section.tsx:22",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:63",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:808",
+   "text": "return <div className=\"font-mono text-[13px]/7 text-gray-950 dark:text-white\">{children}</div>;",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/installation-steps.tsx:21",
+   "text": "<div className=\"grid size-7 grid-cols-1 grid-rows-1 place-content-center border border-gray-700/50 font-mono text-[10px]/7 font-medium text-gray-950 dark:border",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/promos.tsx:28",
+   "text": "<p className=\"text-[0.815rem]/6 font-semibold text-sky-500 dark:text-sky-400\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/promos.tsx:31",
+   "text": "<p className=\"mt-1.5 text-[0.9375rem]/5 font-semibold text-gray-950 dark:text-white\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/promos.tsx:35",
+   "text": "<p className=\"text-[0.8125rem]/5 [hanging-punctuation:first_last]\">",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/promos.tsx:58",
+   "text": "\"inline-block rounded-4xl bg-black px-3.5 py-1.25 text-[0.8125rem]/6 font-semibold text-white hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600\",",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/showcase-thumbnail.tsx:153",
+   "text": "className=\"ml-2 rounded-full border border-transparent bg-sky-100 px-1.5 text-[0.6875rem]/5 font-semibold text-sky-500 dark:bg-gray-600/50 dark:text-gray-200 da",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-016",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/not-found.tsx:5",
+   "text": "<h1 className=\"text-2xl font-extrabold tracking-tight text-gray-900 sm:mr-6 sm:border-r sm:border-gray-900/10 sm:pr-6 sm:text-3xl dark:text-gray-200 sm:dark:bor",
+   "label": "TP",
+   "clause": "800/900 weight",
+   "by": "executor"
+  },
+  {
+   "rule": "R-016",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/not-found.tsx:21",
+   "text": "<h1 className=\"text-2xl font-extrabold tracking-tight text-gray-900 sm:mr-6 sm:border-r sm:border-gray-900/10 sm:pr-6 sm:text-3xl dark:text-gray-200 sm:dark:bor",
+   "label": "TP",
+   "clause": "800/900 weight",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/search.css:543",
+   "text": "transition: all 250ms linear;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v1-5/demo.tsx:47",
+   "text": "leave=\"transition ease-in duration-100\"",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/HeadlessUIV2Examples.tsx:155",
+   "text": "leave=\"transition ease-in duration-100\"",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/anchor-positioning.tsx:17",
+   "text": "leave=\"transition ease-in duration-100\"",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/copy-button.tsx:32",
+   "text": "\"col-start-1 row-start-1 fill-none stroke-current text-sky-400 transition-opacity duration-300 ease-in-out\",",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/copy-button.tsx:43",
+   "text": "\"col-start-1 row-start-1 fill-none stroke-current transition-opacity duration-300 ease-in-out\",",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer/animation.tsx:144",
+   "text": "modified ? \"opacity-100 duration-100 ease-linear\" : \"opacity-0 duration-300 ease-in\",",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:151",
+   "text": "\"transition-opacity duration-300 ease-in\",",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:152",
+   "text": "\"opacity-0 group-data-modified:opacity-100 group-data-modified:duration-100 group-data-modified:ease-linear\",",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/typography.css:270",
+   "text": "font-style: italic;",
+   "label": "FP",
+   "clause": "blockquote, quotations are exempt",
+   "by": "REVIEW-4 §3 #6"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/typography.css:290",
+   "text": "font-style: italic;",
+   "label": "FP",
+   "clause": "quotation styling (REVIEW-4 counts it with the blockquotes)",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/api-table.tsx:20",
+   "text": "<span key={i} className=\"text-gray-400 italic\">",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/color-palette.tsx:81",
+   "text": "<div className=\"pt-2 text-center text-gray-500 italic max-sm:hidden sm:col-span-2 md:col-span-1 md:col-start-2 dark:text-gray-400\">",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:163",
+   "text": "<Tab selected className=\"group-data-modified:italic\">",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:167",
+   "text": "<Tab className=\"italic\">package.json</Tab>",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/page.tsx:34",
+   "text": "<h1 className=\"mx-2 text-6xl tracking-tighter text-balance sm:text-7xl lg:text-8xl\">Latest Updates</h1>",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/confirmed/page.tsx:23",
+   "text": "<h1 className=\"text-5xl tracking-tighter text-balance text-gray-900 max-sm:text-center lg:text-8xl dark:text-white\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/page.tsx:85",
+   "text": "<h1 className=\"mt-2 text-6xl tracking-tighter text-balance text-gray-900 md:text-7xl lg:text-8xl dark:text-white\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/page.tsx:115",
+   "text": "<h3 className=\"text-xl/7 font-medium tracking-tighter\">What you'll learn</h3>",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/subscribed/page.tsx:23",
+   "text": "<h1 className=\"text-5xl tracking-tighter text-balance text-gray-900 max-sm:text-center lg:text-8xl dark:text-white\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/showcase/page.tsx:24",
+   "text": "<h1 className=\"mx-2 text-4xl tracking-tighter text-balance sm:text-5xl lg:text-6xl xl:text-8xl\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/build-anything-section.tsx:38",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:118",
+   "text": "<h2 className=\"mt-4 px-2 text-[2.5rem]/10 font-medium tracking-tighter max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:65",
+   "text": "<h1 className=\"px-2 text-4xl tracking-tighter text-balance max-lg:font-medium max-sm:px-4 sm:text-5xl lg:text-6xl xl:text-8xl\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/partners-section.tsx:22",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-024",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:63",
+   "text": "<h2 className=\"max-w-lg px-2 text-[2.5rem]/10 font-medium tracking-tighter text-balance max-sm:px-4 2xl:mt-0\">",
+   "label": "TP",
+   "clause": "tracking tighter than -0.04em (tracking-tighter is -0.05em)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/api/og/route.tsx:73",
+   "text": "<div tw=\"absolute flex h-full w-full flex-col justify-between p-[32px] pt-[394px] pr-[40px]\">",
+   "label": "FP",
+   "clause": "OG-image template with fixed pixel layout",
+   "by": "executor, by REVIEW-4 §1 R-025"
+  },
+  {
+   "rule": "R-025",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/dynamic-viewport-example.tsx:104",
+   "text": "className=\"pointer-events-none size-full p-[7px]\"",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/HeadlessUIV2Examples.tsx:29",
+   "text": "<div className=\"mx-auto w-full max-w-lg bg-white p-6 shadow backdrop-blur sm:p-12 dark:bg-white/5\">",
+   "label": "FP",
+   "clause": "opaque white panel; blur shows nothing",
+   "by": "executor, by REVIEW-4 §3 #10"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/HeadlessUIV2Examples.tsx:65",
+   "text": "<Fieldset className=\"space-y-6 bg-white p-6 shadow backdrop-blur sm:p-10 dark:bg-white/5\">",
+   "label": "FP",
+   "clause": "opaque white fieldset; blur shows nothing",
+   "by": "executor, by REVIEW-4 §3 #10"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/HeadlessUIV2Examples.tsx:146",
+   "text": "className=\"block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-zinc-900 placeholder-slate-400 shadow-sm backdrop-blur data-[focus]:border-sk",
+   "label": "FP",
+   "clause": "opaque white input; blur shows nothing",
+   "by": "REVIEW-4 §3 #10"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/blog/headless-ui-v2/examples/HeadlessUIV2Examples.tsx:160",
+   "text": "<ComboboxOptions className=\"mt-2 max-h-60 w-(--input-width) overflow-y-auto rounded-xl border border-gray-200 bg-white p-1 backdrop-blur empty:invisible dark:bo",
+   "label": "FP",
+   "clause": "opaque white options list; blur shows nothing",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/code-example.tsx:64",
+   "text": ": \"top-2 right-2 rounded border border-black/15 bg-black/50 text-white/75 opacity-0 backdrop-blur-md hover:text-white\",",
+   "label": "TP",
+   "clause": "blurred translucent panel on a card, button or section",
+   "by": "executor"
+  },
+  {
+   "rule": "R-027",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/explainer-section.tsx:428",
+   "text": "className=\"sticky top-0 left-0 z-10 col-start-1 row-start-1 mb-px flex items-center gap-2 border-b border-b-white/5 bg-white/2.5 bg-clip-padding p-1 text-white ",
+   "label": "FP",
+   "clause": "sticky bar, treated like floating navigation",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/docs/installation/framework-guides/[...slug]/page.tsx:93",
+   "text": "<div className=\"absolute inset-0 bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/layout.tsx:34",
+   "text": "<div className=\"col-start-2 row-span-5 row-start-1 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/layout.tsx:42",
+   "text": "<div className=\"col-start-4 row-span-5 row-start-1 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/layout.tsx:12",
+   "text": "<div className=\"col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pat",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/layout.tsx:18",
+   "text": "<div className=\"row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/layout.tsx:12",
+   "text": "<div className=\"col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pat",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/course/layout.tsx:18",
+   "text": "<div className=\"row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/insiders/layout.tsx:12",
+   "text": "<div className=\"col-start-2 row-span-full row-start-1 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/insiders/layout.tsx:20",
+   "text": "<div className=\"col-start-4 row-span-full row-start-1 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/not-found.tsx:15",
+   "text": "<div className=\"col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pat",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/not-found.tsx:29",
+   "text": "<div className=\"row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/page.tsx:23",
+   "text": "<div className=\"col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pat",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/page.tsx:35",
+   "text": "<div className=\"row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/showcase/layout.tsx:12",
+   "text": "<div className=\"col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pat",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/showcase/layout.tsx:18",
+   "text": "<div className=\"row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/api-table.tsx:97",
+   "text": "\"z-10 flex justify-center bg-linear-to-t from-white to-white/40 text-gray-950 hover:text-gray-950/70 dark:from-gray-950 dark:to-gray-950/40 dark:text-white dark",
+   "label": "FP",
+   "clause": "fade behind 'show more'",
+   "by": "REVIEW-4 §3 #12"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/bento.tsx:59",
+   "text": "\"bg-[radial-gradient(var(--pattern-fg)_1px,transparent_0)] bg-size-[10px_10px] bg-fixed [--pattern-fg:var(--color-gray-950)]/5 dark:[--pattern-fg:var(--color-wh",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/hero.tsx:356",
+   "text": "<div className=\"relative border-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:757",
+   "text": "<div className=\"h-2.5 w-full rounded-full bg-linear-to-r from-emerald-500 to-sky-400 ring-1 ring-gray-950/10 ring-inset dark:from-emerald-400 dark:ring-white/10",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:766",
+   "text": "<div className=\"h-2.5 w-3/4 rounded-full bg-linear-to-r from-pink-600 to-amber-300 ring-1 ring-gray-950/10 ring-inset dark:from-pink-500 dark:to-amber-200 dark:",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/why-tailwind-css-section.tsx:775",
+   "text": "<div className=\"h-2.5 w-1/2 rounded-full bg-linear-to-r from-purple-600 to-cyan-400 ring-1 ring-gray-950/10 ring-inset dark:from-purple-500 dark:ring-white/10\">",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/stripes.tsx:20",
+   "text": "\"bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)]\",",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-030",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:197",
+   "text": "<span aria-hidden=\"true\">02 / </span>",
+   "label": "TP",
+   "clause": "decorative section number",
+   "by": "executor"
+  },
+  {
+   "rule": "R-030",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/partner-directory.tsx:109",
+   "text": "<span aria-hidden=\"true\">01 / </span>",
+   "label": "TP",
+   "clause": "decorative section number",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/docs/[slug]/page.tsx:75",
+   "text": "className=\"flex items-center gap-2 font-mono text-xs/6 font-medium tracking-widest text-gray-600 uppercase dark:text-gray-400\"",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/docs/installation/(tabs)/layout.tsx:102",
+   "text": "className=\"font-mono text-xs/6 font-medium tracking-widest text-gray-600 uppercase dark:text-gray-400\"",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/(docs)/docs/installation/framework-guides/[...slug]/page.tsx:79",
+   "text": "className=\"font-mono text-xs/6 tracking-widest text-gray-600 uppercase dark:text-gray-400\"",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/[slug]/page.tsx:76",
+   "text": "<div className=\"mt-16 px-4 font-mono text-sm/7 font-medium tracking-widest text-gray-500 uppercase lg:px-2\">",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/page.tsx:51",
+   "text": "<div className=\"px-2 font-mono text-sm/6 font-medium tracking-widest text-gray-500 uppercase max-lg:hidden\">",
+   "label": "FP",
+   "clause": "date beside the post title, not above a heading",
+   "by": "REVIEW-4 §3 #14"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/blog/page.tsx:57",
+   "text": "<div className=\"mb-4 font-mono text-sm/6 font-medium tracking-widest text-gray-500 uppercase lg:hidden\">",
+   "label": "FP",
+   "clause": "date beside the post title, not above a heading",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/[slug]/page.tsx:147",
+   "text": "<p className=\"mt-4 inline-block rounded-md bg-gray-950/5 px-3 py-1 font-mono text-xs/5 tracking-widest text-gray-950 uppercase dark:bg-white/10 dark:text-white\"",
+   "label": "FP",
+   "clause": "badge below the name",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/[slug]/page.tsx:148",
+   "text": "{detail.eyebrow}",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:47",
+   "text": "function Eyebrow({",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:64",
+   "text": "\"font-mono text-[0.8125rem]/6 font-medium tracking-widest text-pretty uppercase\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:79",
+   "text": "<h1 className=\"inline-block rounded-md bg-gray-950/5 px-3 py-1 font-mono text-xs/5 tracking-widest text-gray-950 uppercase dark:bg-white/10 dark:text-white\">",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/page.tsx:195",
+   "text": "<h2 className=\"inline-block rounded-md bg-gray-950/5 px-3 py-1 font-mono text-xs/5 tracking-widest text-gray-950 uppercase dark:bg-white/10 dark:text-white\">",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/partner-directory.tsx:107",
+   "text": "<h2 className=\"inline-block rounded-md bg-gray-950/5 px-3 py-1 font-mono text-xs/5 tracking-widest text-gray-950 uppercase dark:bg-white/10 dark:text-white\">",
+   "label": "FP",
+   "clause": "badge heading, not a label above one",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:19",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:49",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:81",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:117",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:149",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:180",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:225",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:267",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:310",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:341",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:381",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:412",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:443",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:482",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:547",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:587",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:619",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:650",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:715",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:746",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:807",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:874",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:917",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:959",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:1000",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:1077",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:1110",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/partners/sponsors.tsx:1143",
+   "text": "eyebrow: \"Partner\",",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/app/showcase/page.tsx:22",
+   "text": "<div className=\"mx-2 font-mono text-sm/7 font-medium tracking-widest text-gray-500 uppercase\">Showcase</div>",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/api-table.tsx:102",
+   "text": "className=\"rounded-full border border-gray-950 bg-gray-950 px-3 py-1 font-mono text-xs/7 font-medium tracking-widest text-white uppercase dark:border-gray-700 d",
+   "label": "FP",
+   "clause": "a button",
+   "by": "REVIEW-4 §3 #15"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/category-header.tsx:8",
+   "text": "\"top-0 -left-(--gutter-width) origin-bottom-right text-left font-mono text-sm font-semibold tracking-widest uppercase max-2xl:mb-4 max-2xl:px-2 max-sm:px-4 sm:t",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/home/tabs.tsx:59",
+   "text": "<p className=\"text-sm font-semibold tracking-widest uppercase\">{props.value}</p>",
+   "label": "FP",
+   "clause": "tab label",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/components/nav-list.tsx:17",
+   "text": "<Element className=\"font-mono text-sm/6 font-medium tracking-widest text-gray-500 uppercase sm:text-xs/6 dark:text-gray-400\">",
+   "label": "FP",
+   "clause": "navigation group heading",
+   "by": "REVIEW-4 §3 table"
+  },
+  {
+   "rule": "R-031",
+   "repo": "tailwindlabs/tailwindcss.com",
+   "at": "src/lib/sponsors.ts:21",
+   "text": "eyebrow: string;",
+   "label": "TP",
+   "clause": "small tracked capitals as a label above a heading (or data feeding one)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/reset-password/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signin/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signup/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "app/css/style.css:50",
+   "text": "@keyframes shine {",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "app/css/style.css:70",
+   "text": "@keyframes gradient {",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "components/cta.tsx:23",
+   "text": "className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-ind",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "components/features.tsx:42",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "components/hero-home.tsx:13",
+   "text": "className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-ind",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "components/testimonials.tsx:118",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-004",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:19",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "project has no reduced-motion handling in any scanned file (project-level finding)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-010",
+   "repo": "cruip/open-react-template",
+   "at": "components/testimonials.tsx:77",
+   "text": "\"I'm amazed at how well this AI-driven content tool performs. It's incredibly versatile and can generate content for blogs, social media, and even product descr",
+   "label": "TP",
+   "clause": "stock marketing phrase or a wink at one",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/reset-password/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signin/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signup/page.tsx:15",
+   "text": "<h1 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/cta.tsx:23",
+   "text": "className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-ind",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/features.tsx:38",
+   "text": "<span className=\"inline-flex bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent\">",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/features.tsx:42",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/hero-home.tsx:13",
+   "text": "className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-ind",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/testimonials.tsx:118",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:15",
+   "text": "<span className=\"inline-flex bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent\">",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:19",
+   "text": "<h2 className=\"animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:65",
+   "text": "<span className=\"bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent\">",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:112",
+   "text": "<span className=\"bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent\">",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:159",
+   "text": "<span className=\"bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent\">",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signin/page.tsx:63",
+   "text": "<div className=\"flex items-center gap-3 text-center text-sm italic text-gray-600 before:h-px before:flex-1 before:bg-linear-to-r before:from-transparent before:",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signup/page.tsx:85",
+   "text": "<div className=\"flex items-center gap-3 text-center text-sm italic text-gray-600 before:h-px before:flex-1 before:bg-linear-to-r before:from-transparent before:",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "cruip/open-react-template",
+   "at": "app/css/additional-styles/utility-patterns.css:8",
+   "text": "@apply px-4 py-[11px];",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "cruip/open-react-template",
+   "at": "app/css/additional-styles/utility-patterns.css:12",
+   "text": "@apply px-3 py-[7px];",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "cruip/open-react-template",
+   "at": "components/ui/header.tsx:21",
+   "text": "className=\"btn-sm relative bg-linear-to-b from-gray-800 to-gray-800/60 bg-[length:100%_100%] bg-[bottom] py-[5px] text-gray-300 before:pointer-events-none befor",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "cruip/open-react-template",
+   "at": "components/ui/header.tsx:29",
+   "text": "className=\"btn-sm bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] py-[5px] text-white shadow-[inset_0px_1px_0px_0px_--theme(--col",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-027",
+   "repo": "cruip/open-react-template",
+   "at": "components/testimonials.tsx:251",
+   "text": "className={`relative rounded-2xl bg-linear-to-br from-gray-900/50 via-gray-800/25 to-gray-900/50 p-5 backdrop-blur-xs transition-opacity before:pointer-events-n",
+   "label": "TP",
+   "clause": "blurred translucent panel on a card, button or section",
+   "by": "executor"
+  },
+  {
+   "rule": "R-027",
+   "repo": "cruip/open-react-template",
+   "at": "components/ui/header.tsx:10",
+   "text": "<div className=\"relative flex h-14 items-center justify-between gap-3 rounded-2xl bg-gray-900/90 px-3 before:pointer-events-none before:absolute before:inset-0 ",
+   "label": "FP",
+   "clause": "floating navigation, which the rule allows",
+   "by": "REVIEW-4 §3 #11"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/reset-password/page.tsx:36",
+   "text": "<button className=\"btn w-full bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-[inset_0px_1px_0px_0px_--theme(--",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signin/page.tsx:60",
+   "text": "<button className=\"btn w-full bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-[inset_0px_1px_0px_0px_--theme(--",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "app/(auth)/signup/page.tsx:82",
+   "text": "<button className=\"btn w-full bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-[inset_0px_1px_0px_0px_--theme(--",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/cta.tsx:31",
+   "text": "className=\"btn group mb-4 w-full bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-[inset_0px_1px_0px_0px_--theme",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/features.tsx:34",
+   "text": "<div className=\"border-t py-12 [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-400/.25),transparent)1] md:py-20\">",
+   "label": "FP",
+   "clause": "divider hairline (border-image), which the rule clears",
+   "by": "REVIEW-4 §3 #13"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/hero-home.tsx:30",
+   "text": "className=\"btn group mb-4 w-full bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-[inset_0px_1px_0px_0px_--theme",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/modal-video.tsx:57",
+   "text": "<figure className=\"relative overflow-hidden rounded-2xl before:absolute before:inset-0 before:-z-10 before:bg-linear-to-br before:from-gray-900 before:via-indig",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/testimonials.tsx:115",
+   "text": "<div className=\"border-t py-12 [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-400/.25),transparent)1] md:py-20\">",
+   "label": "FP",
+   "clause": "divider hairline (border-image), which the rule clears",
+   "by": "REVIEW-4 §3 #13"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/ui/header.tsx:29",
+   "text": "className=\"btn-sm bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] py-[5px] text-white shadow-[inset_0px_1px_0px_0px_--theme(--col",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:35",
+   "text": "<div className=\"relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 aft",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:82",
+   "text": "<div className=\"relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 aft",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "cruip/open-react-template",
+   "at": "components/workflows.tsx:129",
+   "text": "<div className=\"relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 aft",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/pages/posts/[...page].astro:46",
+   "text": "description='Lorem ipsum dolor sit amet, consectetur adipiscing elit.'",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/CTA.tsx:15",
+   "text": "description=\"Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur vero",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/Hero.tsx:18",
+   "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus{' '}",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/Hero.tsx:22",
+   "text": "nisi tellus, non imperdiet nisi tempor at. Lorem ipsum dolor sit amet,{' '}",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/ProjectList.tsx:20",
+   "text": "description=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/ProjectList.tsx:39",
+   "text": "description=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/ProjectList.tsx:54",
+   "text": "description=\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "ixartz/Astro-boilerplate",
+   "at": "src/partials/RecentPosts.tsx:22",
+   "text": "<a href=\"/posts/\">View all Posts →</a>",
+   "label": "TP",
+   "clause": "typed glyph or Material Icons as an icon",
+   "by": "executor"
+  },
+  {
+   "rule": "R-001",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/components/Footer.astro:8",
+   "text": "<a href=\"#\">Discord</a>",
+   "label": "TP",
+   "clause": "link points at # on a shipped page",
+   "by": "executor"
+  },
+  {
+   "rule": "R-001",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/components/Footer.astro:9",
+   "text": "<a href=\"#\">X</a>",
+   "label": "TP",
+   "clause": "link points at # on a shipped page",
+   "by": "executor"
+  },
+  {
+   "rule": "R-001",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/components/Footer.astro:10",
+   "text": "<a href=\"#\">GitHub</a>",
+   "label": "TP",
+   "clause": "link points at # on a shipped page",
+   "by": "executor"
+  },
+  {
+   "rule": "R-002",
+   "repo": "withastro/astro",
+   "at": "examples/advanced-routing/src/pages/dashboard/index.astro:78",
+   "text": "outline: none;",
+   "label": "FP",
+   "clause": "next rule input:focus changes the border (same pattern as login.astro)",
+   "by": "executor, by REVIEW-4 §3 #4"
+  },
+  {
+   "rule": "R-002",
+   "repo": "withastro/astro",
+   "at": "examples/advanced-routing/src/pages/login.astro:88",
+   "text": "outline: none;",
+   "label": "FP",
+   "clause": "next rule input:focus changes the border",
+   "by": "REVIEW-4 §3 #4"
+  },
+  {
+   "rule": "R-009",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/pages/about.astro:8",
+   "text": "description=\"Lorem ipsum dolor sit amet\"",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/pages/about.astro:13",
+   "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/components/Skills.astro:9",
+   "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/pages/about.astro:7",
+   "text": "<BaseLayout title=\"About | Jeanine White\" description=\"About Jeanine White Lorem Ipsum\">",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-009",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/pages/about.astro:26",
+   "text": "Lorem ipsum dolor sit amet, <a href=\"https://astro.build/\">Astro</a> makes people happy.",
+   "label": "TP",
+   "clause": "Latin filler in shipped page copy",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:83",
+   "text": "font-size: 22px;",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-015",
+   "repo": "withastro/astro",
+   "at": "examples/hackernews/src/layouts/Layout.astro:23",
+   "text": "font-size: 15px;",
+   "label": "TP",
+   "clause": "size off the §6.1 scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/pages/index.astro:16",
+   "text": "<h1>🧑‍🚀 Hello, Astronaut!</h1>",
+   "label": "TP",
+   "clause": "typed glyph or Material Icons as an icon",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "withastro/astro",
+   "at": "examples/ssr/src/components/Cart.svelte:32",
+   "text": "<span class=\"material-icons cart-icon\">shopping_cart</span>",
+   "label": "TP",
+   "clause": "typed glyph or Material Icons as an icon",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "withastro/astro",
+   "at": "examples/ssr/src/components/Header.astro:35",
+   "text": ".material-icons {",
+   "label": "TP",
+   "clause": "typed glyph or Material Icons as an icon",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "withastro/astro",
+   "at": "examples/ssr/src/components/Header.astro:49",
+   "text": "<span class=\"material-icons\"> login</span>",
+   "label": "TP",
+   "clause": "typed glyph or Material Icons as an icon",
+   "by": "executor"
+  },
+  {
+   "rule": "R-017",
+   "repo": "withastro/astro",
+   "at": "examples/toolbar-app/src/integration.ts:12",
+   "text": "icon: '🚀',",
+   "label": "FP",
+   "clause": "dev-toolbar app icon, not page content",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:130",
+   "text": "-webkit-background-clip: text;",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-019",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:132",
+   "text": "background-clip: text;",
+   "label": "TP",
+   "clause": "text painted with a gradient",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/pages/blog/index.astro:36",
+   "text": "transition: 0.2s ease;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/hackernews/src/components/Nav.astro:50",
+   "text": "transition: color 0.15s ease;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:77",
+   "text": "--theme-transition: 0.2s ease-in-out;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:69",
+   "text": "transition: 0.1s ease;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:96",
+   "text": "transition: 0.1s ease;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-021",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:209",
+   "text": "transition: 0.1s ease;",
+   "label": "TP",
+   "clause": "interface transition on linear/ease/ease-in/ease-in-out",
+   "by": "executor"
+  },
+  {
+   "rule": "R-023",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/layouts/BlogPost.astro:53",
+   "text": "font-style: italic;",
+   "label": "TP",
+   "clause": "italic interface text (label, caption, tab)",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:95",
+   "text": "padding: 10px 12px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:158",
+   "text": "padding: 6px 8px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:204",
+   "text": "padding: 14px 18px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/hackernews/src/components/Story.astro:46",
+   "text": "padding: 20px 30px 20px 80px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/hackernews/src/pages/[...stories].astro:101",
+   "text": "margin: 30px 0;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/hackernews/src/pages/[...stories].astro:113",
+   "text": "margin: 10px 0;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/ssr/src/components/ProductListing.astro:21",
+   "text": "padding: 7px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-025",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:108",
+   "text": "gap: 10px;",
+   "label": "TP",
+   "clause": "spacing value off the scale",
+   "by": "executor"
+  },
+  {
+   "rule": "R-026",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/styles/global.css:107",
+   "text": "border-left: 4px solid var(--accent);",
+   "label": "FP",
+   "clause": "blockquote convention, not a card",
+   "by": "REVIEW-4 §3 #9"
+  },
+  {
+   "rule": "R-026",
+   "repo": "withastro/astro",
+   "at": "examples/with-nanostores/src/components/CartFlyout.module.css:9",
+   "text": "border-left: 3px solid var(--color-bg-3);",
+   "label": "FP",
+   "clause": "edge of a fixed flyout panel in a background colour",
+   "by": "REVIEW-4 §3 #8"
+  },
+  {
+   "rule": "R-027",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:175",
+   "text": "backdrop-filter: blur(50px);",
+   "label": "TP",
+   "clause": "blurred translucent panel on a card, button or section",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:112",
+   "text": "background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:129",
+   "text": "background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:154",
+   "text": "linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/basics/src/components/Welcome.astro:155",
+   "text": "linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/components/Footer.astro:52",
+   "text": "background: linear-gradient(var(--gray-gradient)) no-repeat;",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/blog/src/styles/global.css:24",
+   "text": "background: linear-gradient(var(--gray-gradient)) no-repeat;",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/components/Nav.astro:167",
+   "text": "background: radial-gradient(var(--gray-900), var(--gray-800) 150%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/components/Nav.astro:174",
+   "text": "linear-gradient(180deg, var(--gray-600), transparent),",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/components/Nav.astro:175",
+   "text": "radial-gradient(var(--gray-900), var(--gray-800) 150%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/components/Nav.astro:287",
+   "text": "background: radial-gradient(var(--gray-900), var(--gray-800) 150%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:32",
+   "text": "--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 150%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:33",
+   "text": "--gradient-accent: linear-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:39",
+   "text": "--gradient-accent-orange: linear-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:45",
+   "text": "--gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:105",
+   "text": "--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 81%);",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:106",
+   "text": "--gradient-accent-orange: linear-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/portfolio/src/styles/global.css:112",
+   "text": "--gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:44",
+   "text": "background: radial-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:50",
+   "text": "background: radial-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:151",
+   "text": "background: linear-gradient(25deg, colors.color(purple, 500), colors.color(orange, 500));",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/starlog/src/styles/layout.scss:224",
+   "text": "background: linear-gradient(",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  },
+  {
+   "rule": "R-028",
+   "repo": "withastro/astro",
+   "at": "examples/with-nanostores/src/components/FigurineDescription.astro:25",
+   "text": "background-image: linear-gradient(0deg, var(--astro-blue), var(--astro-pink));",
+   "label": "TP",
+   "clause": "decorative gradient or patterned fill",
+   "by": "executor"
+  }
+ ]
+}

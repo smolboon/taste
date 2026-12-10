@@ -87,8 +87,9 @@ Run the gate command locally before pushing; CI runs the same set.
 node scripts/check-size.mjs               # reports taste.md bytes (no cap)
 node scripts/check-size.mjs --self-test   # proves the report never fails on size
 node scripts/check-outline.mjs            # sections, credits, rule-ID format; --self-test has negative controls
-node scripts/check-rules.mjs              # §8: sequential R-ids, 40-60 rules, methods fit their checks, severity matches verify/rule-meta.json, grep patterns vs verify/rule-fixtures.json (JS and ripgrep); --require-rg, --self-test (23 mutations)
-node scripts/corpus-sweep.mjs --fetch && node scripts/corpus-sweep.mjs   # report only: hits per rule per repo over the 5 pinned sources in verify/corpus.json (clones into .corpus/, gitignored)
+node scripts/check-rules.mjs              # §8: sequential R-ids, 40-60 rules, methods fit their checks, severity matches verify/rule-meta.json, grep patterns vs verify/rule-fixtures.json (JS and ripgrep); grep-finding tiers backed by verify/heldout-labels.json, end-to-end scope cases in verify/scope-fixtures.json; --require-rg, --self-test (31 mutations)
+node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo; sets 'tuning' and 'heldout' in verify/corpus.json (clones into .corpus/, gitignored). Never tune patterns on the held-out set (D-017)
+node scripts/rule-quality.mjs             # report only: precision (tuning labels, held-out REVIEW-4 labels) and seed recall per grep rule
 node scripts/check-overlap.mjs --self-test  # planted copies must be rejected
 scripts/fetch-upstream.sh && node scripts/check-overlap.mjs   # no shared 8-word run with either pinned upstream
 # Verification scripts: inventory in TASKS.md §6.1

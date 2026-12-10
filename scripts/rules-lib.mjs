@@ -5,7 +5,11 @@
 //   cleared in the same file by `...`      any line of the same file matches
 //   cleared anywhere in the project by `...` any frontend file of the repo matches
 // and may declare a gate: "applies only when the project contains `...`" (skipped when no line of the project matches).
-export const METHODS = new Set(["grep", "measure", "judge"]);
+// Comment lines never open a gate and never clear at file or project scope (an example in a doc comment is not shipped code).
+// Grep rules come in two tiers (D-017): `grep-finding` (blind false-positive rate <= 20% on the held-out corpus, measured by
+// an independent labeller) and `grep-candidate` (every hit must be confirmed by judgment before it is reported).
+export const METHODS = new Set(["grep-finding", "grep-candidate", "measure", "judge"]);
+export const isGrep = (method) => method === "grep-finding" || method === "grep-candidate";
 export const SEV = new Set(["P0", "P1", "P2", "P3"]);
 export const SCOPES = { "on the same line": "line", "in the same file": "file", "anywhere in the project": "project" };
 
@@ -34,3 +38,37 @@ export function gateOf(check) {
   return m ? unesc(m[1]) : null;
 }
 export const compile = (p) => new RegExp(p, "iu");
+
+// A line that is only a comment: //, ///, /* ... , a " * " continuation, <!-- ... -->, {{! ... }}.
+export const isComment = (line) => /^\s*(\/\/|\/\*|\*(\/|$|\s+(?![{,]))|<!--|\{\{!)/.test(line);
+
+// Vendored or generated stylesheets and scripts are not the product's own code.
+export function isGenerated(relPath, text) {
+  if (/(^|\/)[^/]*\.min\.[a-z]+$|\.map$/i.test(relPath)) return true;
+  if (/(^|\/)bootstrap[^/]*\.(css|js)$/i.test(relPath)) return true;
+  return /\/\*!/.test(text.slice(0, 400));
+}
+
+// Run grep rules over one project. texts: [{ f, lines }]. rules: rows with method grep-*.
+// Returns hits { rule, file, line, text, cleared, why } where why is "", "line", "file", "project" or "gate".
+export function scanProject(rules, texts) {
+  const hits = [];
+  for (const rule of rules) {
+    const re = compile(patternOf(rule.check));
+    const clears = clearsOf(rule.check).map((c) => ({ ...c, re: compile(c.pattern) }));
+    const gate = gateOf(rule.check), gateRe = gate ? compile(gate) : null;
+    const code = (t) => t.lines.filter((l) => !isComment(l));
+    const projectCleared = clears.filter((c) => c.scope === "project").some((c) => texts.some((t) => code(t).some((l) => c.re.test(l))));
+    const gated = gateRe && !texts.some((t) => code(t).some((l) => gateRe.test(l)));
+    for (const t of texts) {
+      const fileCleared = clears.filter((c) => c.scope === "file").some((c) => code(t).some((l) => c.re.test(l)));
+      t.lines.forEach((line, i) => {
+        if (line.length > 2000 || !re.test(line)) return;
+        const lineCleared = clears.filter((c) => c.scope === "line").some((c) => c.re.test(line));
+        const why = gated ? "gate" : projectCleared ? "project" : fileCleared ? "file" : lineCleared ? "line" : "";
+        hits.push({ rule: rule.id, file: t.f, line: i + 1, text: line.trim().slice(0, 220), cleared: why !== "", why });
+      });
+    }
+  }
+  return hits;
+}

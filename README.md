@@ -20,8 +20,9 @@ node scripts/check-size.mjs --self-test # proves a large file still passes
 node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 node scripts/check-rules.mjs --require-rg  # §8 rules: sequential IDs, methods fit checks, severity matches impact, every grep pattern passes its fixtures (JS and ripgrep)
-node scripts/check-rules.mjs --self-test   # 23 mutations that must be rejected
-node scripts/corpus-sweep.mjs --fetch && node scripts/corpus-sweep.mjs   # report only: hits per rule per repo over 5 pinned open-source frontends
+node scripts/check-rules.mjs --self-test   # 31 mutations that must be rejected
+node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo (tuning and held-out sets)
+node scripts/rule-quality.mjs           # report only: per-rule precision (tuning vs held-out) and seeded recall
 scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
 node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; license blocks in §11 must equal licenses/*
 node scripts/check-paraphrase-gate.mjs  # sentence-level close-paraphrase gate (Tier A) + ratchet + section structure (D-012) + short-unit (5-7 words) count ratchet (D-015)
