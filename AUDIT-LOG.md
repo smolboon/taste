@@ -138,3 +138,21 @@ Domains changed: 11 (3.0 to 4.0), 12 (4.0 to 5.0) · Overall (lowest scored): 4.
 - GitHub Actions run: recorded in the PR body once the checks finish (not claimed here).
 - History: the first overlap run on my draft found 21 shared runs of 8+ words (structure-following prose, value lists, checklists). I rewrote them; the passing text is therefore shaped by the check.
 - Not done: no independent read of §3/§5/§6 against the source; no agent has been run with taste.md.
+
+## 2026-12-10 (Phase 3 fix pass after the first independent review)
+
+Audit run: ~23:15 · Branch `taste/phase-3-impeccable`, content head `42c1826` · Auditor: Taste executor (builder) · Verifier: first independent review of `e1303a0` (pre-fix; overall 4.5, lowest 24 QA). The fix pass is not re-verified.
+Domains changed: see AUDIT.md §2 (Δ against the review) · Overall (lowest scored): **5.5** (11 Capabilities and 24 QA, tied) · Unscored: 8 · n/a proposed: 1 · At target: 0/16
+
+### Stack changes
+- #1 `taste/phase-1-scaffold`: `a2e133c` size report-only and all cap language removed (D-011); `4fc7d73` untracks two gitlinks I committed by mistake with `git add -A` (`.upstream/` clones, no content) and ignores `.upstream/`. Plain pushes. CI 48655425026 and 48655456458 success.
+- #2 `taste/phase-2-landing-page`: rebased onto #1 (one conflict in AUDIT.md, resolved by hand), plus `0282583` dropping the Phase 2 cap text. Pushed with `--force-with-lease=taste/phase-2-landing-page:c30637a`. CI 48655529736 success.
+- #3 `taste/phase-3-impeccable`: rebased onto #2 (one conflict in the decisions file, both sides kept), then `479c36b` (gate) and `42c1826` (content). Pushed with `--force-with-lease=taste/phase-3-impeccable:e1303a0`. CI 48658439737 success (both jobs).
+
+### Proof of work: T-003 (fix pass)
+- Gate numbers (local, box, Node v24.22.1): Tier A flagged 0 of 268 units (pre-fix 44 of 189); softer line (lcs ≥ 4, cov ≥ 0.45, dice ≥ 0.30) 29 of 236 (pre-fix 74 of 178); reviewer's lexical hard line (n ≥ 10, lcs ≥ 8, dice ≥ 0.5) 0 (pre-fix 9); Tier B MiniLM ≥ 0.70: 21 of 268, ≥ 0.80: 5 (typeface list, filler-word list, the "Inter, Roboto…" list, emblem names, one OKLCH sentence); no section fails the structure check (worst §6.7 26% matched, 40% monotone).
+- Planted fixture (16 positive, 14 negative, written by the reviewer): Tier A 5/16 caught, 0/14 false positives; Tier B 8/16, 0/14. Negative control: the 5 caught positives planted before §7 of a copy → gate exit 1.
+- 8-word overlap: 0 runs with either upstream (longest 7). License blocks in §11 equal `licenses/*` byte for byte (checked).
+- Copyright check: Impeccable `LICENSE` (Apache-2.0 text) contains no copyright line; `package.json` `"author": "Paul Bakaus"`; `NOTICE.md` lists only ehmo platform-design-skills (iOS/Android refs), OFL fonts and MPL consent rules, all excluded. "Renaissance Geek, Inc." appears nowhere in the pinned tree. AI Design Skills `LICENSE`: "Copyright (c) 2026 Elaya". taste-skill (quoted inside landing-page-design): "Copyright (c) 2026 Leonxlnx".
+- History, disclosed: the first draft of the restored material tripped Tier A on 46 of 110 units and the 8-word check on 15 runs. I rewrote those passages with new examples, new reasoning or a different form (tables, worked examples, alphabetised name lists); the final wording was shaped by the gate.
+- Not done: no second reader for the rewritten text; no agent run with taste.md; §8 not started (owner instruction).

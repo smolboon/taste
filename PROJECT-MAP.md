@@ -36,8 +36,9 @@ Status: draft · Last drift check: 2026-12-10, unverifiable (script missing); ma
     - **S2.C2** Outline and credits check — `scripts/check-outline.mjs`
     - **S2.C3** CI workflow — `.github/workflows/checks.yml`
     - **S2.C4** Verbatim-overlap check and upstream fetch — `scripts/check-overlap.mjs`, `scripts/fetch-upstream.sh`
+    - **S2.C5** Close-paraphrase gate (D-012) — `scripts/check-paraphrase-gate.mjs`, `scripts/sentence-lcs.mjs`, `scripts/paraphrase-embed.py`, `verify/ratchet.json`, `verify/fact-lines.json`, `verify/planted-paraphrases.json`
   - **S3** Licensing and attribution — `LICENSE`, `CREDITS.md`, `licenses/`
-  - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `tasks/`, `changes/`, `docs/`, `verify/`
+  - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `CHANGELOG.md`, `tasks/`, `changes/`, `docs/`
 
 ### 1.2 Tree
 

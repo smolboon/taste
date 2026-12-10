@@ -6,68 +6,75 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (Phase 2 audit, on the Phase 2 branch) · Commit: Phase 2 branch, stacked on PR #1 (head recorded in AUDIT-LOG.md) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-10 (Phase 3 fix-pass audit, on `taste/phase-3-impeccable`) · Commit: `42c1826` content (audit commit follows) · Auditor: Taste executor (builder self-audit) · Verifier: first independent review (2026-12-10, of `e1303a0`, the pre-fix head; overall 4.5, lowest 24 QA). The fix pass below is **not yet re-verified** · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | 4.0 (11 Capabilities) · unscored 9 · n/a 1 proposed (9 RAM usage, owner approval pending) |
-| Previous audit | 3.0 (11 Capabilities) at `fb8260f` (Phase 1). Before that, reported overall 4.0 (Merge readiness) at `db12441`. **That was wrong**: Capabilities was already scored 3.0, so overall was 3.0. Counts were also wrong (it said unscored 12 and 0/13; the real figures were unscored 9, scored 15, 0/15). See AUDIT-LOG.md correction |
-| Scored domains at target (≥ 9.5) | 0/15 |
-| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready anyway: no independent verifier, loop scripts missing |
-| CI | Phase 1 head `053d160`: run 48647548351 success. Phase 2: see AUDIT-LOG.md (run id recorded after the PR's checks finish) |
+| Overall (lowest scored domain) | **5.5** (11 Capabilities and 24 QA / output quality, tied) · unscored 8 · n/a 1 proposed (9 RAM usage) |
+| Previous audit | Phase 2 builder audit 4.0 (11 Capabilities). Independent review of Phase 3 (`e1303a0`): 4.5 (24 QA) |
+| Scored domains at target (≥ 9.5) | 0/16 |
+| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 empty (FR-004), the fix pass needs a re-review, stack must merge #1 → #2 → #3 |
+| CI | `42c1826`: run 48658439737, job `docs` success (all gate steps incl. paraphrase self-test, negative control and gate); job `paraphrase-embedding-report` is non-blocking. See AUDIT-LOG.md |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | The deliverable is about one third written: §3, §5, §6 exist; §2, §4, §7 to §10 are outlines | 11 | certain × M | T-003 to T-005 |
-| 2 | No independent verifier and no `scripts/verify/*`; every score is a builder self-score | 23, 17 | H × M | T-006, owner picks a verifier |
-| 3 | Loop docs (~103 KB) outweigh the product; trim only saved ~5 KB | 10 | H × L | D-006 (owner) |
+| 1 | §8 rules table still empty; the §2.3 floor stands in (FR-004 unmet) | 11 | certain × M | T-004 |
+| 2 | Paraphrase gates are lexical (Tier A) and embedding-based (Tier B, report only); heavy paraphrase passes both (about 6/16 planted cases). The restored material was written right after reading upstream and the first draft tripped Tier A on 46 of 110 units, so the gate shaped the final wording | 24 | M × M | re-review by a second reader (T-005) |
+| 3 | No agent has yet been run with taste.md; no fixture evals | 24, 14-16 | certain × M | T-005 |
 
 ## 2. Scorecard
 
-Builder scores only; no verifier has re-scored. Δ is against the Phase 1 re-score (`fb8260f`).
+Builder scores after the fix pass. "Review" is the independent reviewer's score of the pre-fix head `e1303a0` (blank where the reviewer did not score). Δ is against the review score where one exists, else against the Phase 2 builder score.
 
-| # | Domain | State | Builder | Δ | Evidence |
-|---|---|---|---|---|---|
-| 1 | Architecture | scored | 7.0 | 0.0 | PROJECT-MAP lists every tracked path (hand check with `git ls-files`); edges and cycles hand-checked; `scripts/verify/project-map` missing |
-| 2 | Memory (agent) | unscored | – | | |
-| 3 | Swarm | unscored | – | | |
-| 4 | Soundness | scored | 7.5 | 0.0 | CI run 48647548351 green; pinned SHAs match the upstream clones |
-| 5 | Security | scored | 8.0 | 0.0 | no secrets, no dependencies, CI `contents: read` |
-| 6 | Safety | scored | 7.5 | +0.5 | `main` created and bootstrap branch deleted only on the owner's explicit approval; no merge; one earlier force-push of the feature branch (disclosed) |
-| 7 | Skills / tools | scored | 7.0 | 0.0 | size and outline checks with self-tests exist; loop scripts missing |
-| 8 | Ergonomics | scored | 7.5 | 0.0 | README lists the commands; decisions in `docs/decisions/` |
-| 9 | RAM usage | n/a proposed | – | | no runtime |
-| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 21.9 KB (size reported only, D-011). Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
-| 11 | Capabilities | scored | 4.0 | +1.0 | Phase 2 wrote §3, §5, §6 (landing-page half). Not yet: impeccable modes, precedence rules, refine moves, the R-nnn rules table, critique protocol, verify list (FR-004 and FR-005 unmet) |
-| 12 | Features | scored | 5.0 | +1.0 | brief intake, 12-part page structure, layout choice, conversion and copy rules, a tagged (`default`/`ban`) visual system, states and ship list; still no rules table or refine moves |
-| 13 | Functionality | scored | 8.0 | 0.0 | size report (no cap, D-011) and outline checks as before; overlap check: self-test 5/5, plus a negative control with a real upstream sentence inserted into taste.md → exit 1 (18-word run reported) |
-| 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | Phase 5 eval |
-| 17 | Review rigor | unscored | – | | no independent review |
-| 18 | Sanity | scored | 8.0 | 0.0 | CI green |
-| 19 | Hygiene | scored | 7.0 | +0.5 | `T-`/`R-` ID clash fixed and enforced by check; ~131 template-format slots remain (proof-of-work and gate templates, intentional) plus empty `.gitkeep` dirs |
-| 20–22 | Hardness, Holistic, A/B testing | unscored | – | | |
-| 23 | Verifiability | scored | 8.0 | 0.0 | outline check now has negative controls (6/6 rejected); local re-run succeeded after load dropped. Still no independent verifier and no loop scripts |
-| 24 | QA / output quality | scored | 6.0 | 0.0 | overlap check: 0 shared 8-word runs with either upstream (longest run 7 words with ai-design-skills, 6 with impeccable). But nobody else has read the content, and no agent has been run with taste.md yet (Phase 5). The first pass of the check found 21 runs, which I rewrote; the passing text was shaped by the check |
-| 25 | Merge readiness | scored | 6.0 | 0.0 | Phase 2 PR is stacked on PR #1 (base = phase-1 branch) and cannot merge before it; no verifier |
+| # | Domain | State | Builder | Review | Δ | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | Architecture | scored | 7.0 | – | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
+| 2, 3 | Memory, Swarm | unscored | – | | | |
+| 4 | Soundness | scored | 7.0 | 6.0 | +1.0 | all nine review contradictions fixed (hover vs press; one line-length rule 65-75 with 45-75 tolerated; display ceiling 8xl; agent-specific rules tagged `default`; gradient unlock in §6.11; tagline reveal in §2.4 and §6.7; precedence states the two unliftable bans; full spacing token table; 30% translation growth). The "own words" claim is now backed by a gate, but the gate is lexical |
+| 5 | Security | scored | 8.0 | 8.0 | 0.0 | no secrets, CI `contents: read`; the new CI job installs `fastembed` from PyPI (unpinned, report-only job) |
+| 6 | Safety | scored | 7.0 | 7.5 | -0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
+| 7 | Skills / tools | scored | 7.0 | 6.0 | +1.0 | sentence gate with ratchet (max 0), fact-line allow-list, section structure check, planted fixture asserted in CI, negative control; Tier B report job. Catch rate is still only 5/16 (A) and 8/16 (B) on the fixture |
+| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 6.5 | +0.5 | repo meta removed from taste.md; decision tables (§1 jobs, §4.1 mode matrix, §7 symptom→move); interim rule replaces dead §8 references. File is long (93 KB, 16 KB of it license texts) |
+| 9 | RAM usage | n/a proposed | – | | | no runtime |
+| 10 | Lightweightedness | scored | 6.0 | – | -0.5 | taste.md 93,475 B (report only, D-011; size is not a reason to cut). Loop docs unchanged ~103 KB |
+| 11 | Capabilities | scored | 5.5 | 5.0 | +0.5 | FR-001 better (no dead refs, no meta), FR-002 gate-backed, FR-003 met inside the file (§11), FR-005 met; FR-004 (§8 rules) still unmet, a Must. Anchor 6 = "Musts missing" caps this below 6 |
+| 12 | Features | scored | 6.5 | 5.5 | +1.0 | restored: craft floor (§2.3), direction contract, composition tests, truth vs demonstration, mode self-checks and sample-screen content, heuristic anchors and calibration, working-memory caps, eight overload patterns, five personas with probes and a selection table, project-persona template, report order, audit anchors and RTL notes, refine-move depth (polish taxonomy, harden matrix, adapt table, animate by meaning, optimize table), DESIGN.md outline, discovery cadence, headline patterns, tagline reveal recipe, token table |
+| 13 | Functionality | scored | 7.5 | 6.0 | +1.5 | every check has a self-test or negative control; the gate fails on 5 planted paraphrases (CI step) |
+| 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
+| 17 | Review rigor | scored | 6.0 | – | new | one independent review happened and its findings were all acted on; the fix pass itself has not been reviewed |
+| 18 | Sanity | scored | 8.0 | 8.0 | 0.0 | CI run 48658439737 `docs` job success; local runs of every check exit 0 |
+| 19 | Hygiene | scored | 7.0 | 6.5 | +0.5 | meta out of taste.md, CHANGELOG in order, cap text removed everywhere, unverifiable copyright line fixed; `check-paraphrase.mjs` removed (superseded) |
+| 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
+| 23 | Verifiability | scored | 7.0 | 6.0 | +1.0 | planted fixture committed and asserted; ratchet file; reviewer's method adopted; still no `scripts/verify/*` and no re-verification |
+| 24 | QA / output quality | scored | 5.5 | 4.5 | +1.0 | sections 1-10 rewritten around new structures (tables by decision, symptom or method; sources merged). Gate numbers: Tier A 0/268 (was 44/189); softer line 29/236 (was 74/178); reviewer's lexical hard line 0 (was 9); Tier B ≥ 0.70: 21/268, of which ≥ 0.80: 5 (four are name lists: typefaces, filler words, emblems). Not higher because nobody else has read the new text, heavy paraphrase is undetectable by both tiers, the gate shaped the wording, and no agent has used the file yet |
+| 25 | Merge readiness | scored | 6.0 | 5.5 | +0.5 | draft PR #3 stacked on #2 and #1, CI green on all three heads; needs re-review and §8 |
 
-Overall = lowest scored domain: **4.0** (11 Capabilities).
+Overall = lowest scored domain: **5.5** (11 Capabilities and 24 QA, tied). Not at target.
 
 ## 3. Findings (all domains)
 
 | ID | Severity | Finding | Evidence | Recommendation | Task | Status |
 |---|---|---|---|---|---|---|
+| R-01 | P1 | "Own words" not met in §2, §4, §7, §9, §10 and mirrored §3/§5/§6 (review §4, §6.1) | REVIEW.md | restructure and merge, not synonym swaps | T-003 | fixed in `42c1826` (gate: Tier A 0, no mirrored section); re-review pending |
+| R-02 | P1 | Gates blind to paraphrase (16/16 planted passed) | REVIEW.md §5 | adopt sentence gate, fixture, ratchet, negative control | T-003 | fixed (D-012); catch rate 5/16 (A), 8/16 (B) |
+| R-03 | P1 | Contradictions: hover/press, line length, display ceiling, agent-only rules, gradient checklist, tagline reveal, precedence, spacing tokens, translation growth | REVIEW.md §2 | reconcile | T-003 | fixed |
+| R-04 | P1 | Dead §8 references | REVIEW.md §3 | interim rule | T-003 | fixed (§1 interim note; §2.3 is the stand-in) |
+| R-05 | P2 | Repo meta in taste.md; size cap in CI | REVIEW.md §6.6 | move out; report-only size | T-001, T-003 | fixed (D-011, D-013) |
+| R-06 | P2 | License notices not inside taste.md; "© 2025 Paul Bakaus" unverifiable | REVIEW.md §7 | NOTICE block in file; verify copyright | T-003 | fixed (§11 with full texts, guarded by check-overlap) |
+| R-07 | P2 | Dropped upstream ideas (P1 list, P2/P3) | REVIEW.md §8 | restore in own words | T-003 | fixed for P1 and most P2/P3; Refuse list lives in §2.3 prose tables, §8 untouched |
+| R-08 | P2 | Phase 3 audit trail missing | REVIEW.md §6.9 | AUDIT, log, changes/T-003 | T-003 | fixed (this audit) |
 | 25-01 | P1 | No `main` branch; PR base was `bootstrap/empty-base` | owner decision 2026-12-10 | `main` created from `365a9ca`, default branch set, PR retargeted, bootstrap branch deleted | – | fixed (this PR) |
 | 11-01 | P1 | Owner questions Q-01 to Q-04 | PRD.md §11 | decided D-002 to D-005 | – | fixed (this PR) |
 | 19-01 | P2 | `T-` prefix for both rules and tasks | taste.md §8 | `R-nnn`, enforced by `check-outline` | – | fixed (this PR) |
 | 19-02 | P3 | Template-format slots remain in loop docs | grep | keep (format templates); fill as used | T-006 | open |
 | 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
 | 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
-| 24-01 | P2 | Overlap check passes at 8 words but the longest shared run is 7. It catches verbatim runs only; close paraphrase and the order of ideas follow upstream (this is a derivative work; credited) | scripts/check-overlap.mjs output | Phase 5: add a human or second-agent read; consider a lower threshold or a similarity measure | T-005 | open |
-| 24-02 | P2 | Text after `## Credits` is exempt from the check; guarded only by a 4,000-byte cap on that section | check-overlap.mjs | acceptable; revisit if credits grow | – | open |
+| 24-01 | P2 | Verbatim and lexical gates miss heavy paraphrase | planted fixture: 6/16 pass both tiers | Phase 5: second-agent read of the flagged list and the whole file | T-005 | open (narrowed by D-012) |
+| 24-02 | P2 | §11 is exempt from the overlap checks | check-overlap.mjs | license blocks must equal `licenses/*` byte for byte; other prose capped at 4,000 B | – | fixed (D-013) |
 | 4-01 | P3 | Distillation fidelity was self-checked against the source tables (scale, text styles, spacing, radius, palette, timings) but not by a second reader | – | verifier reads §6 against `landing-page-design` | T-005 | open |
-| 12-01 | P3 | Hero gradient-text default conflicts with impeccable's slop stance; marked opt-in, to be reconciled in Phase 3 | taste.md §6.5 | resolve in T-003/T-004 | T-003 | open |
+| 12-01 | P3 | Hero gradient-text default conflicts with impeccable's stance | taste.md §2.4, §6.5 | off unless the brief asks | T-003 | fixed |
 | 1-01 | P3 | Plan: "tiny TS" size check; shipped plain Node `.mjs` | scripts/check-size.mjs | accept | – | open |
 | 7-01 | P3 | No routines (gates, nightly audit) were created by this run | dev-loop-setup "Start the loop" | parent bot creates them if the owner wants them | – | open |
 
