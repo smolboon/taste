@@ -151,7 +151,6 @@ A textually clean merge is not proof. Before a PR is listed after another in the
 
 ### 4.6 Rollback
 - A merged PR that breaks `main` (gate red on `main`, or a failed spot check): the integration lane opens a `revert: <PR>` PR at once using `git revert`; it is pre-approved, goes through the gate, and the merger merges it at the next gate (or immediately if owner is the integration agent). The original task reopens.
-- Web profile: turning a flag off is the first response; production rollbacks and redeploys are owner-only and an escalation (§6.3).
 - Never rewrite `main` history to roll back.
 
 ## 5. Weekly milestones
@@ -182,7 +181,6 @@ A textually clean merge is not proof. Before a PR is listed after another in the
 - Scope changes, new projects, pivots, PRD changes.
 - Anything public: posts, emails, app-store submissions, announcements, published releases.
 - Destructive actions (deleting data, branches others use, resources, history rewrites); anything in `main` (never push); upstream clones are read-only.
-- Web profile: production `npx void deploy`, any publish to a hosted SpacetimeDB, Vercel production promotion, moving an existing Vercel site to another host.
 
 ### 6.3 Escalation (the only messages between gates)
 1. Production outage (error rate or uptime check failing for more than 5 minutes).

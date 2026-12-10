@@ -37,8 +37,8 @@ n/a: no stored data. The only "data" is markdown text and the size thresholds in
 | Contract | Producer | Consumer | Shape |
 |---|---|---|---|
 | Check exit code | S2.C1, S2.C2 | CI, agents | 0 = pass, 1 = fail, with a one-line reason |
-| Rules-table row (`taste.md` §8) | S1.C5 | agent | `ID \| Rule \| Look for \| Check \| Method (grep/measure/judge) \| Severity (P0–P3) \| Fix` |
-| Section numbering | S1 | agent, S2.C2 | `## 1.` … `## 12.` plus `## Credits`; S2.C2 fails if a heading is missing |
+| Rules-table row (`taste.md` §8) | S1.C5 | agent | `ID (R-nnn) \| Rule \| Look for \| Check \| Method (grep/measure/judge) \| Severity (P0–P3) \| Fix` |
+| Section numbering | S1 | agent, S2.C2 | `## 1.` … `## 11.` plus `## Credits`, in order; S2.C2 fails if a heading is missing, out of order, or a `T-nnn` id appears |
 
 ## 7. Frontend / UI
 n/a.
@@ -50,14 +50,14 @@ n/a.
 No secrets used. CI has `permissions: contents: read`. License risk is handled by CREDITS.md and the exclusion list (no `extension/`, `ios.md`, `android.md` content).
 
 ## 10. Infra and release
-GitHub repo `smolboon/taste` (public). Release = tag v0.1 in Phase 5, owner-approved. No deploy.
+GitHub repo `smolboon/taste` (public). Default branch `main`; the owner is the only merger. Release = tag v0.1 in Phase 5, owner-approved. No deploy.
 
 ## 11. Observability
-Check output in CI logs. CI on this repo: not yet observed (the branch has not been pushed when this was written; updated in the PR).
+Check output in CI logs. CI on PR #1 is the evidence source (see AUDIT-LOG.md).
 
 ## 12. Testing (TDD)
 - Size check: built-in `--self-test` runs the CLI on a 70,000-byte file (expect 0) and a 70,001-byte file (expect 1), and checks `classify()` at each band boundary.
-- Outline check: regex list of required headings and credit needles.
+- Outline check: required headings in order, credit needles, no `T-nnn` ids in taste.md; `--self-test` applies 6 mutations that must each be rejected.
 - Content quality (Phase 5): fixture prompts; compare agent findings with upstream `impeccable detect`.
 
 ## 13. Performance and RAM budgets (measured)
@@ -67,16 +67,23 @@ Check output in CI logs. CI on this repo: not yet observed (the branch has not b
 | taste.md size | ≤ 70,000 bytes ceiling; 45,000–60,000 target at release | 6,583 bytes | box, Linux x86_64, 2026-12-10 |
 
 ## 14. Development progress (hot: integration lane only)
-Phase 1 in review (draft PR).
+Phase 1 in review (draft PR #1). Phase 2 stacked on it.
 
 ## 15. Decision records
 
 | ID | Decision | Status |
 |---|---|---|
 | D-001 | Approve PRD, project map and design together | pending (next gate) |
-| D-002 | Default look when sources disagree (Q-01) | pending owner |
-| D-003 | License of taste: MIT (default) vs Apache-2.0 (Q-03) | pending owner |
-| D-004 | Optional appendices and detector hint (Q-02, Q-04) | pending owner |
+| D-002 | The brief decides when sources disagree; fallback defaults | approved 2026-12-10 |
+| D-003 | License MIT | approved 2026-12-10 |
+| D-004 | No Figma, iOS or Android appendices | approved 2026-12-10 |
+| D-005 | Keep the optional `npx impeccable detect` hint | approved 2026-12-10 |
+| D-006 | Stay on loop template v2; do not upgrade to smort v17 | proposed |
+| D-007 | Rule IDs `R-nnn` | done |
+| D-008 | One stacked draft PR per phase | approved 2026-12-10 |
+| D-009 | `main` created from the empty root commit | approved, done |
+
+Details: `docs/decisions/2026-12-10-owner-decisions.md`.
 
 ## 16. Task derivation
 

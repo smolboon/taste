@@ -6,7 +6,7 @@ Agents MUST NOT edit approved content. They propose changes in the PR descriptio
 and after approval record them in §12 (change log) with the decision ID.
 -->
 
-Status: draft (back-filled from the owner's request and dr eggbot v2's plan, `/workspace/taste-plan/PLAN.md`; not yet approved)
+Status: draft v0.2 (back-filled from the owner's request and the plan in `docs/PLAN.md`; Q-01 to Q-04 resolved by the owner on 2026-12-10; PRD as a whole not yet approved at a gate)
 Linked technical doc: `ARCHITECTURE-TDD.md`
 
 ## 1. Problem
@@ -33,7 +33,7 @@ Evidence: owner's request, 2026-12-10 21:29 and 21:30 (Europe/Amsterdam): merge 
 
 | ID | Metric | Definition (exact formula) | Baseline | Target | Deadline | Source / instrument |
 |---|---|---|---|---|---|---|
-| SM-1 | Size | bytes of `taste.md` (1 KB = 1000 bytes) | 6,583 bytes (skeleton, Phase 1) | 45,000–60,000 at release; never > 70,000 | Phase 5 | `node scripts/check-size.mjs` |
+| SM-1 | Size | bytes of `taste.md` (1 KB = 1000 bytes) | skeleton (Phase 1; see `check-size` output) | 45,000–60,000 at release; never > 70,000 | Phase 5 | `node scripts/check-size.mjs` |
 | SM-2 | Check coverage (guardrail on quality) | detector findings on fixtures that an agent following only taste.md also reports / all detector findings | n/a | ≥ 80% (proposal; owner can change) | Phase 5 | Phase 5 eval fixtures vs upstream `impeccable detect` |
 | SM-3 | Cold start | a fresh agent resumes from §1 START HERE alone | n/a | pass | Phase 5 | Phase 5 cold-start test |
 
@@ -61,7 +61,7 @@ Evidence: owner's request, 2026-12-10 21:29 and 21:30 (Europe/Amsterdam): merge 
 
 | Must | Should | Could | Won't (this version) |
 |---|---|---|---|
-| FR-001, FR-002, FR-003, FR-004, FR-005, NFR-001, NFR-002, NFR-003 | Phase 5 eval | Optional appendices (Figma, iOS/Android) | Companion check script (only if Phase 5 shows misses) |
+| FR-001, FR-002, FR-003, FR-004, FR-005, NFR-001, NFR-002, NFR-003 | Phase 5 eval | (none) | Companion check script (only if Phase 5 shows misses) |
 
 ## 7. Non-goals
 
@@ -69,16 +69,17 @@ Evidence: owner's request, 2026-12-10 21:29 and 21:30 (Europe/Amsterdam): merge 
 |---|---|---|
 | Vendoring or depending on either upstream | Owner wants one self-contained file | never, unless owner changes goal |
 | Porting impeccable's detector, hook or live mode | Code cannot be flattened into markdown | Phase 5, if eval shows repeated misses |
+| Figma, iOS and Android guidance (D-004) | Owner decision 2026-12-10 | only if the owner asks |
 | Copying upstream text verbatim | Licensing and originality; plan says rewrite | never |
 
 ## 8. Scope boundaries and assumptions
 
 | ID | Assumption | Risk if wrong | How we will check | Owner |
 |---|---|---|---|---|
-| A1 | taste is a design-quality rule file for coding agents (plan default; owner has not contradicted it) | Wrong content focus | Owner confirms at gate | owner |
-| A2 | taste is released under MIT (plan default) | License mismatch with owner wish | Owner confirms at gate | owner |
+| A1 | taste is a design-quality rule file for coding agents (plan default; confirmed when the owner approved all recommended defaults, 2026-12-10) | Wrong content focus | confirmed by D-002 to D-005 | owner |
+| A2 | taste is released under MIT | none | approved (D-003) | owner |
 | A3 | Distill from upstream originals, not the owner's stale forks | Missing upstream changes | Pinned SHAs in CREDITS.md | agent |
-| A4 | An optional "run `npx impeccable detect` if installed" hint is acceptable | Names a third-party tool in the file | Owner confirms at gate | owner |
+| A4 | An optional "run `npx impeccable detect` if installed" hint is acceptable | Names a third-party tool in the file | approved (D-005) | owner |
 
 ## 9. Competitor parity-and-surpass matrix
 
@@ -92,13 +93,14 @@ No personal data is processed. License compliance is covered by NFR-002 and CRED
 
 | ID | Question or proposed change | Raised by / date | Affects (IDs) | Options | Recommended default | Status |
 |---|---|---|---|---|---|---|
-| Q-01 | Which default look wins for typography and motion? | plan, 2026-12-10 | FR-005, §6 | A: brief decides (impeccable) / B: fixed values (ai-design-skills) | brief > bans > defaults (precedence in §2) | open |
-| Q-02 | Include Figma and iOS/Android appendices? | plan, 2026-12-10 | §11 | A: include / B: drop (saves ~4–8 KB) | B: drop | open |
-| Q-03 | License for taste: MIT or Apache-2.0? | plan, 2026-12-10 | A2 | A: MIT / B: Apache-2.0 | A: MIT | open |
-| Q-04 | Keep the optional `npx impeccable detect` hint? | plan, 2026-12-10 | §10 | A: keep / B: remove | A: keep | open |
+| Q-01 | Which default look wins for typography and motion? | plan, 2026-12-10 | FR-005, §6 | A: brief decides (impeccable) / B: fixed values (ai-design-skills) | A, with fallback defaults | decided D-002: the brief decides; fallback `default` values |
+| Q-02 | Include Figma and iOS/Android appendices? | plan, 2026-12-10 | §11 | A: include / B: drop (saves ~4–8 KB) | B: drop | decided D-004: dropped |
+| Q-03 | License for taste: MIT or Apache-2.0? | plan, 2026-12-10 | A2 | A: MIT / B: Apache-2.0 | A: MIT | decided D-003: MIT |
+| Q-04 | Keep the optional `npx impeccable detect` hint? | plan, 2026-12-10 | §10 | A: keep / B: remove | A: keep | decided D-005: keep |
 
 ## 12. Approval and change log
 
 | Version | Date | Change | Requirement IDs | Decision ID | Approved by |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-10 | Draft PRD back-filled from plan | all | none yet | pending |
+| 0.2 | 2026-12-10 | Q-01 to Q-04 resolved (D-002 to D-005) | A1, A2, A4, §11 | D-002 to D-005 | smol 🛡️◎ (relayed) |

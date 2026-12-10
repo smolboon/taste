@@ -17,11 +17,14 @@ Target 45–60 KB, hard ceiling 70 KB (1 KB = 1000 bytes).
 ```bash
 node scripts/check-size.mjs             # fails (exit 1) above 70 KB
 node scripts/check-size.mjs --self-test # proves the ceiling check fails when it should
-node scripts/check-outline.mjs          # all planned sections and credits present
+node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
+node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 ```
 
 ## Status
-Phase 1 of 5: scaffold. `taste.md` has its section outline, the rules-table format and the credits block. The content is written in later phases:
+Owner decisions (2026-12-10): the brief decides when sources disagree; MIT; no Figma/iOS/Android; keep the optional `npx impeccable detect` hint; one stacked draft PR per phase. See `docs/decisions/` and `docs/PLAN.md`.
+
+The content is written in phases (one draft PR each):
 
 | Phase | Scope | Size budget (cumulative) |
 |---|---|---|
@@ -35,7 +38,8 @@ Phase 1 of 5: scaffold. `taste.md` has its section outline, the rules-table form
 - `taste.md`: the deliverable
 - `CREDITS.md`, `licenses/`: attribution and upstream license texts
 - `scripts/`: size and outline checks (Node, no dependencies)
-- Loop docs (smort): `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`
+- `docs/`: condensed plan and owner decision records
+- Loop docs (smort, template 2026-11-20.v2): `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`
 
 ## License
-MIT (pending owner confirmation). Upstream notices are kept in `CREDITS.md`.
+MIT (approved by the owner, 2026-12-10). Upstream notices are kept in `CREDITS.md` and `licenses/`.

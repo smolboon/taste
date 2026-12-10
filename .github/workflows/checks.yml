@@ -17,5 +17,7 @@ jobs:
         run: node scripts/check-size.mjs
       - name: Size-check self-test
         run: node scripts/check-size.mjs --self-test
-      - name: Outline and credits
+      - name: Outline, credits and rule-ID format
         run: node scripts/check-outline.mjs
+      - name: Outline-check negative controls
+        run: node scripts/check-outline.mjs --self-test

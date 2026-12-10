@@ -14,7 +14,7 @@ taste distills design guidance from two upstream projects. Their text is rewritt
 
 ## Impeccable NOTICE.md, as it applies to taste
 Impeccable's `NOTICE.md` lists three third-party parts:
-- `skill/reference/ios.md` and `skill/reference/android.md`, distilled from ehmo's `platform-design-skills` (MIT). **Not used.** The optional iOS/Android appendix (§11) is skipped by default.
+- `skill/reference/ios.md` and `skill/reference/android.md`, distilled from ehmo's `platform-design-skills` (MIT). **Not used.** There is no iOS/Android appendix (D-004).
 - Browser-extension fonts (SIL OFL-1.1). **Not used.**
 - `extension/walks/consent-rules.js` (Mozilla Public License 2.0, DuckDuckGo autoconsent). **Not used.**
 
@@ -22,7 +22,7 @@ Impeccable's `NOTICE.md` lists three third-party parts:
 No AGPL, noncommercial or use-restricted material is used. Do not copy from Impeccable's `extension/` folder (MPL-2.0 consent rules, OFL-1.1 fonts) or from `ios.md` / `android.md`.
 
 ## License of taste
-taste itself is MIT (see `LICENSE`). This is the plan's default and is still **pending owner confirmation**. MIT is compatible with both upstream licenses for a rewritten work, as long as the notices above are kept.
+taste itself is MIT (see `LICENSE`), approved by the owner on 2026-12-10 (D-003). MIT is compatible with both upstream licenses for a rewritten work, as long as the notices above are kept.
 
 ## Name note
 Leonxlnx/taste-skill is a separate project also called "taste". It is credited for lineage only and is not a direct source.

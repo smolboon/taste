@@ -6,7 +6,7 @@ taste v0.0 (skeleton, Phase 1) · 2026-12-10 · License: MIT (see `LICENSE`; sou
 >
 > **Status.** This is the Phase 1 skeleton. Headings and the rules-table format are fixed; the content of each section is written in Phases 2–4. A section marked _(Phase n)_ is not written yet. Do not treat an empty section as "no rules".
 
-**Size budget:** target 45–60 KB, hard ceiling 70 KB (70,000 bytes). Checked by `scripts/check-size.mjs`.
+**Size budget:** target 45–60 KB, hard ceiling 70 KB (70,000 bytes). Checked by `scripts/check-size.mjs`. Design rules are numbered `R-nnn` (task IDs in the repo use `T-nnn`).
 
 **Provenance (pinned upstream commits this file is distilled from):**
 - Impeccable: `pbakaus/impeccable@bd7958fb298fbef62e3810e09b40800268edbfde` (2026-12-10), Apache-2.0.
@@ -35,7 +35,7 @@ Precedence, highest first:
 2. **taste bans.** Rules tagged `ban` in this file. Only the brief can override them.
 3. **taste defaults.** Rules tagged `default`. Use them when the brief is silent.
 
-> Open decision (owner): which default look wins when the sources disagree on typography and motion. Impeccable lets each project's brief decide; ai-design-skills sets fixed values. Until decided, the precedence above applies and the ai-design-skills values are tagged `default`.
+> **Decision (owner, 2026-12-10): the brief decides.** Where the two upstream projects disagree (impeccable leaves fonts and motion to each project's brief; ai-design-skills pins fixed values), taste.md follows the brief and supplies sensible fallback values. A fixed value from ai-design-skills is therefore tagged `default` (used only when the brief is silent), and only a small set of hard prohibitions is tagged `ban`.
 
 ## 3. Brief and project context
 
@@ -79,7 +79,7 @@ Each rule is one row. **Method** is one of:
 
 | ID | Rule | Look for | Check | Method | Severity | Fix |
 |---|---|---|---|---|---|---|
-| T-000 | _(example row: format only, not a rule)_ | | | | | |
+| R-000 | _(example row: format only, not a rule)_ | | | | | |
 
 ## 9. Critique and audit protocol
 
@@ -98,15 +98,12 @@ _(Phase 3; both sources)_
 
 Optional: if impeccable is installed, run `npx impeccable detect <path>` and treat its findings as authoritative for the mechanical checks.
 
-## 11. Optional appendices: Figma workflow, iOS/Android notes
-
-_(Only if the owner wants them. Budget 0–4 KB. iOS/Android notes are skipped by default because impeccable's `ios.md` and `android.md` are themselves distilled from a third-party MIT project.)_
-
-## 12. Handoff log and changelog
+## 11. Handoff log and changelog
 
 | Date | Version | Change | Phase |
 |---|---|---|---|
 | 2026-12-10 | v0.0 | Skeleton: section outline, rules-table format, credits | 1 |
+| 2026-12-10 | v0.0 | Owner decisions recorded: brief decides, no Figma/iOS/Android appendices, MIT, rule IDs renamed `R-nnn` | 1 |
 
 ---
 
@@ -119,4 +116,4 @@ taste.md is an original rewrite. It distills ideas, rules and thresholds from th
 - **taste-skill** by Leon Lin (Leonxlnx), https://github.com/Leonxlnx/taste-skill, MIT. Indirect lineage only: ai-design-skills' `landing-page-design` says it adapts content-realism and motion ideas from it.
 - **Format:** `smolboon/smort` `smort.md`, the single-file layout this file follows. Not a design source.
 
-No AGPL, noncommercial or use-restricted material is used. Impeccable's browser-extension assets (MPL-2.0 consent rules, OFL-1.1 fonts) are excluded.
+No AGPL, noncommercial or use-restricted material is used. Impeccable's browser-extension assets (MPL-2.0 consent rules, OFL-1.1 fonts) and its iOS/Android references are excluded.

@@ -125,8 +125,6 @@ One serialized lane (one agent at a time) owns every file many tasks would other
 
 | Hot file or set | How it changes |
 |---|---|
-| Schema roots and shared types (web profile: SpacetimeDB `module/src/lib.rs` `mod` lines) | Contract tasks in this lane; one table per file |
-| Routing roots and shared middleware (web profile: Void file-based routing, one route per file) | Root edits in this lane |
 | Lockfiles (`Cargo.lock`, `package-lock.json`/`pnpm-lock.yaml`, `uv.lock`) | Regenerated after rebase, never hand-merged |
 | Generated bindings (`bindings/`, `src/spacetime_bindings/`) | Regenerated, never hand-merged |
 | `AUDIT.md`, `AUDIT-LOG.md`, ARCHITECTURE-TDD.md §14 and the §15 index, §9 of this file, `verify/ratchet.json` | Integration lane folds `changes/T-nnn.md` fragments in |
@@ -183,8 +181,8 @@ flowchart LR
   T042 --> T043[T-043 page]
 ```
 | T-001 | Phase 1 - scaffold, provenance, size check, loop docs | S1–S4 | integration | P1 | M | in-review | — | repo root docs, scripts | Taste executor | draft PR (AUDIT-LOG.md) |
-| T-002 | Phase 2 - distill ai-design-skills | S1.C3, S1.C4 | integration | P1 | M | draft | T-001 | taste.md | none | none |
+| T-002 | Phase 2 - distill ai-design-skills | S1.C3, S1.C4 | integration | P1 | M | in-review (stacked draft PR) | T-001 | taste.md, CREDITS.md, scripts/, CI | Taste executor | stacked on #1 |
 | T-003 | Phase 3 - distill impeccable | S1.C1–S1.C5 | integration | P1 | M | draft | T-002 | taste.md | none | none |
 | T-004 | Phase 4 - checks as numbered text rules | S1.C5 | integration | P1 | M | draft | T-003 | taste.md §8 | none | none |
 | T-005 | Phase 5 - eval, trim, release v0.1 | S1 | integration | P2 | M | draft | T-004 | taste.md, evals/ | none | none |
-| T-006 | Build loop verification scripts and verbatim-overlap check | S2 | integration | P2 | M | draft | T-001 | scripts/verify/ | none | none |
+| T-006 | Build loop verification scripts (gate, project-map) | S2 | integration | P2 | M | draft | T-001 | scripts/verify/ | none | none |

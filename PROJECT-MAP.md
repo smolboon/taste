@@ -5,7 +5,7 @@ Owner: agents; the owner approves the first version at the spec gate, together w
 Profile: cli (ASSUMPTION). All dates are local Europe/Amsterdam time.
 -->
 
-Status: draft · Last drift check: 2026-12-10, unverifiable (script missing)
+Status: draft · Last drift check: 2026-12-10, unverifiable (script missing); manual path check done
 
 ## 0. Levels and IDs
 
@@ -28,9 +28,9 @@ Status: draft · Last drift check: 2026-12-10, unverifiable (script missing)
     - **S1.C1** Orientation — `taste.md` §1
     - **S1.C2** Rules and precedence — `taste.md` §2
     - **S1.C3** Context and modes — `taste.md` §3–§4
-    - **S1.C4** Playbooks — `taste.md` §5–§7, §11
+    - **S1.C4** Playbooks — `taste.md` §5–§7
     - **S1.C5** Checks and verification — `taste.md` §8–§10
-    - **S1.C6** Credits and changelog — `taste.md` §12 and Credits
+    - **S1.C6** Credits and changelog — `taste.md` §11 and Credits
   - **S2** Checks (scripts and CI) — `scripts/`, `.github/workflows/`
     - **S2.C1** Size check — `scripts/check-size.mjs`
     - **S2.C2** Outline and credits check — `scripts/check-outline.mjs`
@@ -46,9 +46,9 @@ SYS taste
 │   ├── S1.C1 Orientation           §1
 │   ├── S1.C2 Rules and precedence  §2
 │   ├── S1.C3 Context and modes     §3–§4
-│   ├── S1.C4 Playbooks             §5–§7, §11
+│   ├── S1.C4 Playbooks             §5–§7
 │   ├── S1.C5 Checks and verification §8–§10
-│   └── S1.C6 Credits and changelog §12, Credits
+│   └── S1.C6 Credits and changelog §11, Credits
 ├── S2 Checks
 │   ├── S2.C1 Size check
 │   ├── S2.C2 Outline and credits check
@@ -69,7 +69,7 @@ SYS taste
 | Budgets / baselines | taste.md ≤ 70,000 bytes ceiling; target 45,000–60,000 at release. Measured 6,583 bytes on 2026-12-10, box (Linux x86_64) |
 | Status | in-progress |
 | Source path | `.` |
-| Risks | Upstream drift; verbatim copying; open owner questions Q-01–Q-04 |
+| Risks | Upstream drift; verbatim copying (guarded by the overlap check from Phase 2) |
 
 ### S1 taste.md
 | Field | Value |
@@ -101,7 +101,7 @@ SYS taste
 | Requirements traced | FR-005 |
 | Status | planned (Phase 3) |
 | Source path | `taste.md` §2 |
-| Risks | Q-01 (default look) open |
+| Risks | none open (Q-01 decided: D-002) |
 
 ### S1.C3 Context and modes (§3–§4)
 | Field | Value |
@@ -110,12 +110,12 @@ SYS taste
 | Status | planned (Phases 2–3) |
 | Source path | `taste.md` §3–§4 |
 
-### S1.C4 Playbooks (§5–§7, §11)
+### S1.C4 Playbooks (§5–§7)
 | Field | Value |
 |---|---|
-| Purpose | Build playbook, visual-system defaults, refine moves, optional appendices |
+| Purpose | Build playbook, visual-system defaults, refine moves |
 | Status | planned (Phases 2–3) |
-| Source path | `taste.md` §5–§7, §11 |
+| Source path | `taste.md` §5–§7 |
 
 ### S1.C5 Checks and verification (§8–§10)
 | Field | Value |
@@ -125,7 +125,7 @@ SYS taste
 | Status | planned (Phases 3–4); table format fixed |
 | Acceptance criteria | 40–60 rules, each with ID, severity, method, fix; section ≤ 10 KB |
 
-### S1.C6 Credits and changelog (§12, Credits)
+### S1.C6 Credits and changelog (§11, Credits)
 | Field | Value |
 |---|---|
 | Purpose | Provenance and attribution inside the single file |
@@ -147,7 +147,7 @@ SYS taste
 ### S2.C1 Size check / S2.C2 Outline check / S2.C3 CI
 | Field | Value |
 |---|---|
-| Purpose | S2.C1: fail above 70,000 bytes, report target band. S2.C2: require all 12 section headings, credits heading, rules-table header and credit needles. S2.C3: run both on PRs |
+| Purpose | S2.C1: fail above 70,000 bytes, report target band. S2.C2: require sections 1–11 in order, the credits heading, rules-table header, credit needles and `R-nnn` rule IDs (6 negative controls in `--self-test`). S2.C3: run both on PRs |
 | Status | built (Phase 1) |
 
 ### S3 Licensing and attribution
@@ -155,7 +155,7 @@ SYS taste
 |---|---|
 | Purpose | Project license and upstream notices |
 | Requirements traced | FR-003, NFR-002 |
-| Status | built (Phase 1); taste license pending owner (Q-03) |
+| Status | built (Phase 1); MIT approved (D-003) |
 | Source path | `LICENSE`, `CREDITS.md`, `licenses/` |
 
 ### S4 Loop docs and README
@@ -209,7 +209,7 @@ flowchart BT
 No cycles observed (hand-checked from §3.1; not machine-verified).
 
 Build order (from the plan's phases):
-1. Phase 1: S2, S3, S4, S1 skeleton (this PR).
+1. Phase 1: S2, S3, S4, S1 skeleton (PR #1).
 2. Phase 2: S1.C3 (§3), S1.C4 (§5, §6) from ai-design-skills.
 3. Phase 3: S1.C1, S1.C2, S1.C3 (§4), S1.C4 (§7), S1.C5 (§9, §10) from impeccable.
 4. Phase 4: S1.C5 (§8 rules table).

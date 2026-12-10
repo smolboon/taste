@@ -62,101 +62,37 @@ Do not touch these PRs, branches or paths in any way: `main` (never push); upstr
 | `cli` | As-is or Rust | n/a | n/a | budget-check vs baseline | Measured baseline |
 | `ml-service` | As-is or FastAPI (§2.3) | Preview if hosted | n/a | budget-check vs baseline | Measured baseline |
 
-Existing stacks are never rewritten without an owner decision. Sections and checks marked "web profile" apply only when Profile = `web`.
+Existing stacks are never rewritten without an owner decision. Web-profile sections of the template were removed from this copy.
 
-### 2.2 Web profile stack (new code)
-| Concern | Choice | Rules |
-|---|---|---|
-| Web app, SSR, routing, public APIs, webhooks, cron/queues | **Void** (TS on Vite, bundled Hono) | Pin the exact version (no `^`/`~`): `n/a (not web)`. Node 24. Validate inputs at the edge; typed handlers only. |
-| Auth | **Better Auth** (bundled with Void) | Users/sessions in Void-managed D1; linked to SpacetimeDB identity (ARCHITECTURE-TDD.md §8). |
-| Edge-local data (sessions, caches, blobs) | D1 via **Drizzle**, KV, R2 | Never core domain state. |
-| Deploy (new projects) | Cloudflare Workers via `npx void deploy` | Existing Vercel sites stay on Vercel; moving one is owner-only. |
-| Core state, realtime, business logic | **SpacetimeDB**, Rust modules | Clients use `spacetime generate` SDKs (TS, Rust); never hand-write row types. |
-| Other Rust types used from TS | **ts-rs** | Exported to committed `bindings/` during `cargo test`. |
-| Heavy compute | Rust or Zig → WASM | Or Rust reducers when transactional with state. |
-| Native / C interop | Zig | Small pieces behind a C ABI. |
-| CLIs, native apps, core libraries | Rust | |
-| Python-only work (e.g. ML) | FastAPI, separate small service (§2.3) | Only sanctioned Python in prod. |
-| TS lint / format | Oxlint / Oxc formatter (Vite+) | No ESLint/Prettier in new projects. |
+### 2.2 Stack for this project (cli profile, ASSUMPTION)
+The product is a markdown file. Tooling is plain Node (>= 18, CI uses 24) with zero dependencies and no `package.json`. The default web stack (Void, SpacetimeDB, Rust/WASM, ts-rs) does not apply and was removed from this copy of the template (owner decision D-006, `docs/decisions/2026-12-10-owner-decisions.md`).
 
-Type sources across Rust/TS: SpacetimeDB tables/reducers → `spacetime generate`; other Rust types → ts-rs; D1 → Drizzle inference. No fourth source and no hand-written copies. Void does not provision, migrate or type SpacetimeDB.
-
-### 2.3 Python rule (FastAPI only)
-Python is allowed only for a FastAPI service doing Python-only work, never as the main API. Commit `uv.lock` and run `uv sync --frozen`; Pydantic v2 at every boundary; `mypy --strict` (or pyright strict), `ruff check` and `ruff format` clean; uvicorn `--workers` = RAM budget ÷ measured RSS per worker (min 1); push heavy compute into Rust (PyO3) or SpacetimeDB; callers use a typed client and a shared secret from env.
+### 2.3 Python rule
+No Python in the repo. (One-off analysis scripts on the box are allowed, but they are not committed unless a task adds them.)
 
 ### 2.4 Discouraged (needs an ADR and owner approval)
-Heavy runtimes (bundled Chromium, JVM services) where a lighter option exists; unpinned dependencies (`^`, `~`, `latest`, git deps without a SHA); Python outside §2.3; new frameworks or databases outside the profile's stack; hand-written types that duplicate generated ones. Forbidden without an owner decision: a dependency whose license is unknown or outside the policy in PROJECT-MAP.md §3.2.
+Any runtime dependency, `package.json`, or build step for the deliverable; copying upstream text; vendoring either upstream.
 
 ### 2.5 Budgets
-Non-web profiles: the budget for each metric is the measured baseline on `main`, recorded in ARCHITECTURE-TDD.md §13; a PR may not regress it by more than 5%. Web profile defaults:
+The budget is the measured baseline on `main`, recorded in ARCHITECTURE-TDD.md §13; a PR may not regress it by more than 5%. `taste.md` has an absolute ceiling of 70,000 bytes (target 45,000 to 60,000 at release).
 
-| Component | Metric | Default budget | How to measure |
-|---|---|---|---|
-| Web app | Initial JS, gzip | ≤ 150 KB (≤ 80 KB landing pages) | build output / bundle report |
-| Web app | CSS, gzip | ≤ 30 KB | build output |
-| Web app | LCP, mid-tier mobile on 4G | ≤ 2.5 s | Lighthouse CI |
-| Web app | JS heap after 5 min of main flow | ≤ 60 MB | Playwright + heap snapshot |
-| Worker | Bundle, compressed | ≤ 1 MB | `npx void deploy --dry-run` |
-| Worker | CPU per request p95 | ≤ 10 ms | Workers analytics |
-| WASM module | `.wasm`, gzip, after `wasm-opt -Oz` | ≤ 300 KB | `gzip -c \| wc -c` |
-| SpacetimeDB | Reducer p95 | ≤ 5 ms | local bench |
-| FastAPI | RSS per worker / cold start | ≤ 250 MB / ≤ 3 s | `ps -o rss` under load / start to first 200 |
-| Dependencies | New direct runtime deps per PR | ≤ 2 without justification | lockfile diff |
-
-MUST: record measured numbers next to budgets (ARCHITECTURE-TDD.md §13, AUDIT.md RAM usage and Lightweightedness), with the hardware and backend they ran on.
+MUST: record measured numbers next to budgets (ARCHITECTURE-TDD.md §13), with the hardware and backend they ran on.
 MUST NOT: raise a budget to make an audit pass; override one only through an ADR. A budget that conflicts with an owner hard rule (§1.0) does not apply.
 
 ## 3. Toolchain commands
 
-Run the gate command locally before pushing; CI runs the same set when available. Use only the blocks for the languages the project has.
+Run the gate command locally before pushing; CI runs the same set.
 
 ```bash
-# Rust
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --workspace                       # also exports ts-rs bindings
-cargo test --workspace && git diff --exit-code -- bindings/   # ts-rs drift (web profile)
-
-# TypeScript (web profile)
-npx void prepare && npx tsc --noEmit         # types
-oxlint --deny-warnings                       # lint (or: vp lint)
-vp fmt --check                               # Oxc formatter
-npx vitest run                               # unit/integration
-npx playwright test                          # e2e
-
-# Void (web profile; Node 24)
-npx void gen                                 # codegen (routes/types)
-npx void db generate                         # D1 migrations (NOT SpacetimeDB)
-npx void secret put NAME                     # set a Worker secret
-npx void deploy                              # production deploy is owner-only
-npx void project logs
-
-# SpacetimeDB (web profile)
-spacetime build && cargo test -p <module-crate>
-spacetime start && spacetime publish --server local <db-name>   # local only
-spacetime generate --lang typescript --out-dir src/spacetime_bindings --project-path <module-dir>
-spacetime generate --lang rust --out-dir <native>/src/spacetime_bindings --project-path <module-dir>
-git diff --exit-code -- src/spacetime_bindings
-
-# Zig / WASM
-zig fmt --check . && zig build test
-cargo build --release --target wasm32-unknown-unknown
-zig build -Dtarget=wasm32-freestanding -Doptimize=ReleaseSmall
-
-# FastAPI (only if present)
-uv sync --frozen && uv run ruff check . && uv run ruff format --check .
-uv run mypy --strict . && uv run pytest
-
+node scripts/check-size.mjs               # taste.md <= 70,000 bytes; reports the 45-60 KB band
+node scripts/check-size.mjs --self-test   # proves the ceiling check fails when it should
+node scripts/check-outline.mjs            # sections, credits, rule-ID format; --self-test has negative controls
 # Verification scripts: inventory in TASKS.md §6.1
 ```
-
-ts-rs (web profile): `#[derive(serde::Serialize, serde::Deserialize, TS)]` + `#[ts(export)]`; set `TS_RS_EXPORT_DIR=bindings` in `.cargo/config.toml` `[env]`; serde attributes live on the type; TS imports only from committed `bindings/`.
 
 ## 4. Security rules
 - Run a secret scan (e.g. `gitleaks detect`) before every push; a hit blocks the push.
 - `.env*` files are in `.gitignore`; commit only `.env.example` with names and empty values.
-- Deployed secrets go in through the platform's secret store (web profile: `npx void secret put`).
-- Web profile: no publish to hosted SpacetimeDB and no production `npx void deploy` without owner approval; local `--server local` is fine. Upgrade Void only in its own PR with changelog notes and passing e2e.
 - The verifier and CI get secrets from their own env; never copy a secret into a task, log or brief to pass it along.
 - No secrets are used by this repo. Upstream clones are read-only references and are never committed.
 
@@ -247,11 +183,9 @@ Every applicable item passes in the gate (CI job `qa-gate`, or the local gate wh
 
 ### 7.3 UI / UX
 All profiles with UI: a before/after screenshot of every changed screen in the PR; loading, empty and error states for every data view; real copy, no placeholders; no generic AI-template look (§7.8).
-Web profile adds: Playwright visual snapshots at <360, 768, 1280, 1920> px with approved reasons; WCAG 2.2 AA with 0 axe violations; keyboard-only completion of every flow; no horizontal scroll.
 
 ### 7.4 Performance
 All profiles: §2.5 budgets hold (`scripts/verify/budget-check`); no metric worse than the `main` baseline by more than 5%; numbers carry "Measured on".
-Web profile adds: Lighthouse performance ≥ <90>, accessibility ≥ <95>; LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (`npx lhci autorun`).
 
 ### 7.5 Security
 | Item | Threshold | Check |
@@ -289,7 +223,7 @@ Done only when every applicable item is true, evidenced in the proof block, and 
 - [ ] ARCHITECTURE-TDD.md updated if behavior, contracts or data model changed (non-hot sections, inside the touch-set); the constituent's PROJECT-MAP.md card updated (status, baselines, tests); map drift check green.
 - [ ] Touched domains re-scored in `changes/T-nnn.md` (summary, re-scores, proposed known mistakes).
 - [ ] Changes stayed inside the touch-set; ratchets held; zero slop-scan hits; §7 passes.
-- [ ] UI changes: before/after screenshots. Web profile: preview URL, branch and SHA in the PR; user-facing or incomplete work behind a flag, default off.
+- [ ] UI changes: before/after screenshots.
 - [ ] Verifier verdict `verified` (report linked).
 
 ## 9. PR checklist (paste into every PR body)
