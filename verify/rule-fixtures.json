@@ -1,0 +1,637 @@
+{
+ "R-001": {
+  "pos": [
+   "<a href=\"#\">Pricing</a>",
+   "<a href='javascript:void(0)'>",
+   "<Link to=\"#\">Pricing</Link>",
+   "<a href=\"\">Empty</a>",
+   "<a href=\"javascript:;\">x</a>"
+  ],
+  "neg": [
+   "<a href=\"/pricing\">Pricing</a>",
+   "<a href=\"#faq\">FAQ</a>",
+   "<a href=\"/\">Home</a>"
+  ]
+ },
+ "R-002": {
+  "pos": [
+   "button:focus { outline: none; }",
+   "<button class=\"focus:outline-none\">",
+   "<a class=\"outline-hidden\">"
+  ],
+  "neg": [
+   "button:focus-visible { outline: 2px solid #fff; }"
+  ],
+  "clearPos": [
+   "<input class=\"focus:outline-none focus:ring-2 focus:ring-ring\">",
+   "<a class=\"focus-visible:outline-none focus-visible:ring-2\">",
+   "\"focus:outline-none data-[focus]:outline-2 data-[focus]:outline-blue-500\""
+  ],
+  "clearNeg": [
+   "<button class=\"focus:outline-none\">",
+   ".btn { outline: none; }"
+  ],
+  "realNeg": [
+   {
+    "line": "\"inline-flex items-center border rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2\",",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/badge.tsx:7"
+   },
+   {
+    "line": "\"inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:p",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/button.tsx:7"
+   },
+   {
+    "line": "\"peer h-4 w-4 shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacit",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/checkbox.tsx:16"
+   },
+   {
+    "line": "\"relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/command.tsx:120"
+   },
+   {
+    "line": "\"z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none animate-in zoom-in-90\",",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/hover-card.tsx:21"
+   }
+  ],
+  "realPos": [
+   {
+    "line": "\"rounded-md bg-indigo-600 px-5 py-2.5 text-sm leading-5 font-semibold text-white focus:outline-hidden\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/blog/headless-ui-v2/examples/StateAttributesExample.tsx:17"
+   },
+   {
+    "line": "outline: none;",
+    "from": "withastro/astro@9a70050 examples/advanced-routing/src/pages/dashboard/index.astro:78"
+   }
+  ]
+ },
+ "R-003": {
+  "pos": [
+   "<p>{{price}}</p>",
+   "<h2>{{ testimonial }}</h2>"
+  ],
+  "neg": [
+   "<p>$29 a month</p>",
+   "<div style={{ height: 4 }}>"
+  ],
+  "clearPos": [
+   "<div style={{ height }}>",
+   "<template>",
+   "<li v-for=\"x in xs\">{{ x }}</li>"
+  ],
+  "clearNeg": [
+   "<p>{{price}}</p>"
+  ],
+  "realNeg": [
+   {
+    "line": "style={{ x }}",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/example.tsx:74"
+   },
+   {
+    "line": "style={{ height }}",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/media.tsx:43"
+   }
+  ]
+ },
+ "R-004": {
+  "pos": [
+   "@keyframes slide { from { left: 0 } }",
+   ".a { animation: slide 1s; }",
+   "<div class=\"animate-spin\">",
+   "import { motion } from \"framer-motion\""
+  ],
+  "neg": [
+   ".a { transition: opacity .2s; }"
+  ],
+  "clearPos": [
+   "@media (prefers-reduced-motion: reduce) { * { animation: none } }",
+   "<div class=\"motion-safe:animate-spin motion-reduce:animate-none\">"
+  ],
+  "clearNeg": [
+   "@keyframes slide { from { left: 0 } }"
+  ],
+  "realPos": [
+   {
+    "line": "<Icons.spinner className=\"mr-2 h-4 w-4 animate-spin\" />",
+    "from": "shadcn-ui/taxonomy@298a885 components/billing-form.tsx:74"
+   },
+   {
+    "line": "import { motion, useMotionValueEvent, useScroll, type Transition } from \"framer-motion\";",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/dynamic-viewport-example.tsx:4"
+   }
+  ]
+ },
+ "R-005": {
+  "pos": [
+   "<audio autoplay src=\"a.mp3\">",
+   "<video autoplay muted loop>",
+   "<video src=\"a.mp4\" autoPlay muted />",
+   "new Audio(\"ding.mp3\")"
+  ],
+  "neg": [
+   "<video controls src=\"a.mp4\">"
+  ],
+  "realPos": [
+   {
+    "line": "<video autoPlay playsInline loop muted className={videoClasses} {...props} />",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/media.tsx:12"
+   }
+  ]
+ },
+ "R-006": {
+  "pos": [
+   "window.alert('Failed')",
+   "  alert(err.message)"
+  ],
+  "neg": [
+   "showError('Upload failed')",
+   "toast.alert = true"
+  ]
+ },
+ "R-007": {
+  "pos": [
+   "<button>OK</button>",
+   "<button> Yes </button>"
+  ],
+  "neg": [
+   "<button>Delete project</button>",
+   "<button>Keep editing</button>"
+  ]
+ },
+ "R-008": {
+  "pos": [
+   "<button>Submit</button>",
+   "<a href=\"/x\"> Learn more </a>"
+  ],
+  "neg": [
+   "<button>Send invoice</button>"
+  ]
+ },
+ "R-009": {
+  "pos": [
+   "<p>Lorem ipsum dolor sit amet</p>",
+   "<h1>Headline goes here</h1>"
+  ],
+  "neg": [
+   "<p>Invoices are sent the same day.</p>"
+  ]
+ },
+ "R-010": {
+  "pos": [
+   "Supercharge your team",
+   "A world-class platform"
+  ],
+  "neg": [
+   "Reports finish in fifteen minutes"
+  ]
+ },
+ "R-011": {
+  "pos": [
+   ".panel { transition: height .3s; }",
+   ".x { transition-property: left; }",
+   "<div class=\"transition-[width] duration-300\">"
+  ],
+  "neg": [
+   ".panel { transition: opacity .3s; }",
+   "<div class=\"transition-colors\">"
+  ]
+ },
+ "R-012": {
+  "pos": [
+   "window.addEventListener('scroll', update)",
+   "window.onscroll = update",
+   "<div onScroll={handle}>"
+  ],
+  "neg": [
+   "el.addEventListener('click', go)"
+  ]
+ },
+ "R-013": {
+  "pos": [
+   "h1 { font-family: Impact, sans-serif; }",
+   "font-family: 'Fraunces', serif;",
+   "h1{font-family:\"Arial Black\"}"
+  ],
+  "neg": [
+   "font-family: 'Recoleta', serif;",
+   "h1 { font-family: system-ui; }"
+  ]
+ },
+ "R-014": {
+  "pos": [
+   "<h1 class=\"text-9xl\">",
+   "h1 { font-size: 128px; }"
+  ],
+  "neg": [
+   "<h1 class=\"text-8xl\">",
+   "h1 { font-size: 96px; }"
+  ]
+ },
+ "R-015": {
+  "pos": [
+   "<p class=\"text-[15px]\">",
+   "h1 { font-size: 22px; }",
+   "<h2 class=\"text-[2.5rem]/10\">"
+  ],
+  "neg": [
+   "<p class=\"text-sm\">",
+   "h1 { font-size: 24px; }"
+  ],
+  "clearPos": [
+   "<p class=\"text-[12px] text-gray-500\">",
+   "<h3 class=\"text-[1rem] font-semibold\">",
+   "<div tw=\"text-[80px] flex\">"
+  ],
+  "clearNeg": [
+   "<p class=\"text-[13px]\">"
+  ],
+  "realNeg": [
+   {
+    "line": "<p className=\"text-[12px] text-muted-foreground\">",
+    "from": "shadcn-ui/taxonomy@298a885 app/(marketing)/blog/[...slug]/page.tsx:139"
+   },
+   {
+    "line": "tw=\"flex leading-[1.1] text-[80px] font-bold\"",
+    "from": "shadcn-ui/taxonomy@298a885 app/api/og/route.tsx:81"
+   },
+   {
+    "line": "tw=\"flex text-[20px] leading-[20px] font-medium tracking-[2px] text-gray-400\"",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/api/og/route.tsx:77"
+   }
+  ],
+  "realPos": [
+   {
+    "line": "<h1 className=\"inline-block max-w-(--breakpoint-md) text-[2.5rem]/10 tracking-tight text-pretty text-gray-950 max-lg:font-medium lg:text-6xl dark:text-gray-200\">",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/blog/[slug]/page.tsx:81"
+   },
+   {
+    "line": "font-size: 22px;",
+    "from": "withastro/astro@9a70050 examples/basics/src/components/Welcome.astro:83"
+   }
+  ]
+ },
+ "R-016": {
+  "pos": [
+   "<h1 class=\"font-black\">",
+   "h1 { font-weight: 900; }"
+  ],
+  "neg": [
+   "<h1 class=\"font-semibold\">",
+   "h1 { font-weight: 600; }"
+  ]
+ },
+ "R-017": {
+  "pos": [
+   "<li>✓ Unlimited projects</li>",
+   "<span>🚀 Launch</span>",
+   "<span class=\"material-icons\">home</span>"
+  ],
+  "neg": [
+   "import { House } from '@phosphor-icons/react'",
+   "<li><svg aria-hidden=\"true\"></svg> Unlimited projects</li>"
+  ]
+ },
+ "R-018": {
+  "pos": [
+   ".icon { margin-left: 8px; }",
+   "<span class=\"mr-2\">",
+   ".copy { right: 8px; }",
+   "  left: 0;",
+   "p { text-align: left; }",
+   ".media { float: right; }",
+   ".box { padding: 0 0 0 10px; }",
+   "<div class=\"absolute right-0\">",
+   "<input class=\"rounded-l-md border-l-0\">",
+   "<p class=\"text-right\">",
+   ".quote { border-left-width: 4px; }"
+  ],
+  "neg": [
+   ".icon { margin-inline-start: 8px; }",
+   "<span class=\"me-2\">",
+   ".box { padding: 0 10px; }",
+   "p { text-align: start; }",
+   "<div class=\"absolute end-0\">",
+   ".x { inset-inline-start: 0; }",
+   "<div class=\"text-center\">"
+  ],
+  "gatePos": [
+   "<html lang=\"ar\" dir=\"rtl\">",
+   "<html class=\"h-full\" lang=\"he\">",
+   "i18n: { locales: ['en', 'fa'] }",
+   "locales: [\"en\", \"ar-EG\"],"
+  ],
+  "gateNeg": [
+   "<html lang=\"en\">",
+   "<html dir=\"ltr\" lang=\"en\">",
+   "<div dir=\"rtl\" class=\"demo\">",
+   "/// <html lang=\"ar\" dir=\"rtl\">",
+   "<!-- Example: <html lang=\"he\" dir=\"rtl\"> -->",
+   "<html lang=\"fat\">",
+   "<p hreflang=\"ar\">",
+   "<html dir=\"rtl\">"
+  ]
+ },
+ "R-019": {
+  "pos": [
+   "h1 { background-clip: text; }",
+   "<span class=\"bg-linear-to-r bg-clip-text text-transparent\">"
+  ],
+  "neg": [
+   ".hero { background-clip: padding-box; }"
+  ]
+ },
+ "R-020": {
+  "pos": [
+   "toast.success('Saved!')",
+   "notify(\"Oops! Something broke\")"
+  ],
+  "neg": [
+   "toast.success('Invoice sent to Dana')",
+   "if (!ok) notify('Upload failed')"
+  ]
+ },
+ "R-021": {
+  "pos": [
+   "<div class=\"transition ease-in-out\">",
+   ".btn { transition: opacity .2s ease-in-out; }",
+   "<div class=\"animate-bounce\">",
+   ".x { transition: all 250ms linear; }",
+   ".y { transition: color 0.15s ease; }",
+   "<div class=\"duration-300 ease-in\">"
+  ],
+  "neg": [
+   ".btn { transition: opacity .2s cubic-bezier(.22,1,.36,1); }",
+   "<div class=\"ease-out duration-200\">",
+   ".btn { transition: opacity .2s ease-out; }"
+  ],
+  "clearPos": [
+   ".spin { animation: spin 1s linear infinite; }",
+   "<span class=\"font-medium\">ease-in-out</span>"
+  ],
+  "clearNeg": [
+   ".x { animation: pulse 4s ease-in-out; }"
+  ]
+ },
+ "R-022": {
+  "pos": [
+   "<a class=\"hover:scale-105\">",
+   "<div class=\"hover:-translate-y-1\">",
+   "<a class=\"md:hover:scale-105\">",
+   "class=\"hover:translate-x-1\""
+  ],
+  "neg": [
+   "<a class=\"hover:bg-zinc-800 active:scale-[.98]\">",
+   "<img class=\"group-hover:scale-105 transition-transform\">",
+   "<span class=\"peer-hover:translate-x-1\">",
+   "<div class=\"group-hover/item:-translate-y-1\">"
+  ]
+ },
+ "R-023": {
+  "pos": [
+   "em { font-style: italic; }",
+   "<span class=\"italic\">",
+   "p { hyphens: auto; }"
+  ],
+  "neg": [
+   "em { font-weight: 600; }",
+   "p { hyphens: manual; }"
+  ],
+  "clearPos": [
+   "path: \"./fonts/Inter-Italic.woff2\",",
+   "style: \"italic\",",
+   "<var class=\"font-normal italic\">"
+  ],
+  "clearNeg": [
+   "<div class=\"text-gray-500 italic\">"
+  ],
+  "realNeg": [
+   {
+    "line": "path: \"./fonts/InterVariable-Italic.woff2\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/layout.tsx:13"
+   },
+   {
+    "line": "style: \"italic\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/layout.tsx:15"
+   },
+   {
+    "line": "path: \"./fonts/IBMPlexMono-Italic.woff2\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/layout.tsx:40"
+   }
+  ]
+ },
+ "R-024": {
+  "pos": [
+   "h1 { letter-spacing: -0.06em; }",
+   "<h1 class=\"tracking-[-.08em]\">",
+   "<h2 class=\"tracking-tighter text-balance\">"
+  ],
+  "neg": [
+   "h1 { letter-spacing: -0.02em; }",
+   "<h1 class=\"tracking-tight\">"
+  ],
+  "clearPos": [
+   "<span class=\"hidden\">text-white</span> tracking-tighter text-balance"
+  ],
+  "clearNeg": [
+   "<h1 class=\"text-8xl tracking-tighter\">"
+  ],
+  "realNeg": [
+   {
+    "line": "<span className=\"hidden dark:inline\">text-white</span> tracking-tighter",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/home/build-anything-section.tsx:30"
+   },
+   {
+    "line": "<span className=\"hidden dark:inline\">text-white </span>tracking-tighter{\" \"}",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/home/hero.tsx:61"
+   }
+  ],
+  "realPos": [
+   {
+    "line": "<h1 className=\"mx-2 text-6xl tracking-tighter text-balance sm:text-7xl lg:text-8xl\">Latest Updates</h1>",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/blog/page.tsx:34"
+   }
+  ]
+ },
+ "R-025": {
+  "pos": [
+   "<div class=\"p-[18px]\">",
+   ".a { gap: 10px; }"
+  ],
+  "neg": [
+   "<div class=\"p-4\">",
+   ".a { gap: 12px; }"
+  ]
+ },
+ "R-026": {
+  "pos": [
+   "<div class=\"rounded-lg border-l-4 border-blue-500\">",
+   ".note { border-left: 4px solid red; }",
+   ".card { box-shadow: inset 4px 0 0 #f00; }"
+  ],
+  "neg": [
+   "<blockquote class=\"border-l-2 pl-6\">",
+   "<a class=\"border-b-2 border-sky-300\">"
+  ],
+  "clearPos": [
+   "<div class=\"h-4 border-y-8 border-l-0 border-r-8 border-solid border-y-transparent\">",
+   "<span class=\"after:h-4 after:w-px after:border-r-4\">"
+  ],
+  "clearNeg": [
+   "<div class=\"rounded-md border border-l-4 p-4\">"
+  ],
+  "realNeg": [
+   {
+    "line": "<div className=\"h-4 w-4 border-y-8 border-l-0 border-r-8 border-solid border-muted border-y-transparent\"></div>",
+    "from": "shadcn-ui/taxonomy@298a885 app/(marketing)/page.tsx:215"
+   },
+   {
+    "line": "\"mt-6 border-l-2 pl-6 italic [&>*]:text-muted-foreground\",",
+    "from": "shadcn-ui/taxonomy@298a885 components/mdx-components.tsx:88"
+   },
+   {
+    "line": "@apply border-b-2 border-sky-300 font-semibold text-sky-600 dark:border-0 dark:text-white;",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/search.css:505"
+   },
+   {
+    "line": "classActiveLine: \"-mx-5 pl-[calc(var(--spacing)*5-2px)] border-l-2 pr-5 border-sky-400 bg-sky-300/15\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/code-example.tsx:184"
+   }
+  ],
+  "realPos": [
+   {
+    "line": "border-left: 4px solid var(--accent);",
+    "from": "withastro/astro@9a70050 examples/blog/src/styles/global.css:107"
+   }
+  ]
+ },
+ "R-027": {
+  "pos": [
+   ".card { backdrop-filter: blur(12px); }",
+   "<div class=\"backdrop-blur-md\">"
+  ],
+  "neg": [
+   ".card { background: #111; }",
+   "<a href=\"/docs/backdrop-filter-blur\">"
+  ],
+  "clearPos": [
+   "<div class=\"fixed inset-0 z-50 bg-background/80 backdrop-blur-sm\">",
+   "[\"blur-sm\", \"backdrop-blur-sm\"],"
+  ],
+  "clearNeg": [
+   "<div class=\"rounded-xl bg-white/5 backdrop-blur-md p-6\">"
+  ],
+  "realNeg": [
+   {
+    "line": "\"fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-opacity animate-in fade-in\",",
+    "from": "shadcn-ui/taxonomy@298a885 components/ui/alert-dialog.tsx:32"
+   },
+   {
+    "line": "\"backdrop-filter\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/(docs)/docs/index.tsx:172"
+   },
+   {
+    "line": "\"/docs/backdrop-filter\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/(docs)/docs/index.tsx:173"
+   }
+  ]
+ },
+ "R-028": {
+  "pos": [
+   "background: linear-gradient(90deg, #000, #333);",
+   "<div class=\"bg-gradient-to-r from-red-500 to-blue-500\">",
+   "<div class=\"bg-linear-to-br from-indigo-500 to-purple-500\">",
+   "background: repeating-linear-gradient(45deg, #000 0 2px, transparent 2px 8px);"
+  ],
+  "neg": [
+   "background: #181818;"
+  ],
+  "clearPos": [
+   "<div class=\"absolute inset-0 bg-linear-to-t from-black/60 to-transparent\">",
+   "<span class=\"bg-linear-to-r bg-clip-text text-transparent from-indigo-500 to-indigo-200\">",
+   ".fade { mask-image: linear-gradient(#000, transparent); }"
+  ],
+  "clearNeg": [
+   "<div class=\"bg-linear-to-r from-indigo-500 to-indigo-200\">"
+  ],
+  "realNeg": [
+   {
+    "line": "className=\"bg-grid-slate-100 dark:bg-grid-slate-700/25 pointer-events-none absolute inset-0 z-[-1] mask-[linear-gradient(0deg,#fff,rgba(255,255,255,0.6))] dark:mask-[linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,25",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/dynamic-viewport-example.tsx:166"
+   },
+   {
+    "line": "\"absolute inset-0 size-full mask-[radial-gradient(white,black)]\",",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/showcase-thumbnail.tsx:125"
+   },
+   {
+    "line": "className=\"absolute inset-0 hidden size-full mask-[radial-gradient(white,black)] dark:block\"",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/showcase-thumbnail.tsx:138"
+   },
+   {
+    "line": "className=\"bg-grid-slate-100 dark:bg-grid-slate-700/25 pointer-events-none absolute inset-0 z-[-1] mask-[linear-gradient(0deg,#fff,rgba(255,255,255,0.6))] dark:mask-[linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,25",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/dynamic-viewport-example.tsx:166"
+   },
+   {
+    "line": "<div className=\"absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-b from-transparent via-transparent to-gray-950 p-6 @min-[theme(--breakpoint-sm)]:hidden\">",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/components/home/why-tailwind-css-section.tsx:157"
+   }
+  ],
+  "realPos": [
+   {
+    "line": "<figure className=\"relative overflow-hidden rounded-2xl before:absolute before:inset-0 before:-z-10 before:bg-linear-to-br before:from-gray-900 before:via-indigo-500/20 before:to-gray-900\">",
+    "from": "cruip/open-react-template@9da3676 components/modal-video.tsx:57"
+   },
+   {
+    "line": "--gradient-accent: linear-gradient(",
+    "from": "withastro/astro@9a70050 examples/portfolio/src/styles/global.css:33"
+   }
+  ]
+ },
+ "R-029": {
+  "pos": [
+   "box-shadow: 4px 4px 0 #000;",
+   "<div class=\"shadow-[6px_6px_0_#000]\">",
+   "box-shadow: 0 0 24px #7c3aed;"
+  ],
+  "neg": [
+   "box-shadow: 0 8px 24px rgba(0,0,0,.2);",
+   "box-shadow: 0 0 0 1px #333;"
+  ]
+ },
+ "R-030": {
+  "pos": [
+   "<span class=\"num\">01</span>",
+   "<div>02.</div>"
+  ],
+  "neg": [
+   "<span>2024</span>",
+   "<td>12</td>"
+  ]
+ },
+ "R-031": {
+  "pos": [
+   "<p class=\"eyebrow\">Features</p>",
+   "<p class=\"text-sm uppercase tracking-widest text-gray-500\">",
+   "<div class=\"tracking-wider font-medium uppercase\">",
+   "<small class=\"uppercase tracking-[.2em]\">Why</small>",
+   "<p class=\"text-xs tracking-[0.12em] uppercase\">",
+   "<p class=\"uppercase [letter-spacing:0.1em]\">New</p>",
+   "<p style=\"text-transform: uppercase; letter-spacing: 2px\">"
+  ],
+  "neg": [
+   "<h2 class=\"text-3xl\">Features</h2>",
+   "<button class=\"uppercase\">Go</button>",
+   "<h1 class=\"uppercase tracking-[-0.02em]\">",
+   "<p class=\"uppercase\">Hi</p>",
+   ".title { letter-spacing: -0.01em; }"
+  ],
+  "realPos": [
+   {
+    "line": "className=\"flex items-center gap-2 font-mono text-xs/6 font-medium tracking-widest text-gray-600 uppercase dark:text-gray-400\"",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/(docs)/docs/[slug]/page.tsx:75"
+   },
+   {
+    "line": "className=\"font-mono text-xs/6 font-medium tracking-widest text-gray-600 uppercase dark:text-gray-400\"",
+    "from": "tailwindlabs/tailwindcss.com@7f92c22 src/app/(docs)/docs/installation/(tabs)/layout.tsx:102"
+   }
+  ]
+ }
+}

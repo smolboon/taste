@@ -1,0 +1,119 @@
+{
+ "_note": "Seeded positives from REVIEW-4 §2 (r4/recall.py), copied unchanged except the in-page '#section' link the reviewer dropped as not dead. The reviewer reports 6 positives for R-001; one more seed it dropped is not named, so all 7 remaining are kept. Rule IDs are those at e83d445, which match the current IDs. R-001, R-018 and R-031 were changed after REVIEW-4 named their misses, so their recall on these seeds is no longer blind.",
+ "rules": {
+  "R-001": [
+   "<a href=\"#\" >Menu</a>",
+   "<a href='#'>x</a>",
+   "<a href=\"javascript:void(0);\">x</a>",
+   "<a href=\"javascript:;\">x</a>",
+   "<a role=\"button\" onclick=\"return false\">x</a>",
+   "<a href=\"\" >Empty</a>",
+   "<a>no href</a>"
+  ],
+  "R-002": [
+   "button:focus { outline: 0; }",
+   "outline: none !important;",
+   "class=\"focus:outline-none\"",
+   "class=\"outline-hidden\"",
+   "@include no-outline;",
+   "outline: 0px solid transparent;",
+   "outline-style: none;",
+   "* { outline: none }"
+  ],
+  "R-004": [
+   "@keyframes spin {}",
+   "animation: fade 1s;",
+   "class=\"animate-pulse\"",
+   "from \"motion/react\"",
+   "import { animate } from \"motion\"",
+   "const ctrl = scroll(animate(el, ...)) /* scroll-driven */",
+   "<div data-aos=\"fade-up\">",
+   "window.requestAnimationFrame(tick)",
+   "<marquee>",
+   "transition: transform 3s;  /* travel */"
+  ],
+  "R-015": [
+   "class=\"text-[13px]\"",
+   "class=\"text-[1.3rem]\"",
+   "class=\"text-[15px]/5\"",
+   "font-size: 13px;",
+   "font-size: 0.82rem;",
+   "font-size: 0.8em;",
+   "class=\"text-[13.5px]\"",
+   "class=\"size-[13px]\"",
+   "class=\"leading-none text-[11.5px]\"",
+   "font-size: 17px;"
+  ],
+  "R-017": [
+   "<span>→</span>",
+   "✔ done",
+   "✨ New",
+   "⚡ Fast",
+   "class=\"material-icons\"",
+   "→",
+   "<img src=\"/emoji/🚀.svg\">",
+   "↗ Read more",
+   "⊕ add",
+   "▶",
+   "<span class=\"icon-check\">✓</span>",
+   "⟶ continue"
+  ],
+  "R-018": [
+   "margin-left: 8px;",
+   "class=\"mr-2\"",
+   "class=\"pl-4\"",
+   "left: 0;",
+   "right: 8px;",
+   "border-left: 2px;",
+   "text-align: left;",
+   "class=\"right-0\"",
+   "class=\"left-4\"",
+   "float: left;",
+   "padding: 0 0 0 10px;",
+   "margin: 0 8px 0 0;",
+   "class=\"rounded-l-md\""
+  ],
+  "R-028": [
+   "background: linear-gradient(90deg,#000,#111);",
+   "class=\"bg-gradient-to-r\"",
+   "class=\"bg-linear-to-b from-x to-y\"",
+   "background: linear-gradient(",
+   "class=\"bg-[linear-gradient(...)]\"",
+   "background-image: linear-gradient( red, blue );",
+   "background: -webkit-linear-gradient(top, #a, #b);",
+   "class=\"bg-[image:linear-gradient(...)]\"",
+   "background: conic-gradient(from 0deg, red, blue);"
+  ],
+  "R-031": [
+   "<p class=\"eyebrow\">",
+   "<span class=\"text-xs uppercase tracking-widest\">New</span>",
+   "<p class=\"uppercase tracking-wide\">Features</p>",
+   "<p class=\"text-sm uppercase\">New feature</p>",
+   "<p class=\"tracking-widest text-xs\">Features</p>",
+   "<p class=\"uppercase [letter-spacing:0.1em]\">New</p>",
+   "<p class=\"kicker\">",
+   "<p style=\"text-transform: uppercase; letter-spacing: 2px\">",
+   "<small class=\"uppercase tracking-[.2em]\">Why</small>",
+   "<p class=\"text-xs font-medium text-primary\">Features</p>"
+  ],
+  "R-027": [
+   "backdrop-filter: blur(12px);",
+   "class=\"backdrop-blur-sm\"",
+   "-webkit-backdrop-filter: blur(8px);",
+   "class=\"backdrop-blur\"",
+   "backdrop-filter: saturate(1.8) blur(20px);",
+   "style=\"backdrop-filter:blur(4px)\"",
+   "class=\"bg-white/50 backdrop-blur-md\""
+  ],
+  "R-026": [
+   "class=\"border-l-4\"",
+   "border-left: 4px solid red;",
+   "box-shadow: inset 4px 0 0 red;",
+   "class=\"border-s-4\"",
+   "border-inline-start: 4px solid red;",
+   "class=\"border-l-[4px]\"",
+   "class=\"border-b-4\"",
+   "::before { width: 4px; background: red; }"
+  ]
+ }
+}

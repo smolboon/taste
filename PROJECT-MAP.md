@@ -36,6 +36,7 @@ Status: draft · Last drift check: 2026-12-10, unverifiable (script missing); ma
     - **S2.C2** Outline and credits check — `scripts/check-outline.mjs`
     - **S2.C3** CI workflow — `.github/workflows/checks.yml`
     - **S2.C4** Verbatim-overlap check and upstream fetch — `scripts/check-overlap.mjs`, `scripts/fetch-upstream.sh`
+    - **S2.C6** Rules-table check (D-014) — `scripts/check-rules.mjs`, `scripts/rules-lib.mjs`, `verify/rule-fixtures.json`, `verify/rule-meta.json`; corpus sweep and tiers (D-016, D-017): `scripts/corpus-sweep.mjs`, `scripts/rule-quality.mjs`, `verify/corpus.json` (tuning and held-out sets), `verify/heldout-labels.json`, `verify/tuning-labels.json`, `verify/recall-seeds.json`, `verify/recall-seeds-review4.json`, `verify/scope-fixtures.json`
     - **S2.C5** Close-paraphrase gate (D-012) — `scripts/check-paraphrase-gate.mjs`, `scripts/sentence-lcs.mjs`, `scripts/paraphrase-embed.py`, `verify/ratchet.json`, `verify/fact-lines.json`, `verify/planted-paraphrases.json`
   - **S3** Licensing and attribution — `LICENSE`, `CREDITS.md`, `licenses/`
   - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `CHANGELOG.md`, `tasks/`, `changes/`, `docs/`

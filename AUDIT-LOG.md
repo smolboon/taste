@@ -173,3 +173,62 @@ Domains audited: 7, 17, 19, 24, 25 · Overall (lowest scored): 5.5 (11 Capabilit
 ### Gate decisions
 - CI run 48661918955 on `89f8257`: `docs` success (incl. the new short-unit line: 4 ≤ ratchet 4), `paraphrase-embedding-report` success with the pinned versions.
 
+## 2026-12-10 (Phase 4: §8 rules table)
+
+Audit run: ad hoc, 23:30 · Branch head: `f8be1a9` (taste/phase-4-rules, stacked on `1f95fdf`) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 8, 10, 11, 12, 13, 17, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 3 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 8 | Ergonomics | 7.0 | 7.5 | 7.5 | +0.5 | #4 / T-004 | sweep order, ID index in §2.3, interim note removed |
+| 10 | Lightweightedness | 6.0 | unscored | – | – | measurement change (D-011) | size reported only: 110,554 B |
+| 11 | Capabilities | 5.5 | 7.0 | 7.0 | +1.5 | #4 / T-004, D-014 | 58 rules; FR-004 built, not eval-verified |
+| 12 | Features | 7.0 | 7.5 | 7.5 | +0.5 | #4 | rules table |
+| 13 | Functionality | 7.5 | 7.5 | 7.5 | 0.0 | #4 | check-rules with fixtures and 11 mutations (REVIEW-2 had 7.0) |
+| 17 | Review rigor | 6.5 | 6.0 | 6.0 | -0.5 | #4 | §8 unreviewed |
+| 25 | Merge readiness | 6.0 | 5.5 | 5.5 | -0.5 | #4 | four stacked drafts, two unreviewed layers |
+
+### Gate decisions
+- CI run 48662611766 on `f8be1a9`: `docs` success (ripgrep installed; `check-rules --require-rg` PASS; rules negative controls PASS; paraphrase gate Tier A 0, short 4 ≤ 4), `paraphrase-embedding-report` success.
+- Pushes: `taste/phase-4-rules` was rebased twice onto the updated Phase 3 head and pushed with `--force-with-lease=taste/phase-4-rules:<expected sha>` each time; Phase 3 pushes were fast-forward. Nothing pushed to `main`; nothing merged.
+
+## 2026-12-10 (Phase 4 after REVIEW-3: noise, misses, consistency, corpus sweep)
+
+Audit run: ad hoc, after REVIEW-3 · Branch head: `55f9a3c` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 11, 13, 23, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 4 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 11 | Capabilities | 7.0 | 7.0 | 7.0 | 0.0 | #4 / D-016 | 57 rules; severity vs ban separated |
+| 13 | Functionality | 7.5 | 8.0 | 8.0 | +0.5 | #4 | 23 mutations; methods, severity, clears and real-code fixtures checked |
+| 23 | Verifiability | 7.0 | 7.5 | 7.5 | +0.5 | #4 | committed pinned corpus sweep and labelled noise estimates |
+| 24 | QA / output quality | 6.0 | 6.0 | 6.0 | 0.0 | #4 | REVIEW-3 had 5.5; noise cut on named rules, recall and gradient/eyebrow breadth unaddressed |
+| 25 | Merge readiness | 5.5 | 5.5 | 5.5 | 0.0 | #4 | no independent re-read of the fixes |
+
+### Gate decisions
+- Local gates all green on `55f9a3c` (outline, rules 57 + 23 mutations, overlap, paraphrase gate Tier A 0, short 4). One 12-word run of font sizes in a rule's regex tripped the overlap check and was reordered.
+- Pushed with a plain fast-forward push (`d3d9953..55f9a3c`); no force push, nothing pushed to `main`, nothing merged. CI run 48667177579: `docs`, `paraphrase-embedding-report`, `corpus-sweep` all success.
+
+## 2026-12-11 (Phase 4 after REVIEW-4: grep tiers, held-out labels, recall)
+
+Audit run: ad hoc, after REVIEW-4 · Branch head: `92cd5e4` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: REVIEW-4 scored `e83d445` at 5.0; these fixes are not yet re-verified
+Domains audited: 4, 7, 11, 13, 17, 19, 23, 24, 25 · Overall (lowest scored): 5.0 (25 Merge readiness), Δ -0.5 against the builder's 5.5, 0.0 against REVIEW-4 · At target: 0/15
+
+### Domain deltas (against REVIEW-4)
+| # | Domain | REVIEW-4 | After (builder, unverified) | Δ | Cause | Evidence |
+|---|---|---|---|---|---|---|
+| 4 | Soundness | 6.5 | 7.0 | +0.5 | D-017 | R-022 vs §6.7 fixed; RTL gate text matches behaviour; D-016 wording |
+| 7 | Skills / tools | 6.5 | 7.0 | +0.5 | D-017 | 31 mutations, end-to-end scope cases, sweep coverage |
+| 13 | Functionality | 6.0 | 6.5 | +0.5 | D-017 | R-018/R-031/R-001 recall up on the reviewer's seeds (not blind) |
+| 19 | Hygiene | 6.5 | 7.0 | +0.5 | D-017 | wording corrected, totals-only file removed |
+| 23 | Verifiability | 6.5 | 7.0 | +0.5 | D-017 | per-hit labels, held-out labels kept as given, seeds committed |
+| 24 | QA | 5.0 | 5.5 | +0.5 | D-017 | candidates not claimed as findings; held-out precision still poor for most grep rules |
+| 25 | Merge readiness | 5.0 | 5.0 | 0.0 | – | unreviewed |
+
+### Gate decisions
+- CI run 48672002311 on `92cd5e4`: `docs`, `paraphrase-embedding-report` and `corpus-sweep` all succeeded (the last fetches both sets and prints the precision/recall table).
+- Local: rules PASS (2 findings, 29 candidates, 7 measure, 19 judge), 31/31 mutations rejected; overlap longest run 7; paraphrase Tier A 0, short 4; Tier B 23/301.
+- Pushed with a plain fast-forward (`e83d445..92cd5e4`). Nothing pushed to `main`, nothing merged.
+

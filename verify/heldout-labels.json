@@ -1,0 +1,1219 @@
+{
+ "_note": "Blind labels from REVIEW-4 (independent reviewer, held-out sources pinned in verify/corpus.json set 'heldout'). 'sample'/'fp' are the reviewer's own counts (REVIEW-4 §1). Per-hit labels are recorded only where the reviewer's count fixes them (fp 0 or fp = sample); otherwise label is null and only the aggregate is known. 'pattern' is the rule's pattern at e83d445, the commit the reviewer labelled. The executor did not relabel any held-out hit.",
+ "source": "REVIEW-4 at e83d445",
+ "minSample": 5,
+ "maxFpRate": 0.2,
+ "rules": {
+  "R-001": {
+   "sample": 8,
+   "fp": 0,
+   "reportedLines": 159,
+   "pattern": "href=['\"]#['\"]|\\bto=['\"]#['\"]|href=['\"]javascript:void",
+   "causes": "none notable",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/auth-form/AuthFormPageExample.vue:63",
+     "text": "Don't have an account? <ULink to=\"#\" class=\"text-primary font-medium\">Sign up</ULink>.",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "playgrounds/nuxt/app/pages/components/button.vue:30",
+     "text": "<UButton label=\"Disabled link\" to=\"#\" disabled v-bind=\"props\" />",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/drawer/_Dismissible.svelte:10",
+     "text": "href=\"javascript:void(0)\"",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/drawer/_Permanent.svelte:6",
+     "text": "href=\"javascript:void(0)\"",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/drawer/_Modal.svelte:12",
+     "text": "href=\"javascript:void(0)\"",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/elements/icon.html:135",
+     "text": "Some information is missing from your <a href=\"#\">profile</a> details.",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/form/checkbox.html:26",
+     "text": "I agree to the <a href=\"#\">terms and conditions</a>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/components/card.html:45",
+     "text": "iaculis mauris. <a>@bulmaio</a>. <a href=\"#\">#css</a>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ],
+   "patternChange": "Since e83d445 the pattern also matches href=\"\" and href=\"javascript:;\". REVIEW-4 §2 names href=\"\" lines in the held-out Bulma debug page as real misses (dead links) and seeds javascript:; as a positive, so the added lines are of a kind the reviewer labelled true."
+  },
+  "R-002": {
+   "sample": 9,
+   "fp": 8,
+   "reportedLines": 52,
+   "pattern": "outline:\\s*(none|0)\\b|\\boutline-(none|hidden)\\b",
+   "causes": "replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/HeaderToggleButton.vue:60",
+     "text": "class=\"outline-hidden\"",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "src/runtime/components/PageCard.vue:211",
+     "text": ":class=\"prefix('focus:outline-none peer')\"",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "src/runtime/components/BlogPost.vue:144",
+     "text": ":class=\"prefix('focus:outline-none absolute inset-0')\"",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/card/styles/_mixins.scss:154",
+     "text": "outline: none;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/icon-button/styles/_icon-button.scss:49",
+     "text": "outline: none;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/chips/styles/deprecated/_mixins.scss:89",
+     "text": "outline: none;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/shop.html:355",
+     "text": "outline: none !important;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/form/select.scss:50",
+     "text": "outline: none;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/utilities/controls.scss:64",
+     "text": "outline: none;",
+     "label": null,
+     "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only"
+    }
+   ]
+  },
+  "R-003": {
+   "sample": 1,
+   "fp": 0,
+   "reportedLines": 1,
+   "pattern": "\\{\\{\\s*[a-z_][a-z0-9_]*\\s*\\}\\}",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_includes/theme.html:6",
+     "text": "{{ content }}",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-004": {
+   "sample": 10,
+   "fp": 10,
+   "reportedLines": 45,
+   "pattern": "@keyframes|\\banimation(-name)?:|\\banimate-\\[|\\banimate-(spin|ping|pulse|bounce)\\b|\\bgsap\\.|from [\"']framer-motion[\"']|from [\"']motion/react[\"']",
+   "causes": "project handles reduced motion in a .js file the sweep did not scan (project level)",
+   "hits": [
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/website.scss:532",
+     "text": "@keyframes rotate-gradient {",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/features/skeletons.html:329",
+     "text": "animation-name: anim-timer;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/utils.scss:22",
+     "text": "animation-name: $name;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/home/best.scss:31",
+     "text": "animation-name: bdBestCarousel;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/home/intro.scss:40",
+     "text": "animation-name: anim-slow-intro;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/home/bubble.scss:8",
+     "text": "animation-name: anim-bounce-jelly;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/global/anim.scss:1",
+     "text": "@keyframes anim-rise-up {",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/elements/progress.scss:68",
+     "text": "animation-name: moveIndeterminate;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/elements/loader.scss:5",
+     "text": "animation: spinAround 500ms infinite linear;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/utilities/mixins.scss:452",
+     "text": "animation: spinAround 500ms infinite linear;",
+     "label": "FP",
+     "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)"
+    }
+   ]
+  },
+  "R-005": {
+   "sample": 1,
+   "fp": 0,
+   "reportedLines": 1,
+   "pattern": "<audio[^>]*\\bautoplay|<video[^>]*\\bautoplay|new Audio\\(",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/videos.html:91",
+     "text": "<video autoplay loop muted>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-006": {
+   "sample": 3,
+   "fp": 0,
+   "reportedLines": 3,
+   "pattern": "\\bwindow\\.alert\\(|(^|[^.\\w])alert\\(",
+   "causes": "demo code",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/textfield/_Showcase.svelte:52",
+     "text": "alert(`Sending to ${value}!`);",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/textfield/_DifferentTypes.svelte:43",
+     "text": "alert('Selected ' + valueTypeFiles.length + ' file(s).');",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/textfield/_Solo.svelte:33",
+     "text": "alert('Search for ' + value);",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-007": {
+   "sample": 2,
+   "fp": 0,
+   "reportedLines": 7,
+   "pattern": ">\\s*(ok|yes|confirm)\\s*<",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/dialog/_Simple.svelte:14",
+     "text": "<Label>Yes</Label>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/elements/button.html:448",
+     "text": "<button class=\"button\">Yes</button>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-008": {
+   "sample": 6,
+   "fp": 2,
+   "reportedLines": 8,
+   "pattern": ">\\s*(learn more|submit|click here|read more)\\s*<",
+   "causes": "skeleton-loader placeholders",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/select/_Forms.svelte:11",
+     "text": "<Label>Submit</Label>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/shop.html:490",
+     "text": "><button class=\"button is-text is-skeleton\">Learn more</button>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/elements/button.html:769",
+     "text": "<a href=\"https://github.com/jgthms/bulma/issues/276\">Learn more</a>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/form/general.html:101",
+     "text": "<button class=\"button is-link\">Submit</button>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/features/skeletons.html:237",
+     "text": "<a class=\"button is-info is-skeleton\">Submit</a>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/layout/media-object.html:67",
+     "text": "<a class=\"button is-info\">Submit</a>",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders"
+    }
+   ]
+  },
+  "R-009": {
+   "sample": 8,
+   "fp": 1,
+   "reportedLines": 114,
+   "pattern": "lorem ipsum|dolor sit amet|headline (goes )?here|your (text|title) here",
+   "causes": "a 'Fill Lorem Ipsum' button label in a demo",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/scroll-area/ScrollAreaShadowExample.vue:9",
+     "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Morbi accumsan cursus enim, sed",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/use-scroll-shadow/UseScrollShadowExample.vue:15",
+     "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Morbi accumsan cursus enim, sed",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "playgrounds/nuxt/app/pages/components/accordion.vue:5",
+     "text": "content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque ",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/common/_Announce.svelte:12",
+     "text": "<Label>Fill Lorem Ipsum</Label>",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/lib/LoremIpsum.svelte:3",
+     "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/elements/notification.html:20",
+     "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor.",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/elements/block.html:22",
+     "text": "This text is within a <strong>second block</strong>. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean efficitur sit amet massa fringilla egestas. Nullam condimentum luctus turpis.",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/components/card.html:44",
+     "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: a 'Fill Lorem Ipsum' button label in a demo"
+    }
+   ]
+  },
+  "R-011": {
+   "sample": 8,
+   "fp": 1,
+   "reportedLines": 17,
+   "pattern": "transition(-property)?:[^;]*\\b(top|left|right|bottom|width|height|margin)\\b|\\btransition-\\[(width|height|top|left|right|bottom|margin|inset)|\\btransition-(width|height|spacing)\\b",
+   "causes": "`transition: false` in a JS object",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/carousel/CarouselAutoHeightExample.vue:20",
+     "text": "container: 'transition-[height]',",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "playgrounds/nuxt/app/pages/components/carousel.vue:141",
+     "text": "<UCarousel v-slot=\"{ item }\" v-bind=\"bind\" :items=\"items\" :ui=\"{ container: 'transition-[height] duration-200' }\" class=\"w-full max-w-md mx-auto\">",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "src/runtime/components/DashboardSidebar.vue:143",
+     "text": "const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : props.mode === 'slideover' ? { side: 'left' } : {}) as DashboardSidebarMenu<T>)",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/top-app-bar/styles/mdc-top-app-bar.scss:94",
+     "text": "transition: width 250ms animation-variables.$standard-curve-timing-function;",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/top-app-bar/styles/_mixins.scss:99",
+     "text": "transition: width 200ms",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/banner/styles/_banner.scss:111",
+     "text": "transition: height $_enter-duration ease;",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/docs/docs.scss:112",
+     "text": "transition-property: padding-left;",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/docs/menu.scss:96",
+     "text": "transition-property: max-height;",
+     "label": null,
+     "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object"
+    }
+   ]
+  },
+  "R-012": {
+   "sample": 2,
+   "fp": 0,
+   "reportedLines": 2,
+   "pattern": "addEventListener\\(\\s*['\"]scroll['\"]|onscroll\\s*=|\\bonScroll\\s*=",
+   "causes": "leads: throttle not yet checked",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/top-app-bar/src/TopAppBar.svelte:9",
+     "text": "onscroll={() => scrollTarget == null && handleTargetScroll()}",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/bottom-app-bar/src/BottomAppBar.svelte:3",
+     "text": "<svelte:window onscroll={handleTargetScroll} onresize={handleWindowResize} />",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-013": {
+   "sample": 2,
+   "fp": 0,
+   "reportedLines": 10,
+   "pattern": "font-family:[^;]*(impact|arial black)|fraunces|playfair|cormorant|newsreader|space grotesk|space mono|plus jakarta|instrument sans|dm serif",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/theme/muted-dark/_smui-theme.scss:24",
+     "text": "font-family: string.unquote('\"Cormorant Garamond\", serif'),",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/theme/muted/_smui-theme.scss:24",
+     "text": "font-family: string.unquote('\"Cormorant Garamond\", serif'),",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-015": {
+   "sample": 10,
+   "fp": 3,
+   "reportedLines": 24,
+   "pattern": "text-\\[\\d+(\\.\\d+)?(px|rem)\\]|font-size:\\s*(13|15|17|19|21|22|26|28|32|40)px",
+   "causes": "OG-image templates with fixed-size text",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/team.vue:129",
+     "text": "<span v-if=\"person.location\" class=\"flex items-center gap-1.5 text-[13px] text-muted whitespace-nowrap min-w-0\">",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/community.vue:42",
+     "text": "class=\"font-mono text-dimmed tracking-wide text-[13px]\"",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/showcase.vue:47",
+     "text": "class=\"font-mono text-dimmed tracking-wide text-[13px]\"",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/playground/PlaygroundDashboard.vue:68",
+     "text": "<span class=\"text-[13px] italic text-muted\">+8 active now</span>",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/og-image/Component.takumi.vue:58",
+     "text": "<h1 v-if=\"title\" class=\"text-[44px] font-medium text-slate-900 mb-0\">",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/og-image/Docs.takumi.vue:82",
+     "text": "<h1 v-if=\"title\" class=\"text-[56px] font-medium text-slate-900 mt-6 mb-0\">",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/og-image/Home.takumi.vue:95",
+     "text": "<p v-if=\"description\" class=\"w-[430px] text-[23px] leading-[34px] mt-7 mb-0\" :style=\"{ color: c.muted, lineClamp: 3, textOverflow: 'ellipsis' }\">",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/ComponentThemeVisualizer.vue:186",
+     "text": "<span v-if=\"getSlotRenderLocation(slotName) === 'portal'\" class=\"text-[10px] text-muted\">(in portal)</span>",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/ComponentsList.vue:30",
+     "text": "title: 'text-[15px] font-medium',",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/tabs/TabsBottomTabBarExample.vue:31",
+     "text": "label: 'text-[10px]/3'",
+     "label": null,
+     "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text"
+    }
+   ]
+  },
+  "R-016": {
+   "sample": 2,
+   "fp": 0,
+   "reportedLines": 2,
+   "pattern": "font-(extrabold|black)\\b|font-weight:\\s*(800|900)",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/theme/ThemeNestedExample.vue:18",
+     "text": "base: 'font-black uppercase'",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/home/intro.scss:47",
+     "text": "font-weight: 800;",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-017": {
+   "sample": 9,
+   "fp": 5,
+   "reportedLines": 292,
+   "pattern": "[✓✔✕✖★☆→←↑↓⚡✨🚀🔥]|material-icons|material-symbols|@mui/icons-material",
+   "causes": "the library's own Material Icons; arrows in comments, markdown and table headers",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/changelog/ChangelogVersionMarkdownExample.vue:11",
+     "text": "**[Get started with Nuxt UI v3 →](https://ui3.nuxt.com/getting-started/installation/nuxt)**",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/chat/Chat.vue:147",
+     "text": "// Sync external messages (e.g. from search→chat flow) into the chat instance.",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/color/ThemeStudioColorPaletteEditor.vue:48",
+     "text": "// shade → pin lightness: `has` answers \"pinned?\", the badge reads L for contrast",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/button/styles/_button-base.scss:52",
+     "text": "// The icon CSS class overrides styles defined in the .material-icons CSS",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/fab/_Mini.svelte:4",
+     "text": "<Icon class=\"material-icons\">favorite</Icon>",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/snackbar/_Colors.svelte:7",
+     "text": "<Icon class=\"material-icons\">close</Icon>",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/sass/mixins.html:421",
+     "text": "<th>Flag →</th>",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_includes/docs/components/spacing-table.html:6",
+     "text": "<th colspan=\"8\">Classes ↓</th>",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_includes/docs/components/pagination.html:71",
+     "text": "<i>←</i>",
+     "label": null,
+     "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers"
+    }
+   ]
+  },
+  "R-018": {
+   "sample": 7,
+   "fp": 5,
+   "reportedLines": 118,
+   "pattern": "(margin|padding)-(left|right)\\s*:|\\b(ml|mr|pl|pr)-\\d",
+   "causes": "gate opened through a doc comment on a non-RTL product",
+   "hits": [
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/banner/styles/_banner-theme.scss:380",
+     "text": "margin-left: auto;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/dialog/styles/_mixins.scss:897",
+     "text": "padding-right: $right;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/textfield/styles/icon/_variables.scss:27",
+     "text": "$leading-icon-padding-left: 16px !default;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/+layout.svelte:124",
+     "text": "style=\"color: inherit; {miniWindow ? 'padding-left: 0;' : ''}\"",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/bottom-app-bar/_Static.svelte:102",
+     "text": "margin-right: 0;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "fadyehabamer/RTL-simple-CV",
+     "at": "index.html:23",
+     "text": "<div class=\"cv-header-box mr-5 \" >",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    },
+    {
+     "repo": "fadyehabamer/RTL-simple-CV",
+     "at": "css/style.css:77",
+     "text": "margin-left: 60px;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product"
+    }
+   ]
+  },
+  "R-019": {
+   "sample": 1,
+   "fp": 0,
+   "reportedLines": 1,
+   "pattern": "background-clip:\\s*text|bg-clip-text",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:180",
+     "text": "<span class=\"landing-shimmer bg-clip-text text-transparent\">Understand more.</span>",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-021": {
+   "sample": 7,
+   "fp": 3,
+   "reportedLines": 71,
+   "pattern": "\\bease-(linear|in|in-out)\\b|\\b(transition|animation)[^;{]*\\s(linear|ease|ease-in|ease-in-out)(\\s|;|,|$)|\\b(bounce|elastic)\\b",
+   "causes": "class and mixin names containing bounce; ripple/spinner linear",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/templates/[slug].vue:100",
+     "text": "<UIcon :name=\"appConfig.ui.icons.arrowDown\" class=\"size-12 text-dimmed animate-bounce\" />",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:439",
+     "text": "animation: landing-enter 0.6s ease backwards;",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/top-app-bar/styles/mdc-top-app-bar.scss:177",
+     "text": "transition: box-shadow 200ms linear;",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/ripple/styles/_ripple.scss:328",
+     "text": "animation-timing-function: linear;",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_includes/home/intro.html:9",
+     "text": "<div class=\"bd-dot-bounce is-1\">",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/home/bubble.scss:5",
+     "text": "@mixin anim-bounce-jelly {",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    },
+    {
+     "repo": "AliOsm/alirator",
+     "at": "style.css:72",
+     "text": "transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear"
+    }
+   ]
+  },
+  "R-022": {
+   "sample": 5,
+   "fp": 5,
+   "reportedLines": 5,
+   "pattern": "hover:(-?translate-[xy]|scale)-",
+   "causes": "group-hover on a child, which §6.7 allows",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/showcase.vue:79",
+     "text": "class=\"aspect-video w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300\"",
+     "label": "FP",
+     "clause": "group-hover on a child, which §6.7 allows"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/ComponentsList.vue:39",
+     "text": "class=\"group-hover:scale-105 transition-transform size-full\"",
+     "label": "FP",
+     "clause": "group-hover on a child, which §6.7 allows"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/navigation-menu/NavigationMenuTrailingSlotExample.vue:65",
+     "text": "<div class=\"flex -mr-1.5 -my-0.5 translate-x-full group-hover:translate-x-0 has-data-[state=open]:translate-x-0 transition-transform\">",
+     "label": "FP",
+     "clause": "group-hover on a child, which §6.7 allows"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewPortfolio.vue:300",
+     "text": "class=\"size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100\"",
+     "label": "FP",
+     "clause": "group-hover on a child, which §6.7 allows"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewChat.vue:162",
+     "text": "linkTrailing: 'translate-x-full group-hover:translate-x-0 group-has-data-[state=open]:translate-x-0 transition-transform ms-0 absolute inset-e-px'",
+     "label": "FP",
+     "clause": "group-hover on a child, which §6.7 allows"
+    }
+   ]
+  },
+  "R-023": {
+   "sample": 7,
+   "fp": 5,
+   "reportedLines": 56,
+   "pattern": "font-style:\\s*italic|\\bitalic\\b|hyphens:\\s*auto|\\bhyphens-auto\\b",
+   "causes": "editor toolbar config, helper-class docs, code-highlight classes, blockquote",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/playground/PlaygroundDashboard.vue:68",
+     "text": "<span class=\"text-[13px] italic text-muted\">+8 active now</span>",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/editor/EditorCompletionExample.vue:99",
+     "text": "mark: 'italic',",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/segmented-button/_IconsKeys.svelte:92",
+     "text": "{ name: 'Italic', icon: mdiFormatItalic },",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/button/_SecondaryColor.svelte:26",
+     "text": "font-style: italic;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/documentation/helpers/typography-helpers.html:273",
+     "text": "<td><code>is-italic</code></td>",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/docs/highlight.scss:82",
+     "text": "font-style: italic;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    },
+    {
+     "repo": "AliOsm/alirator",
+     "at": "style.css:255",
+     "text": "font-style: italic;",
+     "label": null,
+     "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote"
+    }
+   ]
+  },
+  "R-024": {
+   "sample": 1,
+   "fp": 0,
+   "reportedLines": 2,
+   "pattern": "letter-spacing:\\s*-0?\\.(0[5-9]|[1-9])\\d*em|tracking-\\[-0?\\.(0[5-9]|[1-9])\\d*em\\]|\\btracking-tighter\\b",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:151",
+     "text": "title: 'sm:text-6xl lg:text-7xl xl:text-[80px] tracking-tighter leading-[1.05]',",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-025": {
+   "sample": 6,
+   "fp": 2,
+   "reportedLines": 48,
+   "pattern": "\\b(p|m|gap|space-[xy])[trblxy]?-\\[\\d+(\\.\\d+)?px\\]|(padding|margin|gap):\\s*(5|6|7|10|14|18|20|22|28|30)px",
+   "causes": "Sass default token; OG-image spacing",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/VersionMenu.vue:41",
+     "text": "class=\"-mb-[6px] font-semibold rounded-xl truncate\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/og-image/Docs.takumi.vue:60",
+     "text": "<div class=\"mx-20 mt-[176px] h-[300px] flex flex-col justify-center\">",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/top-app-bar/styles/_variables.scss:25",
+     "text": "$title-left-padding: 20px !default;",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/site/src/routes/demo/tooltip/_Simple.svelte:63",
+     "text": "style=\"background-color: var(--mdc-theme-secondary); color: var(--mdc-theme-on-secondary); padding: 10px;\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    },
+    {
+     "repo": "fadyehabamer/RTL-simple-CV",
+     "at": "css/style.css:88",
+     "text": "padding: 10px;",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    },
+    {
+     "repo": "AliOsm/alirator",
+     "at": "style.css:172",
+     "text": "padding: 6px 10px;",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing"
+    }
+   ]
+  },
+  "R-026": {
+   "sample": 1,
+   "fp": 1,
+   "reportedLines": 1,
+   "pattern": "\\bborder-(l|r|t|s|e)-[3-8]\\b|border-(left|right|top)(-width)?:\\s*[3-9]px|inset\\s+[3-9]px\\s+0",
+   "causes": "blockquote default border variable",
+   "hits": [
+    {
+     "repo": "jgthms/bulma",
+     "at": "sass/elements/content.scss:14",
+     "text": "$content-blockquote-border-left: 5px solid #{cv.getVar(\"border\")} !default;",
+     "label": "FP",
+     "clause": "blockquote default border variable"
+    }
+   ]
+  },
+  "R-027": {
+   "sample": 6,
+   "fp": 2,
+   "reportedLines": 9,
+   "pattern": "\\bbackdrop-filter:\\s*blur|\\bbackdrop-blur(-[a-z0-9]+)?\\b",
+   "causes": "sticky floating nav (allowed)",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/home/HomeThemeCode.vue:105",
+     "text": ":ui=\"{ root: 'my-0', base: 'h-74 whitespace-pre text-xs/5 bg-default/50 border-0 rounded-lg shadow-sm backdrop-blur-xs' }\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/content/examples/scroll-area/ScrollAreaExternalScrollExample.vue:103",
+     "text": "class=\"z-10 flex items-center px-6 py-3 border-y border-default bg-elevated/50 backdrop-blur\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:167",
+     "text": "class=\"rounded-full px-3 py-1.5 gap-1.5 bg-inverted/5 backdrop-blur\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewPortfolio.vue:144",
+     "text": "class=\"pointer-events-auto bg-muted/80 backdrop-blur-sm rounded-full px-2 sm:px-4 border border-muted/50 shadow-lg shadow-neutral-950/5\"",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewChat.vue:211",
+     "text": "<UDashboardNavbar :ui=\"{ root: 'absolute top-0 inset-x-0 rounded-t-lg border-b-0 z-10 backdrop-blur-sm sm:px-4' }\">",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    },
+    {
+     "repo": "AliOsm/alirator",
+     "at": "style.css:121",
+     "text": "backdrop-filter: blur(12px);",
+     "label": null,
+     "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)"
+    }
+   ]
+  },
+  "R-028": {
+   "sample": 7,
+   "fp": 3,
+   "reportedLines": 51,
+   "pattern": "(linear|radial|conic)-gradient\\(|\\bbg-(gradient|linear|radial|conic)-(to-|\\[|\\d)|repeating-(linear|radial)-gradient",
+   "causes": "FAB cut-out radial gradient, hue slider, code-block fade",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/pages/team.vue:171",
+     "text": "<div class=\"relative overflow-hidden rounded-2xl border border-default bg-linear-to-b from-default to-(--ui-bg-elevated)/60 px-8 py-10 sm:px-13 sm:py-12 flex flex-col lg:flex-row lg:items-center gap-8",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewPortfolio.vue:221",
+     "text": ":style=\"{ background: `radial-gradient(ellipse at ${index % 2 === 0 ? '30% 20%' : '70% 80%'}, color-mix(in srgb, var(--ui-primary) ${12 + (index % 3) * 6}%, transparent), transparent 70%)` }\"",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewDashboard.vue:1082",
+     "text": "class=\"bg-linear-to-tl from-error/10 from-5% to-default\"",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "hperrin/svelte-material-ui",
+     "at": "packages/bottom-app-bar/_mixins.scss:221",
+     "text": "background: radial-gradient(",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/website.scss:90",
+     "text": "--grad-red: linear-gradient(",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_react/bulma-customizer/src/components/Slider.module.css:40",
+     "text": "background-image: linear-gradient(",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    },
+    {
+     "repo": "jgthms/bulma",
+     "at": "docs/_sass/docs/code.scss:180",
+     "text": "background: linear-gradient(0deg, var(--hl-background), transparent);",
+     "label": null,
+     "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade"
+    }
+   ]
+  },
+  "R-029": {
+   "sample": 1,
+   "fp": 0,
+   "reportedLines": 2,
+   "pattern": "box-shadow:\\s*-?\\d+px\\s+-?\\d+px\\s+0(px)?\\s+[#a-z]|shadow-\\[-?\\d+px_-?\\d+px_0|box-shadow:\\s*0(px)?\\s+0(px)?\\s+[1-9]\\d*px",
+   "causes": "",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:422",
+     "text": "box-shadow: 0 0 20px color-mix(in oklch, var(--ui-primary) 25%, transparent);",
+     "label": "TP",
+     "clause": "matches the rule's Look-for (REVIEW-4)"
+    }
+   ]
+  },
+  "R-031": {
+   "sample": 2,
+   "fp": 2,
+   "reportedLines": 2,
+   "pattern": "\\b(eyebrow|kicker|overline-label|section-label)\\b|uppercase[^\"']*tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^\"']*uppercase",
+   "causes": "section heading itself; label above a progress bar",
+   "hits": [
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/playground/PlaygroundSavingsTargets.vue:21",
+     "text": "<span class=\"text-xs uppercase tracking-wide text-muted\">{{ target.label }}</span>",
+     "label": "FP",
+     "clause": "section heading itself; label above a progress bar"
+    },
+    {
+     "repo": "nuxt/ui",
+     "at": "docs/app/components/page/PageSectionHeading.vue:19",
+     "text": "<h2 v-if=\"title\" class=\"text-xs text-muted whitespace-nowrap tracking-widest font-medium uppercase truncate\">",
+     "label": "FP",
+     "clause": "section heading itself; label above a progress bar"
+    }
+   ]
+  },
+  "R-010": {
+   "sample": 0,
+   "fp": 0,
+   "reportedLines": 0,
+   "pattern": "world[- ]class|supercharge|harness the power|effortless|revolutioni[sz]e|cutting[- ]edge|next[- ]level|transform your workflow",
+   "causes": "no hits on the held-out sources",
+   "hits": []
+  },
+  "R-014": {
+   "sample": 0,
+   "fp": 0,
+   "reportedLines": 0,
+   "pattern": "text-9xl|font-size:\\s*(9[7-9]|[1-9]\\d{2})px",
+   "causes": "no hits on the held-out sources",
+   "hits": []
+  },
+  "R-020": {
+   "sample": 0,
+   "fp": 0,
+   "reportedLines": 0,
+   "pattern": "(toast|notify|snackbar|message)[.\\w]*\\(\\s*['\"][^'\"]*![^'\"]*['\"]",
+   "causes": "no hits on the held-out sources",
+   "hits": []
+  },
+  "R-030": {
+   "sample": 0,
+   "fp": 0,
+   "reportedLines": 0,
+   "pattern": ">\\s*0[1-9]\\s*[./·—-]?\\s*<",
+   "causes": "no hits on the held-out sources",
+   "hits": []
+  }
+ },
+ "labelledExtensions": [
+  "tsx",
+  "jsx",
+  "html",
+  "astro",
+  "vue",
+  "svelte",
+  "css",
+  "scss"
+ ],
+ "_scopeNote": "The sweep now also scans .ts/.js/.mjs/.cjs/.sass. Lines in those file types were not in the reviewer's labelled scope. R-011 was demoted to grep-candidate because 13 of its 30 current held-out lines are .ts theme files the reviewer did not label; R-009 (8 of 156 lines) and R-001 (0 of 242) are mostly or wholly inside the labelled scope."
+}
