@@ -232,3 +232,76 @@ Domains audited: 4, 7, 11, 13, 17, 19, 23, 24, 25 · Overall (lowest scored): 5.
 - Local: rules PASS (2 findings, 29 candidates, 7 measure, 19 judge), 31/31 mutations rejected; overlap longest run 7; paraphrase Tier A 0, short 4; Tier B 23/301.
 - Pushed with a plain fast-forward (`e83d445..92cd5e4`). Nothing pushed to `main`, nothing merged.
 
+## 2026-12-11 (post-merge re-score of `main` at `523630e`)
+
+Audit run: ad hoc, after the owner merged PR #5 (18:44 CET) · `main` SHA: `523630e` (tree identical to `b40f65f`; `git diff 523630e b40f65f --stat` is empty) · Auditor: Taste executor (builder post-merge audit) · Verifier: REVIEW-5 scored `b40f65f` at 5.0; no re-review since
+Domains audited: all 25 · Overall (lowest scored): 5.0 (24 QA and 25 Merge readiness, tied), Δ 0.0 against the previous AUDIT.md (5.0, 25 Merge readiness) and 0.0 against REVIEW-5 · Unscored: 9 · n/a proposed: 1 · At target: 0/15
+
+Context: the owner merged #1–#4 on 2026-12-11 between 07:00 and 07:01 CET. Only #1 targeted `main`; #2–#4 were merged into their base branches (`taste/phase-1-scaffold`, `taste/phase-2-landing-page`, `taste/phase-3-impeccable`), so `main` stayed at `25e9412` with Phase 1 only. PR #5 (`taste/land-phases-2-4`) brought phases 2–4 to `main` at `523630e`. The proof-of-work blocks for T-002, T-003 and T-004 below are recorded after that merge.
+
+### Domain deltas (against the previous AUDIT.md builder scores)
+| # | Domain | Before (builder) | After (this re-score) | REVIEW-5 | Δ | Cause | Evidence |
+|---|---|---|---|---|---|---|---|
+| 4 | Soundness | 7.0 | 6.5 | 6.5 | -0.5 | measurement change (REVIEW-5) | multi-line comments and template literals open the RTL gate |
+| 6 | Safety | 7.0 | 7.5 | 7.5 | +0.5 | measurement change (REVIEW-5) | drafts only at review time |
+| 7 | Skills / tools | 7.0 | 6.0 | 6.0 | -1.0 | measurement change (REVIEW-5) | tier check gameable; `/*!` exclusion hides authored CSS |
+| 12 | Features | 7.5 | 7.0 | 7.0 | -0.5 | measurement change (REVIEW-5) | REVIEW-5 score |
+| 13 | Functionality | 6.5 | 6.0 | 6.0 | -0.5 | measurement change (REVIEW-5) | R-018 and R-031 mostly FP on RTL |
+| 23 | Verifiability | 7.0 | 6.0 | 6.0 | -1.0 | measurement change (REVIEW-5) | held-out `*` at old patterns; editable thresholds |
+| 24 | QA | 5.5 | 5.0 | 5.0 | -0.5 | measurement change (REVIEW-5) | R-001 31% FP on new blind sources |
+
+### Gate: local run on `main` `523630e` (clean clone, box, Node v24.22.1, ripgrep 14.1.1)
+| Command | Exit |
+|---|---|
+| `node scripts/check-size.mjs` | 0 (117,253 B, report only) |
+| `node scripts/check-size.mjs --self-test` | 0 |
+| `node scripts/check-outline.mjs` | 0 |
+| `node scripts/check-outline.mjs --self-test` | 0 |
+| `node scripts/check-rules.mjs --require-rg` | 0 (57 rules: grep-finding 2, grep-candidate 29, measure 7, judge 19) |
+| `node scripts/check-rules.mjs --self-test` | 0 (31 mutations) |
+| `node scripts/check-overlap.mjs --self-test` | 0 |
+| `scripts/fetch-upstream.sh` | 0 on retry (first attempt 128: transient TLS handshake failure fetching impeccable; the four dependent checks then exited 1 for the missing upstream) |
+| `node scripts/check-overlap.mjs` | 0 (longest shared run 7 with each upstream, 0 runs ≥ 8) |
+| `node scripts/check-paraphrase-gate.mjs --self-test` | 0 (planted 5/16 caught, 0/14 FP) |
+| `node scripts/check-paraphrase-gate.mjs --negative-control` | 0 (planted copy fails the gate as required) |
+| `node scripts/check-paraphrase-gate.mjs --top 20` | 0 (Tier A 0 ≤ 0, short 4 ≤ 4, no mirrored section) |
+
+Report-only (not part of the blocking gate):
+| Command | Exit |
+|---|---|
+| `python3 scripts/paraphrase-embed.py --self-test` (fastembed 0.9.1, numpy 2.5.5) | 0 (Tier B 8/16 caught, 0/14 FP) |
+| `python3 scripts/paraphrase-embed.py --top 20` | 0 (23 of 301 units ≥ 0.70) |
+| `node scripts/corpus-sweep.mjs --fetch --set all` | 0 after removing a failed Bulma clone (first run 1: Bulma fetch TLS failure; the next three retries stayed 1 because the empty clone was kept; held-out sweep exited 0 with `bulma 0 files` meanwhile) |
+| `node scripts/corpus-sweep.mjs --set tuning --md` | 0 |
+| `node scripts/corpus-sweep.mjs --set heldout --md` | 0 (all five held-out repos at their pins, Bulma 580 files) |
+| `node scripts/rule-quality.mjs --md` | 0 |
+
+CI: `main` `523630e`, push run 48839604904 (started 18:44 CET): `docs`, `paraphrase-embedding-report`, `corpus-sweep` all success. PR #5 head `e70023f`: pull_request run 48749616221 success.
+
+### Proof of work: T-002 (recorded after the merge)
+- Task: Phase 2, distill ai-design-skills `landing-page-design` into §3, §5, §6. Content commit `8695741`; phase 2 audit `589fbf0`; cap text dropped `0282583`. PR #2 merged into `taste/phase-1-scaffold` (`b2761d5`), not `main`; reached `main` through PR #5 (`523630e`).
+- Recorded after the merge, on 2026-12-11. This block adds the `main` SHA and the gate re-run; it does not replace the Phase 2 block above.
+- Commands → exit code (local, on `523630e`, which contains the T-002 result): `node scripts/check-size.mjs` → 0 · `node scripts/check-outline.mjs` → 0 · `node scripts/check-outline.mjs --self-test` → 0 · `node scripts/check-overlap.mjs --self-test` → 0 · `scripts/fetch-upstream.sh` → 0 · `node scripts/check-overlap.mjs` → 0.
+- CI: run 48839604904 on `523630e`, success.
+- Overall before → after: 3.0 (11 Capabilities, after the owner-decision re-score) → 4.0 (11 Capabilities), as recorded in the Phase 2 entry.
+- SHA: `8695741` (content); now on `main` at `523630e`.
+- Measured on: 2026-12-11, `main` `523630e`, box, Linux x86_64, Node v24.22.1.
+
+### Proof of work: T-003 (recorded after the merge)
+- Task: Phase 3, distill impeccable into §1, §2, §4, §7, §9, §10, plus fix passes after the first and second reviews. Commits `fcf529a`, `479c36b`, `42c1826`, `89f8257`, `1f95fdf`. PR #3 merged into `taste/phase-2-landing-page` (`b7044f4`), not `main`; reached `main` through PR #5 (`523630e`).
+- Recorded after the merge, on 2026-12-11. This block adds the `main` SHA and the gate re-run; it does not replace the Phase 3 blocks above.
+- Commands → exit code (local, on `523630e`): `node scripts/check-overlap.mjs` → 0 (longest run 7) · `node scripts/check-paraphrase-gate.mjs --self-test` → 0 (5/16, 0/14 FP) · `node scripts/check-paraphrase-gate.mjs --negative-control` → 0 · `node scripts/check-paraphrase-gate.mjs --top 20` → 0 (Tier A 0, short 4) · `python3 scripts/paraphrase-embed.py --top 20` → 0 (report only, 23/301).
+- CI: run 48839604904 on `523630e`, success.
+- Overall before → after: 4.0 (11 Capabilities) → 5.5 (11 Capabilities and 24 QA, tied), as recorded in the Phase 3 entries; REVIEW-2 scored 5.5.
+- SHA: `1f95fdf` (phase 3 head); now on `main` at `523630e`.
+- Measured on: 2026-12-11, `main` `523630e`, box, Linux x86_64, Node v24.22.1.
+
+### Proof of work: T-004 (recorded after the merge)
+- Task: Phase 4, §8 rules as numbered text rules, plus fixes after REVIEW-3 and REVIEW-4. Commits `f8be1a9`, `55f9a3c`, `92cd5e4`, `b40f65f`. PR #4 merged into `taste/phase-3-impeccable` (`e70023f`), not `main`; reached `main` through PR #5 (`523630e`). AUDIT-LOG had no T-004 proof-of-work block before this entry; the earlier proof is in `changes/T-004.md`.
+- Recorded after the merge, on 2026-12-11.
+- Commands → exit code (local, on `523630e`): `node scripts/check-rules.mjs --require-rg` → 0 (57 rules) · `node scripts/check-rules.mjs --self-test` → 0 (31 mutations) · `node scripts/corpus-sweep.mjs --fetch --set all` → 0 after removing a failed Bulma clone (report only) · `node scripts/corpus-sweep.mjs --set tuning --md` → 0 · `node scripts/corpus-sweep.mjs --set heldout --md` → 0 · `node scripts/rule-quality.mjs --md` → 0 (report only). Full gate: all blocking commands exit 0 (table above).
+- CI: run 48839604904 on `523630e`, all three jobs success.
+- Overall before → after: 5.5 (11 Capabilities, Phase 3) → 5.0 (25 Merge readiness, builder after REVIEW-4 fixes). REVIEW-5 scored `b40f65f` at 5.0 (24 QA and 25 Merge readiness, tied) and listed four open blockers: R-001 31% FP on new sources; gameable tier check; `/*!` exclusion hides authored CSS; multi-line comments and template literals open the RTL gate. All four are still open on `main`.
+- SHA: `b40f65f` (phase 4 head); now on `main` at `523630e`.
+- Measured on: 2026-12-11, `main` `523630e`, box, Linux x86_64, Node v24.22.1.
+- Post-merge overall on `main`: 5.0 (24 QA and 25 Merge readiness, tied).

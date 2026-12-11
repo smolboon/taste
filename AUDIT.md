@@ -6,17 +6,17 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-11 (Phase 4 audit after REVIEW-4 fixes, on `taste/phase-4-rules`) · Commit: `92cd5e4` · Auditor: Taste executor (builder self-audit) · Verifier: none yet for Phase 4; REVIEW-2 scored Phase 3 at `c92e51b` (5.5) and its fixes (`89f8257`) are not yet re-verified · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-11 (post-merge re-score of `main` after PR #5) · Commit: `523630e` (tree identical to `b40f65f`) · Auditor: Taste executor (builder post-merge audit) · Verifier: REVIEW-5, independent, scored `b40f65f` at 5.0 (24 QA and 25 Merge readiness tied); no re-review since · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | **5.0** (25 Merge readiness) · unscored 9 (10 Lightweightedness now unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
-| Previous audit | REVIEW-4 of `e83d445`: 5.0 (24 QA and 25 Merge readiness tied). Builder before that: 5.5 |
+| Overall (lowest scored domain) | **5.0** (24 QA and 25 Merge readiness, tied) · unscored 9 (10 Lightweightedness unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
+| Previous audit | Builder after REVIEW-4 fixes (`92cd5e4`): 5.0 (25 Merge readiness). REVIEW-5 of `b40f65f`: 5.0 (24 QA and 25 Merge readiness tied) |
 | Scored domains at target (≥ 9.5) | 0/15 |
-| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 and the Phase 3 fixes are unreviewed; four stacked drafts must merge #1 → #2 → #3 → #4 with owner approval |
-| CI | `92cd5e4` (REVIEW-4 fixes): run 48672002311, all three jobs success. `55f9a3c` (REVIEW-3 fixes): run 48667177579 all three jobs (`docs`, `paraphrase-embedding-report`, `corpus-sweep`) success. `f8be1a9`: run 48662611766, jobs `docs` and `paraphrase-embedding-report` success. Phase 3 head `1f95fdf`: run 48662555055 success |
+| Merge blocked by a drop ≥ 0.3? | no drop. Phases 2–4 are on `main` since PR #5 (merged by the owner 18:44 CET, 2026-12-11), after the stacked merges of #2–#4 landed on their base branches and missed `main`. REVIEW-5's four blockers are still open in this tree |
+| CI | `main` `523630e`: push run 48839604904, all three jobs (`docs`, `paraphrase-embedding-report`, `corpus-sweep`) success. PR #5 head `e70023f`: pull_request run 48749616221 success. Local gate on `523630e`: every blocking command exit 0 (see AUDIT-LOG.md, post-merge entry) |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
@@ -26,32 +26,38 @@ Audit date: 2026-12-11 (Phase 4 audit after REVIEW-4 fixes, on `taste/phase-4-ru
 
 ## 2. Scorecard
 
-Builder scores after Phase 4. "Review" is REVIEW-2's score of `c92e51b` (blank or – where it did not score). Δ is against the review score where one exists, else against the previous builder score.
+Post-merge re-score of `main` at `523630e`. "Previous" is the builder score in the last AUDIT.md (Phase 4 after REVIEW-4, `92cd5e4`). "REVIEW-5" is the independent review of `b40f65f`, whose tree is identical to `523630e`. "Now" is this re-score and never exceeds REVIEW-5 where it scored the domain. Δ is Now minus Previous.
 
-| # | Domain | State | Builder | Review | Δ | Evidence |
+| # | Domain | State | Previous | REVIEW-5 | Now | Δ | Evidence |
 |---|---|---|---|---|---|---|
-| 1 | Architecture | scored | 7.0 | – | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
+| 1 | Architecture | scored | 7.0 | – | 7.0 | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
 | 2, 3 | Memory, Swarm | unscored | – | | | |
-| 4 | Soundness | scored | 7.0 | 6.5 | +0.5 | R-022 now matches only `hover:` on the hovered element (agrees with §6.7); RTL gate behaviour matches its text (needs a real RTL locale, ignores comments and `dir="ltr"`); D-016 slots/filler wording corrected |
-| 5 | Security | scored | 8.0 | 8.0 | 0.0 | no secrets, CI `contents: read`; the new CI job installs `fastembed` from PyPI (unpinned, report-only job) |
-| 6 | Safety | scored | 7.0 | 7.5 | -0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
-| 7 | Skills / tools | scored | 7.0 | 6.5 | +0.5 | checker: tier evidence, held-out fixture ban, gate `\b` mutation, 11 end-to-end scope cases (31 mutations); sweep scans scripts and Sass, skips vendored/generated; `rule-quality.mjs` report |
-| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 7.0 | 0.0 | §8 now tells the agent which grep rows are findings and that candidate hits need confirming; most grep rows are candidates, so a sweep is more reading than before |
+| 4 | Soundness | scored | 7.0 | 6.5 | 6.5 | -0.5 | REVIEW-5: the RTL gate still opens on RTL markup inside multi-line CSS/HTML comments and inside JS template literals (`isComment` is line-based); R-001's finding tier rests on a held-out sample with no JS-wired toggles |
+| 5 | Security | scored | 8.0 | 8.0 | 8.0 | 0.0 | no secrets found; CI `contents: read`; `fastembed==0.9.1` and `numpy==2.5.5` pinned in the Tier B job |
+| 6 | Safety | scored | 7.0 | 7.5 | 7.5 | +0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
+| 7 | Skills / tools | scored | 7.0 | 6.0 | 6.0 | -1.0 | REVIEW-5: the tier check can be gamed by editing the labels file (M1–M3: thresholds editable, `patternChange` checked only for length, no provenance); the `/*!` banner exclusion hides authored CSS, including `_s/style-rtl.css`; the 31 mutations cover neither. Seen locally: after a failed clone, `corpus-sweep.mjs --fetch` never retries that repo, and the sweep still exits 0 with the repo at 0 files |
+| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 7.0 | 7.0 | 0.0 | §8 now tells the agent which grep rows are findings and that candidate hits need confirming; most grep rows are candidates, so a sweep is more reading than before |
 | 9 | RAM usage | n/a proposed | – | | | no runtime |
-| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 110,554 B |
-| 11 | Capabilities | scored | 6.0 | 6.0 | 0.0 | 57 rules; only 2 grep rules reach the finding bar on blind held-out labels; recall weak for R-004, R-026, R-002 on the reviewer's seeds |
-| 12 | Features | scored | 7.5 | 7.0 | +0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
-| 13 | Functionality | scored | 6.5 | 6.0 | +0.5 | R-018 seeded recall 13/13 on the reviewer's seeds (was ~25%), R-031 7/10 (was ~40%), R-001 5/7; R-004 project clear now sees `.js` (Bulma). Not blind for those three rules |
+| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 117,253 B (`check-size.mjs` on `523630e`) |
+| 11 | Capabilities | scored | 6.0 | 6.0 | 6.0 | 0.0 | 57 rules; only 2 grep rules reach the finding bar on blind held-out labels; recall weak for R-004, R-026, R-002 on the reviewer's seeds |
+| 12 | Features | scored | 7.5 | 7.0 | 7.0 | -0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
+| 13 | Functionality | scored | 6.5 | 6.0 | 6.0 | -0.5 | R-018 seeded recall 13/13 on the reviewer's seeds (was ~25%), R-031 7/10 (was ~40%), R-001 5/7; R-004 project clear now sees `.js` (Bulma). Not blind for those three rules |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
-| 17 | Review rigor | scored | 7.0 | 7.0 | 0.0 | REVIEW-4 acted on; tiers decided only from its labels; no re-read of these fixes yet |
-| 18 | Sanity | scored | 8.0 | 8.0 | 0.0 | CI run 48658439737 `docs` job success; local runs of every check exit 0 |
-| 19 | Hygiene | scored | 7.0 | 6.5 | +0.5 | D-016 and T-004 slots/filler wording corrected; superseded totals-only estimate file removed |
+| 17 | Review rigor | scored | 7.0 | 7.0 | 7.0 | 0.0 | REVIEW-5 reviewed the REVIEW-4 fixes blind; its four blockers are not fixed yet |
+| 18 | Sanity | scored | 8.0 | 8.0 | 8.0 | 0.0 | clean clone of `523630e`: every gate command exits 0; CI run 48839604904 all three jobs success |
+| 19 | Hygiene | scored | 7.0 | 7.0 | 7.0 | 0.0 | D-016 and T-004 slots/filler wording corrected; superseded totals-only estimate file removed |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
-| 23 | Verifiability | scored | 7.0 | 6.5 | +0.5 | per-hit labels with clause and labeller (tuning), REVIEW-4 labels stored separately and never edited, held-out set pinned, seed fixtures committed. Still one tuning labeller (me), small held-out samples |
-| 24 | QA / output quality | scored | 5.5 | 5.0 | +0.5 | grep candidates no longer claimed as findings; fixed the RTL false open, group-hover and named misses. Not higher: held-out precision is poor on most grep rules (R-002 11%, R-023 29%, R-017 44%), and the fixes have no blind re-measure |
-| 25 | Merge readiness | scored | 5.0 | 5.0 | 0.0 | four stacked drafts; REVIEW-4 fixes unreviewed; owner approval needed |
+| 23 | Verifiability | scored | 7.0 | 6.0 | 6.0 | -1.0 | REVIEW-5: held-out evidence marked `*` sits at the old patterns; thresholds live in the checked data file; no provenance check. AUDIT-LOG has no T-004 proof-of-work block (added post-merge in this PR) |
+| 24 | QA / output quality | scored | 5.5 | 5.0 | 5.0 | -0.5 | REVIEW-5: R-001 is `grep-finding` but 31% FP on three new blind sources (98/319; SB Admin 2 34%, angular/components 50%), mostly `href="#"` on JS-wired controls and spec files; R-009 19% FP (borderline); R-018 about 62–75% FP on RTL; R-031 mostly FP |
+| 25 | Merge readiness | scored | 5.0 | 5.0 | 5.0 | 0.0 | REVIEW-5: not ready to merge. The owner merged PR #5 with the four REVIEW-5 blockers open; the content is on `main`, the blockers are not fixed |
 
-Overall = lowest scored domain: **5.0** (25 Merge readiness). Not at target. "Review" column: REVIEW-4's scores of `e83d445` for the domains it scored.
+Overall = lowest scored domain: **5.0** (24 QA and 25 Merge readiness, tied). Not at target.
+
+Open REVIEW-5 blockers (all still in `523630e`):
+1. R-001 is a finding but 31% FP on new blind sources (JS-wired `href="#"` anchors, spec files). Demote it or add a written exemption, then re-measure blind.
+2. The tier check can be gamed by editing `verify/heldout-labels.json` (thresholds, labels, `patternChange`).
+3. The `/*!` banner exclusion skips authored CSS, including RTL stylesheets.
+4. Multi-line comments and JS template literals open the RTL gate.
 
 ## 3. Findings (all domains)
 
@@ -74,6 +80,12 @@ Overall = lowest scored domain: **5.0** (25 Merge readiness). Not at target. "Re
 | 11-02 | P1 | §8 rules table empty (FR-004) | taste.md §8 | write 40-60 rules with checks | T-004 | fixed in Phase 4 (58 rules, D-014) |
 | 24-04 | P2 | §8 grep patterns were fixture-tested only; real-code false-positive rate unknown | REVIEW-3 | committed corpus sweep over five pinned repos, real-code fixtures, before/after noise table | T-004 | partly fixed (D-016): estimates by one labeller, recall unmeasured, no blind pass; T-005 continues |
 | 24-06 | P1 | REVIEW-4: blind grep precision poor outside React/Tailwind; executor labels optimistic and totals-only; recall unmeasured; RTL gate false opens; R-022 vs §6.7; R-031/R-018 recall; sweep blind to .js/.scss and vendored builds; D-016 slots wording | REVIEW-4 | D-017 | T-004 | partly fixed in `92cd5e4`: tiers, held-out labels, seeds, sweep and gate fixes; held-out precision is still poor for most candidate rules (by design they are not findings); re-review pending |
+| 24-07 | P1 | REVIEW-5: R-001 is `grep-finding` but 31% FP on new blind sources (JS-wired `href="#"`, spec files) | REVIEW-5 §1, §4 | demote to candidate or add a written JS-control exemption; re-measure blind | T-005 or fix task | open |
+| 7-02 | P1 | REVIEW-5: tier check gameable by editing `verify/heldout-labels.json` | REVIEW-5 §4 (M1–M3) | hard-code the bar; require a named, labelled added alternative; store label provenance | fix task | open |
+| 7-03 | P2 | REVIEW-5: `/*!` banner exclusion hides authored and RTL CSS | REVIEW-5 §5 | skip only with a minified/bundled signal or a vendor allow-list; never skip `*-rtl.css` unchecked | fix task | open |
+| 4-02 | P2 | REVIEW-5: multi-line comments and template literals open the RTL gate | REVIEW-5 §6 | track comment and string state across lines; add fixtures | fix task | open |
+| 7-04 | P3 | `corpus-sweep.mjs --fetch` leaves a failed clone in place and later runs skip it; the sweep then exits 0 with that repo at 0 files | local run on `523630e`: first Bulma fetch failed (TLS), three retries reported `FAIL heldout jgthms/bulma @ HEAD`, held-out sweep exit 0 with `bulma 0 files` | refetch when the directory has no commit; fail the sweep when a pinned repo has 0 files | fix task | open |
+| 25-02 | P2 | Stacked merges of #2–#4 landed on their base branches, not `main`; phases 2–4 reached `main` only through PR #5 | `gh pr list`: #2 base `taste/phase-1-scaffold`, #3 base `taste/phase-2-landing-page`, #4 base `taste/phase-3-impeccable`; PR #5 merged 18:44 CET | retarget stacked PRs to `main` before merging, or land the stack in one PR | – | fixed by PR #5 |
 | 24-05 | P1 | REVIEW-3: noisy R-026, R-029, R-002, R-015, R-028, R-018, R-024, R-004; misses (Tailwind v4, tracking-tighter, video, visual eyebrow); severity vs ban inconsistent; overlaps; R-033 method | REVIEW-3 | D-016 | T-004 | fixed in `55f9a3c`; re-review pending |
 | 24-03 | P1 | REVIEW-2: false copyright claim; short near-copies outside the gate; §2.3/§4.3/§9.3 mirrors; §11 overstated; "fifty years"; vague RTL; figma-designer wording; T-004 size line; fastembed unpinned | REVIEW-2 §6 | fix all | T-003 | fixed in `89f8257` (D-015); re-verification pending |
 | 24-01 | P2 | Verbatim and lexical gates miss heavy paraphrase | planted fixture: 6/16 pass both tiers | Phase 5: second-agent read of the flagged list and the whole file | T-005 | open (narrowed by D-012) |
