@@ -30,14 +30,15 @@ Status: draft · Last drift check: 2026-12-10, unverifiable (script missing); ma
     - **S1.C3** Context and modes — `taste.md` §3–§4
     - **S1.C4** Playbooks — `taste.md` §5–§7
     - **S1.C5** Checks and verification — `taste.md` §8–§10
-    - **S1.C6** Credits and changelog — `taste.md` §11 and Credits
+    - **S1.C6** Credits and license notices — `taste.md` §11 (changelog in `CHANGELOG.md`)
   - **S2** Checks (scripts and CI) — `scripts/`, `.github/workflows/`
     - **S2.C1** Size check — `scripts/check-size.mjs`
     - **S2.C2** Outline and credits check — `scripts/check-outline.mjs`
     - **S2.C3** CI workflow — `.github/workflows/checks.yml`
     - **S2.C4** Verbatim-overlap check and upstream fetch — `scripts/check-overlap.mjs`, `scripts/fetch-upstream.sh`
+    - **S2.C5** Close-paraphrase gate (D-012) — `scripts/check-paraphrase-gate.mjs`, `scripts/sentence-lcs.mjs`, `scripts/paraphrase-embed.py`, `verify/ratchet.json`, `verify/fact-lines.json`, `verify/planted-paraphrases.json`
   - **S3** Licensing and attribution — `LICENSE`, `CREDITS.md`, `licenses/`
-  - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `tasks/`, `changes/`, `docs/`, `verify/`
+  - **S4** Loop docs and README — `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`, `README.md`, `CHANGELOG.md`, `tasks/`, `changes/`, `docs/`
 
 ### 1.2 Tree
 
@@ -49,7 +50,7 @@ SYS taste
 │   ├── S1.C3 Context and modes     §3–§4
 │   ├── S1.C4 Playbooks             §5–§7
 │   ├── S1.C5 Checks and verification §8–§10
-│   └── S1.C6 Credits and changelog §11, Credits
+│   └── S1.C6 Credits and license notices §11
 ├── S2 Checks
 │   ├── S2.C1 Size check
 │   ├── S2.C2 Outline and credits check
@@ -127,7 +128,7 @@ SYS taste
 | Status | planned (Phases 3–4); table format fixed |
 | Acceptance criteria | 40–60 rules, each with ID, severity, method, fix; section ≤ 10 KB |
 
-### S1.C6 Credits and changelog (§11, Credits)
+### S1.C6 Credits and license notices (§11)
 | Field | Value |
 |---|---|
 | Purpose | Provenance and attribution inside the single file |

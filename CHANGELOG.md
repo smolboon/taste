@@ -1,0 +1,12 @@
+# Changelog
+
+Moved out of `taste.md` §11 in the Phase 3 fix pass (D-013); `taste.md` carries no repo meta.
+
+| Date | Version | Change | Phase |
+|---|---|---|---|
+| 2026-12-10 | v0.0 | Skeleton: section outline, rules-table format, credits | 1 |
+| 2026-12-10 | v0.0 | Owner decisions recorded: brief decides, no Figma/iOS/Android appendices, MIT, rule IDs renamed `R-nnn` | 1 |
+| 2026-12-10 | v0.1-draft | Phase 2: §3, §5, §6 distilled from ai-design-skills `landing-page-design` | 2 |
+| 2026-12-10 | v0.2-draft | Phase 3: §1, §2, §4, §7, §9, §10 from impeccable; §6.1, §6.5, §6.7 reconciled | 3 |
+| 2026-12-10 | v0.3-draft | Phase 3 fix pass after independent review: no size cap (D-011); sections 2-10 restructured and rewritten; review contradictions fixed; dropped ideas restored (craft floor in §2.3, direction contract, composition tests, scoring anchors, personas, refine depth); repo meta out, license notices in (§11, D-013); sentence-level paraphrase gate with ratchet and planted fixture (D-012) | 3 |
+| 2026-12-10 | v0.3.1-draft | Phase 3 re-review fixes (D-015): copyright line restored, short near-copies rewritten and gated by a count ratchet, §2.3/§4.3/§9.3 regrouped, §11 wording softened, §4.2 and §7 accuracy, figma-designer wording, fastembed pinned | 3 |

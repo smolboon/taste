@@ -1,0 +1,19 @@
+{
+  "fixture": {
+    "minCaught": 5,
+    "maxFalsePositives": 0
+  },
+  "tierA": {
+    "max": 0,
+    "units": []
+  },
+  "shortA": {
+    "max": 4,
+    "units": [
+      "large text, controls, icons and focus rings need 3:1.",
+      "Prices, guarantees, statistics, customer counts, quotes, logos",
+      "page title, meta description, og:image and the other share tags",
+      "Bands: 18 or more excellent, 14 good, 10 acceptable, 6 poor, below that critical."
+    ]
+  }
+}
