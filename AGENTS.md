@@ -19,7 +19,7 @@ Every agent working in this repo follows these rules. Owner hard rules (§1.0) o
 | Profile | cli (ASSUMPTION: a docs/markdown project with Node check scripts; none of the four profiles fits exactly): `web`, `native-desktop`, `cli` or `ml-service` (§2.1) |
 | Docs | `PRD.md`, `PROJECT-MAP.md` (constituents and dependencies), `ARCHITECTURE-TDD.md`, `TASKS.md` + `tasks/`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md` (map) |
 | Loop settings (gates, merger, channels, usage cap, delivery mode, verifier, freeze) | `PROGRAM.md` §0 |
-| Gate command (the local gate, §6.3) | node scripts/check-size.mjs && node scripts/check-size.mjs --self-test && node scripts/check-outline.mjs |
+| Gate command (the local gate, §6.3) | node scripts/check-size.mjs && node scripts/check-outline.mjs && node scripts/check-outline.mjs --self-test && node scripts/check-rules.mjs --require-rg && node scripts/check-rules.mjs --self-test && node scripts/check-overlap.mjs --self-test && scripts/fetch-upstream.sh && node scripts/check-overlap.mjs && node scripts/check-paraphrase-gate.mjs --self-test && node scripts/check-paraphrase-gate.mjs --negative-control && node scripts/check-paraphrase-gate.mjs |
 | Preview / production | n/a / GitHub release tag (Phase 5) |
 | Required env vars (names only) | none |
 | Open PR(s) | Phase 1 draft PR (see AUDIT-LOG.md) |
@@ -87,6 +87,11 @@ Run the gate command locally before pushing; CI runs the same set.
 node scripts/check-size.mjs               # reports taste.md bytes (no cap)
 node scripts/check-size.mjs --self-test   # proves the report never fails on size
 node scripts/check-outline.mjs            # sections, credits, rule-ID format; --self-test has negative controls
+node scripts/check-rules.mjs              # §8: sequential R-ids, 40-60 rules, methods fit their checks, severity matches verify/rule-meta.json, grep patterns vs verify/rule-fixtures.json (JS and ripgrep); grep-finding tiers backed by verify/heldout-labels.json, end-to-end scope cases in verify/scope-fixtures.json; --require-rg, --self-test (31 mutations)
+node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo; sets 'tuning' and 'heldout' in verify/corpus.json (clones into .corpus/, gitignored). Never tune patterns on the held-out set (D-017)
+node scripts/rule-quality.mjs             # report only: precision (tuning labels, held-out REVIEW-4 labels) and seed recall per grep rule
+node scripts/check-overlap.mjs --self-test  # planted copies must be rejected
+scripts/fetch-upstream.sh && node scripts/check-overlap.mjs   # no shared 8-word run with either pinned upstream
 # Verification scripts: inventory in TASKS.md §6.1
 ```
 

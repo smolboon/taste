@@ -1,0 +1,287 @@
+{
+ "R-001": {
+  "impact": "difficulty",
+  "why": "a control that goes nowhere stops the task it promised",
+  "slug": "dead"
+ },
+ "R-002": {
+  "impact": "wcag-aa",
+  "why": "fails WCAG 2.4.7 for keyboard users",
+  "slug": "focus"
+ },
+ "R-003": {
+  "impact": "difficulty",
+  "why": "a raw slot in a price or claim misleads or blocks the reader",
+  "slug": "slots"
+ },
+ "R-004": {
+  "impact": "difficulty",
+  "why": "motion can make vestibular users ill",
+  "slug": "reduced"
+ },
+ "R-005": {
+  "impact": "difficulty",
+  "why": "unexpected sound or endless motion can block reading and breaks WCAG 2.2.2",
+  "slug": "sound"
+ },
+ "R-006": {
+  "impact": "workaround",
+  "why": "irritating and blocking until dismissed, but the person can continue",
+  "slug": "alert"
+ },
+ "R-007": {
+  "impact": "workaround",
+  "why": "unclear confirmation, recoverable",
+  "slug": "ok"
+ },
+ "R-008": {
+  "impact": "workaround",
+  "why": "vague labels slow people down",
+  "slug": "btn"
+ },
+ "R-009": {
+  "impact": "workaround",
+  "why": "visitors can still use the page, but it reads as unfinished",
+  "slug": "filler"
+ },
+ "R-010": {
+  "impact": "workaround",
+  "why": "copy that says nothing; the page still works",
+  "slug": "hype"
+ },
+ "R-011": {
+  "impact": "workaround",
+  "why": "jank on low-end devices",
+  "slug": "layoutanim"
+ },
+ "R-012": {
+  "impact": "workaround",
+  "why": "jank, not a blocked task",
+  "slug": "scroll"
+ },
+ "R-013": {
+  "impact": "workaround",
+  "why": "identity and tone, not use",
+  "slug": "face"
+ },
+ "R-014": {
+  "impact": "workaround",
+  "why": "oversize type can break layouts, recoverable",
+  "slug": "ceiling"
+ },
+ "R-015": {
+  "impact": "workaround",
+  "why": "inconsistent type, readable",
+  "slug": "offscale"
+ },
+ "R-016": {
+  "impact": "workaround",
+  "why": "heavy look, readable",
+  "slug": "weights"
+ },
+ "R-017": {
+  "impact": "workaround",
+  "why": "inconsistent glyphs, still understood",
+  "slug": "icons"
+ },
+ "R-018": {
+  "impact": "workaround",
+  "why": "mirrored layouts look wrong but work",
+  "slug": "rtl"
+ },
+ "R-019": {
+  "impact": "workaround",
+  "why": "weakens legibility of headlines",
+  "slug": "gradtext"
+ },
+ "R-020": {
+  "impact": "cosmetic",
+  "why": "tone of voice only; the message is still understood",
+  "slug": "shout"
+ },
+ "R-021": {
+  "impact": "cosmetic",
+  "why": "motion feel only; nothing blocks or confuses",
+  "slug": "easing"
+ },
+ "R-022": {
+  "impact": "cosmetic",
+  "why": "motion feel only; the control still works",
+  "slug": "hover"
+ },
+ "R-023": {
+  "impact": "cosmetic",
+  "why": "a style habit; the text stays readable",
+  "slug": "italic"
+ },
+ "R-024": {
+  "impact": "cosmetic",
+  "why": "tight display type is still readable at the limit",
+  "slug": "tracking"
+ },
+ "R-025": {
+  "impact": "cosmetic",
+  "why": "spacing drift",
+  "slug": "spacing"
+ },
+ "R-026": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "stripe"
+ },
+ "R-027": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "glass"
+ },
+ "R-028": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "gradfill"
+ },
+ "R-029": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "shadow"
+ },
+ "R-030": {
+  "impact": "cosmetic",
+  "why": "decoration",
+  "slug": "numbers"
+ },
+ "R-031": {
+  "impact": "cosmetic",
+  "why": "a decorative label with no effect on use",
+  "slug": "eyebrow"
+ },
+ "R-032": {
+  "impact": "difficulty",
+  "why": "targets under the minimum are hard to hit",
+  "slug": "touch"
+ },
+ "R-033": {
+  "impact": "wcag-aa",
+  "why": "fails WCAG 1.4.3 and 1.4.11",
+  "slug": "contrast"
+ },
+ "R-034": {
+  "impact": "difficulty",
+  "why": "slow pages lose people",
+  "slug": "slow"
+ },
+ "R-035": {
+  "impact": "difficulty",
+  "why": "an unusable phone layout blocks most visitors",
+  "slug": "phone"
+ },
+ "R-036": {
+  "impact": "difficulty",
+  "why": "competing primary actions stall the decision",
+  "slug": "oneprimary"
+ },
+ "R-037": {
+  "impact": "workaround",
+  "why": "hard-to-read lines, readable",
+  "slug": "measure"
+ },
+ "R-038": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "radii"
+ },
+ "R-039": {
+  "impact": "blocks",
+  "why": "the page's main job fails",
+  "slug": "primary"
+ },
+ "R-040": {
+  "impact": "difficulty",
+  "why": "missing states leave people guessing",
+  "slug": "states"
+ },
+ "R-041": {
+  "impact": "wcag-aa",
+  "why": "fails WCAG 2.1.1 for keyboard users",
+  "slug": "keyboard"
+ },
+ "R-042": {
+  "impact": "difficulty",
+  "why": "false claims mislead and can create liability",
+  "slug": "claims"
+ },
+ "R-043": {
+  "impact": "difficulty",
+  "why": "content that never appears blocks reading",
+  "slug": "nojs"
+ },
+ "R-044": {
+  "impact": "wcag-aa",
+  "why": "fails WCAG 1.4.1",
+  "slug": "colouronly"
+ },
+ "R-045": {
+  "impact": "difficulty",
+  "why": "harmful imagery makes people write to support or leave",
+  "slug": "emblem"
+ },
+ "R-046": {
+  "impact": "workaround",
+  "why": "blank screens confuse, recoverable",
+  "slug": "empty"
+ },
+ "R-047": {
+  "impact": "workaround",
+  "why": "labels vanish while typing",
+  "slug": "placeholder"
+ },
+ "R-048": {
+  "impact": "workaround",
+  "why": "samples read as facts until replaced",
+  "slug": "sample"
+ },
+ "R-049": {
+  "impact": "workaround",
+  "why": "missing pieces are found later",
+  "slug": "ship"
+ },
+ "R-050": {
+  "impact": "workaround",
+  "why": "an unneeded interruption",
+  "slug": "modal"
+ },
+ "R-051": {
+  "impact": "workaround",
+  "why": "interchangeable pages weaken the offer",
+  "slug": "skeleton"
+ },
+ "R-052": {
+  "impact": "workaround",
+  "why": "interchangeable pages weaken the offer",
+  "slug": "anyproduct"
+ },
+ "R-053": {
+  "impact": "cosmetic",
+  "why": "repetition",
+  "slug": "reveal"
+ },
+ "R-054": {
+  "impact": "cosmetic",
+  "why": "a template style habit with no effect on use",
+  "slug": "mono"
+ },
+ "R-055": {
+  "impact": "cosmetic",
+  "why": "filler decoration",
+  "slug": "decor"
+ },
+ "R-056": {
+  "impact": "cosmetic",
+  "why": "a theme choice",
+  "slug": "theme"
+ },
+ "R-057": {
+  "impact": "cosmetic",
+  "why": "double borders",
+  "slug": "nested"
+ }
+}

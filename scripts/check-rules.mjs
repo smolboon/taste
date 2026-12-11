@@ -1,0 +1,239 @@
+#!/usr/bin/env node
+// §8 rules-table check. Zero dependencies (Node >= 18); uses ripgrep too when it is on PATH.
+//   node scripts/check-rules.mjs                check taste.md §8 against verify/rule-fixtures.json and verify/rule-meta.json
+//   node scripts/check-rules.mjs --require-rg   fail if ripgrep is missing (CI uses this)
+//   node scripts/check-rules.mjs --self-test    negative controls: each mutation below must make the check fail
+// Checks:
+//  - structure: 7 cells, IDs R-nnn unique and sequential from R-001, 40 to 60 rules, method grep/measure/judge, severity P0-P3,
+//    no dangling R-nnn reference, every rule listed exactly once in the §2.3 index, the two bans cited in §2.1 are the "No exceptions" rows;
+//  - method fits the check: a grep row's Check starts with its pattern as a code span; measure and judge rows do not, a measure row
+//    names a number or a measuring verb and never says to read files or source, a judge row never tells you to run rg;
+//  - severity and ban status agree with §9.6: verify/rule-meta.json gives each rule an impact class (blocks, difficulty, wcag-aa, workaround,
+//    cosmetic) with a reason; P0 = blocks, P1 = difficulty or wcag-aa, P2 = workaround, P3 = cosmetic; "No exceptions" rules are `[ban]`;
+//  - every grep pattern (and its clearing and gate patterns) is portable (no lookaround or backreference), compiles as a JS RegExp (flags iu)
+//    and as `rg -i`, and behaves on its fixtures: pos reported, neg not reported, clearPos cleared, clearNeg still reported, gatePos/gateNeg;
+//  - real-code fixtures (realNeg must not be reported, realPos must be) carry provenance "owner/repo@sha path:line" and never come
+//    from the held-out corpus;
+//  - gates ignore comment lines (a gate fixture that is a comment must not open it), and every \b in a gate is load-bearing:
+//    the self-test strips them and expects a gateNeg fixture to open the gate;
+//  - tiers (D-017): a `grep-finding` rule needs blind held-out labels in verify/heldout-labels.json with a sample of at least
+//    minSample hits and a false-positive share at most maxFpRate, labelled on the current pattern (or with a stated patternChange);
+//  - end to end: every case in verify/scope-fixtures.json (tiny projects) yields the stated number of reported hits through
+//    scanProject, the code the corpus sweep uses, so file-scope and project-scope clears and gates are exercised on whole projects.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { METHODS, SEV, isGrep, isComment, scanProject, section8, rows, patternOf, clearsOf, gateOf, compile } from "./rules-lib.mjs";
+
+const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const hasRg = spawnSync("rg", ["--version"]).status === 0;
+const IMPACT_SEV = { blocks: "P0", difficulty: "P1", "wcag-aa": "P1", workaround: "P2", cosmetic: "P3" };
+const PROVENANCE = /^[\w.-]+\/[\w.-]+@[0-9a-f]{7,40} \S.*:\d+$/;
+const readJson = (...p) => JSON.parse(readFileSync(join(root, ...p), "utf8"));
+const HELDOUT = readJson("verify", "heldout-labels.json");
+const SCOPE = readJson("verify", "scope-fixtures.json");
+const HELDOUT_REPOS = readJson("verify", "corpus.json").sets.heldout.map((r) => r.name);
+
+function rgHit(pattern, line) {
+  const r = spawnSync("rg", ["-i", "-q", "-e", pattern], { input: line + "\n" });
+  return r.status === 2 ? { error: r.stderr.toString().trim().split("\n").pop() } : { hit: r.status === 0 };
+}
+const portable = (p) => !/\(\?[=!<]|\\[1-9]/.test(p);
+
+export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDOUT, scope = SCOPE } = {}) {
+  const fails = [];
+  const rs = rows(taste);
+  if (!section8(taste)) return ["§8 section not found"];
+  const metaIds = new Set(Object.keys(meta));
+  rs.forEach((r, k) => {
+    const want = `R-${String(k + 1).padStart(3, "0")}`;
+    if (r.cells.length !== 7) fails.push(`${r.id}: ${r.cells.length} cells (want 7)`);
+    if (r.cells.some((c) => c === "")) fails.push(`${r.id}: empty cell`);
+    if (r.id !== want) fails.push(`${r.id}: out of sequence (expected ${want})`);
+    if (!METHODS.has(r.method)) fails.push(`${r.id}: method "${r.method}" not grep-finding/grep-candidate/measure/judge`);
+    if (!SEV.has(r.sev)) fails.push(`${r.id}: severity "${r.sev}" not P0-P3`);
+    // method fits the check
+    const startsWithPattern = patternOf(r.check) !== null;
+    if (isGrep(r.method) && !startsWithPattern) fails.push(`${r.id}: grep rule without a pattern code span at the start of Check`);
+    if (!isGrep(r.method) && startsWithPattern) fails.push(`${r.id}: ${r.method} rule whose Check starts with a search pattern (should be grep)`);
+    if (r.method === "measure") {
+      if (!/\d|measur|comput|count|ratio|compare|scrollWidth/i.test(r.look + " " + r.check)) fails.push(`${r.id}: measure rule names no number or measuring step`);
+      if (/\b(files?|source|stylesheets?|code)\b/i.test(r.check)) fails.push(`${r.id}: measure rule tells you to read code or files (that is grep or judge)`);
+    }
+    if (r.method === "judge" && /\brg\b|\bgrep\b/i.test(r.check)) fails.push(`${r.id}: judge rule tells you to run a search (make it grep)`);
+    // severity and ban status
+    const m = meta[r.id];
+    if (!m) fails.push(`${r.id}: no entry in rule-meta.json`);
+    else {
+      if (!(m.impact in IMPACT_SEV)) fails.push(`${r.id}: impact "${m.impact}" unknown`);
+      else if (IMPACT_SEV[m.impact] !== r.sev) fails.push(`${r.id}: severity ${r.sev} but impact "${m.impact}" means ${IMPACT_SEV[m.impact]} (§9.6)`);
+      if (!m.why || m.why.length < 10) fails.push(`${r.id}: meta needs a reason`);
+    }
+    if (r.never && !r.ban) fails.push(`${r.id}: "No exceptions" rule must be [ban]`);
+  });
+  for (const id of metaIds) if (!rs.some((r) => r.id === id)) fails.push(`rule-meta.json has ${id}, which is not a rule`);
+  const ids = rs.map((r) => r.id);
+  const dup = ids.filter((x, k) => ids.indexOf(x) !== k);
+  if (dup.length) fails.push(`duplicate IDs: ${[...new Set(dup)].join(", ")}`);
+  if (rs.length < 40 || rs.length > 60) fails.push(`${rs.length} rules (want 40 to 60)`);
+  const known = new Set(ids);
+  for (const ref of new Set(taste.match(/\bR-\d{3}\b/g) ?? [])) if (!known.has(ref)) fails.push(`dangling reference ${ref}`);
+  // §2.3 index lists every rule exactly once
+  const a = taste.search(/^### 2\.3 /m), b = taste.search(/^### 2\.4 /m);
+  if (a < 0 || b < 0) fails.push("§2.3 index not found");
+  else {
+    const idx = taste.slice(a, b).match(/\bR-\d{3}\b/g) ?? [];
+    for (const id of ids) { const n = idx.filter((x) => x === id).length; if (n !== 1) fails.push(`${id}: listed ${n} times in the §2.3 index (want 1)`); }
+  }
+  // §2.1 names the two unliftable bans
+  const m21 = taste.match(/^2\. \*\*Two bans that nothing lifts\.\*\*.*$/m);
+  const never = rs.filter((r) => r.never).map((r) => r.id).sort().join(",");
+  if (!m21) fails.push("§2.1 line on the two unliftable bans not found");
+  else { const cited = (m21[0].match(/R-\d{3}/g) ?? []).sort().join(","); if (cited !== never) fails.push(`§2.1 cites ${cited} but the "No exceptions" rules are ${never}`); }
+  // grep patterns and fixtures
+  const grepIds = new Set();
+  for (const r of rs.filter((x) => isGrep(x.method))) {
+    grepIds.add(r.id);
+    const p = patternOf(r.check);
+    if (!p) continue;
+    const clears = clearsOf(r.check), gate = gateOf(r.check);
+    const allPats = [p, ...clears.map((c) => c.pattern), ...(gate ? [gate] : [])];
+    if (allPats.some((x) => !portable(x))) { fails.push(`${r.id}: a pattern uses lookaround or backreference (not portable)`); continue; }
+    let re, cres, gre;
+    try { re = compile(p); cres = clears.map((c) => compile(c.pattern)); gre = gate ? compile(gate) : null; } catch (e) { fails.push(`${r.id}: pattern does not compile: ${e.message}`); continue; }
+    const fx = fixtures[r.id];
+    if (!fx || !fx.pos?.length || !fx.neg?.length) { fails.push(`${r.id}: needs at least one positive and one negative fixture`); continue; }
+    const lineClear = (line) => clears.some((c, i) => c.scope !== "project" && c.scope !== "file" && cres[i].test(line));
+    const anyClear = (line) => cres.some((c) => c.test(line));
+    const reported = (line) => re.test(line) && !lineClear(line);
+    const rgReported = (line) => { const h = rgHit(p, line); if (h.error) return { error: h.error }; if (!h.hit) return { hit: false };
+      for (const c of clears.filter((c) => c.scope === "line")) { const k = rgHit(c.pattern, line); if (k.error) return { error: k.error }; if (k.hit) return { hit: false }; } return { hit: true }; };
+    const need = (cond, msg) => { if (!cond) fails.push(`${r.id}: ${msg}`); };
+    for (const s of fx.pos) need(reported(s), `misses positive fixture ${JSON.stringify(s)}`);
+    for (const s of fx.neg) need(!reported(s), `reports negative fixture ${JSON.stringify(s)}`);
+    // tier evidence
+    if (r.method === "grep-finding") {
+      const h = heldout.rules?.[r.id];
+      if (!h) need(false, "grep-finding without held-out labels (verify/heldout-labels.json)");
+      else {
+        need(h.sample >= heldout.minSample, `grep-finding on a held-out sample of ${h.sample} (need >= ${heldout.minSample})`);
+        need(h.sample > 0 && h.fp / h.sample <= heldout.maxFpRate, `grep-finding with held-out false positives ${h.fp}/${h.sample} (> ${heldout.maxFpRate})`);
+        need(h.pattern === p || (h.patternChange ?? "").length > 40, "grep-finding whose pattern changed since its held-out labels, with no stated patternChange");
+      }
+    }
+    for (const e of [...(fx.realNeg ?? []), ...(fx.realPos ?? [])]) need(!HELDOUT_REPOS.some((n) => (e.from ?? "").startsWith(n + "@")), `real-code fixture taken from the held-out corpus ${JSON.stringify(e.from)}`);
+    for (const e of fx.realNeg ?? []) { need(PROVENANCE.test(e.from ?? ""), `realNeg needs provenance owner/repo@sha path:line, got ${JSON.stringify(e.from)}`); need(!reported(e.line), `reports real-code negative ${JSON.stringify(e.line.slice(0, 80))}`); }
+    for (const e of fx.realPos ?? []) { need(PROVENANCE.test(e.from ?? ""), `realPos needs provenance owner/repo@sha path:line, got ${JSON.stringify(e.from)}`); need(reported(e.line), `misses real-code positive ${JSON.stringify(e.line.slice(0, 80))}`); }
+    if (clears.length) {
+      need(fx.clearPos?.length && fx.clearNeg?.length, "a clearing clause needs clearPos and clearNeg fixtures");
+      for (const s of fx.clearPos ?? []) need(anyClear(s), `clearPos line not matched by a clearing pattern ${JSON.stringify(s)}`);
+      if (clears.some((c) => c.scope === "line")) need((fx.clearPos ?? []).some((s) => re.test(s) && !reported(s)), "no clearPos line shows a hit being cleared (it must match the pattern and a line-scope clearing pattern)");
+      for (const s of fx.clearNeg ?? []) need(re.test(s) && !anyClear(s) && reported(s), `clearNeg line should match the pattern, escape the clearing patterns and be reported ${JSON.stringify(s)}`);
+    } else need(!fx.clearPos && !fx.clearNeg, "clearPos/clearNeg given but the Check has no clearing clause");
+    if (gate) {
+      need(fx.gatePos?.length && fx.gateNeg?.length, "a gate needs gatePos and gateNeg fixtures");
+      const opens = (s) => !isComment(s) && gre.test(s);
+      for (const s of fx.gatePos ?? []) need(opens(s), `gatePos does not open the gate ${JSON.stringify(s)}`);
+      for (const s of fx.gateNeg ?? []) need(!opens(s), `gateNeg opens the gate ${JSON.stringify(s)}`);
+    } else need(!fx.gatePos && !fx.gateNeg, "gatePos/gateNeg given but the Check has no gate");
+    if (useRg) {
+      const bad = (x) => x.error && fails.push(`${r.id}: rg rejects a pattern: ${x.error}`);
+      for (const s of [...fx.pos, ...(fx.realPos ?? []).map((e) => e.line)]) { const x = rgReported(s); if (bad(x)) break; need(x.hit, `rg misses positive ${JSON.stringify(s.slice(0, 80))}`); }
+      for (const s of [...fx.neg, ...(fx.realNeg ?? []).map((e) => e.line)]) { const x = rgReported(s); if (bad(x)) break; need(!x.hit, `rg reports negative ${JSON.stringify(s.slice(0, 80))}`); }
+      for (const c of clears) for (const s of fx.clearPos ?? []) { const x = rgHit(c.pattern, s); if (x.error) { bad(x); break; } }
+      if (gate) for (const s of fx.gateNeg ?? []) { if (isComment(s)) continue; const x = rgHit(gate, s); if (x.error) { bad(x); break; } need(!x.hit, `rg: gate opens on ${JSON.stringify(s)}`); }
+      if (gate) for (const s of fx.gatePos ?? []) { const x = rgHit(gate, s); if (x.error) { bad(x); break; } need(x.hit, `rg: gate misses ${JSON.stringify(s)}`); }
+    }
+  }
+  for (const id of Object.keys(fixtures)) if (!grepIds.has(id)) fails.push(`fixture for ${id}, which is not a grep rule`);
+  // end-to-end scope cases
+  const byId = Object.fromEntries(rs.map((r) => [r.id, r]));
+  for (const c of scope.cases ?? []) {
+    const r = byId[c.rule];
+    if (!r || !isGrep(r.method)) { fails.push(`scope case "${c.name}": ${c.rule} is not a grep rule`); continue; }
+    let got;
+    try { got = scanProject([r], Object.entries(c.files).map(([f, t]) => ({ f, lines: t.split("\n") }))).filter((h) => !h.cleared).length; } catch (e) { fails.push(`scope case "${c.name}": ${e.message}`); continue; }
+    if (got !== c.reported) fails.push(`${c.rule}: scope case "${c.name}" reported ${got} (want ${c.reported})`);
+  }
+  for (const r of rs.filter((x) => isGrep(x.method) && (clearsOf(x.check).some((c) => c.scope !== "line") || gateOf(x.check)))) {
+    const cs = (scope.cases ?? []).filter((c) => c.rule === r.id);
+    if (!cs.some((c) => c.reported > 0) || !cs.some((c) => c.reported === 0)) fails.push(`${r.id}: file/project clear or gate needs end-to-end scope cases that report and that clear`);
+  }
+  return fails;
+}
+
+function summary(taste) {
+  const rs = rows(taste); const c = (k, v) => rs.filter((r) => r[k] === v).length;
+  return `${rs.length} rules · grep-finding ${c("method", "grep-finding")}, grep-candidate ${c("method", "grep-candidate")}, measure ${c("method", "measure")}, judge ${c("method", "judge")} · P0 ${c("sev", "P0")}, P1 ${c("sev", "P1")}, P2 ${c("sev", "P2")}, P3 ${c("sev", "P3")} · bans ${rs.filter((r) => r.ban).length}`;
+}
+
+function selfTest(taste, fixtures, meta) {
+  const rs = rows(taste);
+  const g = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "line"));
+  const gGate = rs.find((r) => isGrep(r.method) && gateOf(r.check));
+  const gFile = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "file"));
+  const gProj = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "project"));
+  const cand = rs.find((r) => r.method === "grep-candidate" && !HELDOUT.rules?.[r.id]?.sample);
+  const finding = rs.find((r) => r.method === "grep-finding");
+  const m = rs.find((r) => r.method === "measure"), j = rs.find((r) => r.method === "judge");
+  const swapId = (t, from, to) => t.replace(`| ${from} |`, `| ${to} |`);
+  const rep = (t, from, to) => t.replace(from, to);
+  const fxWith = (id, patch) => ({ ...fixtures, [id]: { ...fixtures[id], ...patch } });
+  const metaWith = (id, patch) => ({ ...meta, [id]: { ...meta[id], ...patch } });
+  const ban = rs.find((r) => r.never);
+  const sevOf = (r) => { const to = r.sev === "P2" ? "P3" : "P2"; return rep(taste, r.line, r.line.replace(` | ${r.sev} | `, ` | ${to} | `)); };
+  const mutations = {
+    "duplicate ID": [swapId(taste, "R-002", "R-001"), fixtures, meta],
+    "gap in sequence": [swapId(taste, rs.at(-1).id, "R-099"), fixtures, meta],
+    "unknown method": [rep(taste, rs[0].line, rs[0].line.replace(`\`${rs[0].method}\``, "`eyeball`")), fixtures, meta],
+    "bad severity": [rep(taste, rs[0].line, rs[0].line.replace(` ${rs[0].sev} `, " P7 ")), fixtures, meta],
+    "pattern that does not compile": [rep(taste, g.line, g.line.replace(g.check, "`(unclosed` then look")), fixtures, meta],
+    "pattern with lookahead": [rep(taste, g.line, g.line.replace(g.check, "`foo(?=bar)`")), fixtures, meta],
+    "pattern misses its positive fixture": [rep(taste, g.line, g.line.replace(g.check, "`zzqqxx-never`")), fixtures, meta],
+    "grep rule with no fixture": [taste, Object.fromEntries(Object.entries(fixtures).filter(([k]) => k !== g.id)), meta],
+    "negative fixture matched": [taste, fxWith(g.id, { neg: [...fixtures[g.id].neg, fixtures[g.id].pos[0]] }), meta],
+    "dangling R-id reference": [taste + "\nSee R-999.\n", fixtures, meta],
+    "too few rules": [taste.replace(/^\| R-0[2-9]\d .*$/gm, ""), fixtures, meta],
+    "severity disagrees with impact": [sevOf(rs.find((r) => r.sev === "P2")), fixtures, meta],
+    "impact class changed under a fixed severity": [taste, fixtures, metaWith(j.id, { impact: j.sev === "P3" ? "blocks" : "cosmetic" })],
+    "rule missing from rule-meta": [taste, fixtures, Object.fromEntries(Object.entries(meta).filter(([k]) => k !== j.id))],
+    "no-exceptions rule that is not a ban": [rep(taste, ban.line, ban.line.replace("`[ban]` ", "")), fixtures, meta],
+    "grep rule whose Check is not a pattern": [rep(taste, g.line, g.line.replace(g.check, "Open the stylesheet and read it")), fixtures, meta],
+    "judge rule that starts with a pattern": [rep(taste, j.line, j.line.replace(j.check, "`foo|bar` then look")), fixtures, meta],
+    "measure rule that reads files": [rep(taste, m.line, m.line.replace(m.check, "Read each file for the value and measure it")), fixtures, meta],
+    "clearing pattern clears a true positive": [taste, fxWith(g.id, { clearNeg: [...fixtures[g.id].clearNeg, fixtures[g.id].clearPos[0]] }), meta],
+    "gate that matches its negative": [taste, fxWith(gGate.id, { gateNeg: [...fixtures[gGate.id].gateNeg, fixtures[gGate.id].gatePos[0]] }), meta],
+    "real-code fixture without provenance": [taste, fxWith(g.id, { realNeg: [{ line: fixtures[g.id].neg[0], from: "somewhere" }] }), meta],
+    "real-code negative that is reported": [taste, fxWith(g.id, { realNeg: [{ line: fixtures[g.id].pos[0], from: "a/b@abcdef1 x.tsx:1" }] }), meta],
+    "gate with its \\b boundaries removed": [rep(taste, gGate.line, gGate.line.replace(gGate.check, gGate.check.replaceAll("\\b", ""))), fixtures, meta],
+    "a doc comment expected to open a gate": [taste, fxWith(gGate.id, { gatePos: [...fixtures[gGate.id].gatePos, "/// " + fixtures[gGate.id].gatePos[0]] }), meta],
+    "candidate promoted to finding without held-out labels": [rep(taste, cand.line, cand.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta],
+    "finding whose held-out false-positive share is above the bar": [taste, fixtures, meta, { heldout: { ...HELDOUT, rules: { ...HELDOUT.rules, [finding.id]: { ...HELDOUT.rules[finding.id], fp: HELDOUT.rules[finding.id].sample } } } }],
+    "finding labelled on a different pattern": [taste, fixtures, meta, { heldout: { ...HELDOUT, rules: { ...HELDOUT.rules, [finding.id]: { ...HELDOUT.rules[finding.id], pattern: "x", patternChange: undefined } } } }],
+    "real-code fixture from the held-out corpus": [taste, fxWith(g.id, { realNeg: [{ line: fixtures[g.id].neg[0], from: `${HELDOUT_REPOS[0]}@abcdef1 x.vue:1` }] }), meta],
+    "file-scope clear treated as line scope (end to end)": [rep(taste, gFile.line, gFile.line.replace("cleared in the same file by", "cleared on the same line by")), fixtures, meta],
+    "project-scope clear treated as file scope (end to end)": [rep(taste, gProj.line, gProj.line.replace("cleared anywhere in the project by", "cleared in the same file by")), fixtures, meta],
+    "rule missing from the §2.3 index": [rep(taste, new RegExp(`\\b${rs[3].id}, ?`).exec(taste)?.[0] ?? "zz", ""), fixtures, meta],
+  };
+  let ok = evaluate(taste, fixtures, meta).length === 0;
+  console.log(`self-test baseline: ${ok ? "passes (ok)" : "FAILS (unexpected)"}`);
+  for (const [name, [t, f, mt, extra]] of Object.entries(mutations)) {
+    const bad = evaluate(t, f, mt, { useRg: false, ...(extra ?? {}) }).length > 0; ok &&= bad;
+    console.log(`self-test mutation "${name}": ${bad ? "rejected (ok)" : "ACCEPTED (wrong)"}`);
+  }
+  console.log(`${Object.keys(mutations).length} mutations`);
+  return ok ? 0 : 1;
+}
+
+const taste = readFileSync(join(root, "taste.md"), "utf8");
+const fixtures = JSON.parse(readFileSync(join(root, "verify", "rule-fixtures.json"), "utf8"));
+const meta = JSON.parse(readFileSync(join(root, "verify", "rule-meta.json"), "utf8"));
+if (process.argv.includes("--self-test")) process.exit(selfTest(taste, fixtures, meta));
+if (process.argv.includes("--require-rg") && !hasRg) { console.log("FAIL: --require-rg given but ripgrep is not on PATH"); process.exit(1); }
+const fails = evaluate(taste, fixtures, meta);
+console.log(summary(taste));
+console.log(`patterns checked with: JS RegExp (iu)${hasRg ? " and ripgrep -i" : "; ripgrep not installed, skipped"}`);
+fails.forEach((f) => console.log(`  FAIL ${f}`));
+console.log(fails.length ? `FAIL: ${fails.length} problem(s) in §8` : "PASS: §8 IDs sequential, methods fit their checks, severity matches impact, grep tiers backed by held-out labels, every grep pattern works on its fixtures and scope cases");
+process.exit(fails.length ? 1 : 0);

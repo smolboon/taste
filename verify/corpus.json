@@ -1,0 +1,132 @@
+{
+ "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the \u00a78 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017).",
+ "extensions": [
+  "tsx",
+  "jsx",
+  "ts",
+  "js",
+  "mjs",
+  "cjs",
+  "html",
+  "astro",
+  "vue",
+  "svelte",
+  "css",
+  "scss",
+  "sass"
+ ],
+ "skipDirs": [
+  "node_modules",
+  "dist",
+  "build",
+  ".next",
+  ".nuxt",
+  ".output",
+  ".git",
+  "public",
+  "vendor",
+  "coverage"
+ ],
+ "generated": "files named *.min.*, *.map or bootstrap*.css|js, and files whose first 400 characters carry a /*! build banner, are skipped as vendored or generated (scripts/rules-lib.mjs isGenerated)",
+ "sets": {
+  "tuning": [
+   {
+    "name": "shadcn-ui/taxonomy",
+    "url": "https://github.com/shadcn-ui/taxonomy",
+    "commit": "298a8857c7128a0d121e7f699dfd729f23b3966d",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "tailwindlabs/tailwindcss.com",
+    "url": "https://github.com/tailwindlabs/tailwindcss.com",
+    "commit": "7f92c2213315c195dae583d68752da4042da3ade",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "cruip/open-react-template",
+    "url": "https://github.com/cruip/open-react-template",
+    "commit": "9da36763df216be7840f3c063edcdcaf7862401e",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "ixartz/Astro-boilerplate",
+    "url": "https://github.com/ixartz/Astro-boilerplate",
+    "commit": "59205bc6cf56fd984c7ad1cb9f3e8ed86e0b3884",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "withastro/astro",
+    "url": "https://github.com/withastro/astro",
+    "commit": "9a70050340f4190e355a1cc86fe86f4c1e34d963",
+    "paths": [
+     "examples"
+    ],
+    "exclude": []
+   }
+  ],
+  "heldout": [
+   {
+    "name": "nuxt/ui",
+    "url": "https://github.com/nuxt/ui",
+    "commit": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "hperrin/svelte-material-ui",
+    "url": "https://github.com/hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "jgthms/bulma",
+    "url": "https://github.com/jgthms/bulma",
+    "commit": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+    "paths": [
+     "."
+    ],
+    "exclude": [
+     "css/",
+     "docs/assets/css/"
+    ],
+    "excludeWhy": "generated Bulma builds (REVIEW-4 \u00a70)"
+   },
+   {
+    "name": "fadyehabamer/RTL-simple-CV",
+    "url": "https://github.com/fadyehabamer/RTL-simple-CV",
+    "commit": "dab6bf42b735968444b9304cf231205c99a6d302",
+    "paths": [
+     "."
+    ],
+    "exclude": [],
+    "excludeWhy": "vendored Bootstrap builds are caught by the generated-file rule"
+   },
+   {
+    "name": "AliOsm/alirator",
+    "url": "https://github.com/AliOsm/alirator",
+    "commit": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   }
+  ]
+ }
+}

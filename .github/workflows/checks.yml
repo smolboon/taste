@@ -21,3 +21,58 @@ jobs:
         run: node scripts/check-outline.mjs
       - name: Outline-check negative controls
         run: node scripts/check-outline.mjs --self-test
+      - name: Install ripgrep (rule patterns are checked with it too)
+        run: command -v rg || (sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep)
+      - name: Section 8 rules (IDs, tiers backed by held-out labels, patterns vs fixtures in JS and ripgrep, end-to-end scope cases)
+        run: node scripts/check-rules.mjs --require-rg
+      - name: Rules-check negative controls
+        run: node scripts/check-rules.mjs --self-test
+      - name: Overlap-check negative controls
+        run: node scripts/check-overlap.mjs --self-test
+      - name: Fetch pinned upstream sources (read-only, not committed)
+        run: scripts/fetch-upstream.sh
+      - name: No shared 8-word run with either upstream
+        run: node scripts/check-overlap.mjs
+      - name: Paraphrase gate self-test (planted fixture, Tier A must catch >= 5/16 with 0/14 false positives)
+        run: node scripts/check-paraphrase-gate.mjs --self-test
+      - name: Paraphrase gate negative control (planted paraphrases in a copy of taste.md must fail the gate)
+        run: node scripts/check-paraphrase-gate.mjs --negative-control
+      - name: Paraphrase gate (Tier A sentence LCS, ratchet verify/ratchet.json, section structure)
+        run: node scripts/check-paraphrase-gate.mjs --top 20
+  paraphrase-embedding-report:
+    # Tier B: MiniLM embedding similarity. Report only (needs a model download), never blocks.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch pinned upstream sources (read-only, not committed)
+        run: scripts/fetch-upstream.sh
+      - name: Install fastembed
+        run: pip install fastembed==0.9.1 numpy==2.5.5  # pinned to the versions the local Tier B numbers were measured with
+      - name: Tier B planted-fixture rate
+        run: python3 scripts/paraphrase-embed.py --self-test
+      - name: Tier B report (top 20, cosine >= 0.70)
+        run: python3 scripts/paraphrase-embed.py --top 20 | tee -a "$GITHUB_STEP_SUMMARY"
+  corpus-sweep:
+    # Sweeps the §8 grep rules over 5 pinned open-source frontends and prints hits per rule per repo. Report only, never blocks.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fetch the pinned tuning and held-out corpora (shallow, read-only, not committed)
+        run: node scripts/corpus-sweep.mjs --fetch --set all
+      - name: Hits per rule per repo, tuning set
+        run: node scripts/corpus-sweep.mjs --set tuning --md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Hits per rule per repo, held-out set
+        run: node scripts/corpus-sweep.mjs --set heldout --md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Precision and recall per rule (labels and seeds in verify/)
+        run: node scripts/rule-quality.mjs --md | tee -a "$GITHUB_STEP_SUMMARY"

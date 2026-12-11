@@ -125,3 +125,110 @@ Correction to 2026-12-10 (day 0): overall was reported as 4.0 (25 Merge readines
 - Local (box, load average ~2): `node scripts/check-size.mjs` → 0 (6,699 B); `--self-test` → 0; `node scripts/check-outline.mjs` → 0; `--self-test` → 0 (baseline plus 6 rejected mutations).
 - Measured on: box, Linux x86_64, Node v24.22.1.
 - ASSUMPTIONS: profile cli; gates 07:00 and 21:30; usage cap 70%. Unknowns: independent verifier identity.
+
+## 2026-12-10 (Phase 2: landing-page-design distilled)
+
+Audit run: Phase 2 branch `taste/phase-2-landing-page` · Auditor: Taste executor (builder) · Verifier: none
+Domains changed: 11 (3.0 to 4.0), 12 (4.0 to 5.0) · Overall (lowest scored): 4.0 (11 Capabilities) · Unscored: 9 · n/a proposed: 1 · At target: 0/15
+
+### Proof of work: T-002
+- Content commit `8c920ce`; merged Phase 1 re-score (`fb8260f`) by merge commit (no force-push).
+- Local (box): `node scripts/check-size.mjs` → 0 (21,980 B, cap 25,000); `node scripts/check-outline.mjs` → 0 (self-test 7/7); `node scripts/check-overlap.mjs --self-test` → 0 (5/5); `bash scripts/fetch-upstream.sh` → pinned SHAs 456d9e0, bd7958f; `node scripts/check-overlap.mjs` → 0: ai-design-skills longest shared run 7 words, impeccable 6, runs ≥ 8: 0.
+- Negative control: a real upstream line inserted before §7 of a scratch copy → "OVERLAP 18 words", exit 1.
+- GitHub Actions run: recorded in the PR body once the checks finish (not claimed here).
+- History: the first overlap run on my draft found 21 shared runs of 8+ words (structure-following prose, value lists, checklists). I rewrote them; the passing text is therefore shaped by the check.
+- Not done: no independent read of §3/§5/§6 against the source; no agent has been run with taste.md.
+
+## 2026-12-10 (Phase 3 fix pass after the first independent review)
+
+Audit run: ~23:15 · Branch `taste/phase-3-impeccable`, content head `42c1826` · Auditor: Taste executor (builder) · Verifier: first independent review of `e1303a0` (pre-fix; overall 4.5, lowest 24 QA). The fix pass is not re-verified.
+Domains changed: see AUDIT.md §2 (Δ against the review) · Overall (lowest scored): **5.5** (11 Capabilities and 24 QA, tied) · Unscored: 8 · n/a proposed: 1 · At target: 0/16
+
+### Stack changes
+- #1 `taste/phase-1-scaffold`: `a2e133c` size report-only and all cap language removed (D-011); `4fc7d73` untracks two gitlinks I committed by mistake with `git add -A` (`.upstream/` clones, no content) and ignores `.upstream/`. Plain pushes. CI 48655425026 and 48655456458 success.
+- #2 `taste/phase-2-landing-page`: rebased onto #1 (one conflict in AUDIT.md, resolved by hand), plus `0282583` dropping the Phase 2 cap text. Pushed with `--force-with-lease=taste/phase-2-landing-page:c30637a`. CI 48655529736 success.
+- #3 `taste/phase-3-impeccable`: rebased onto #2 (one conflict in the decisions file, both sides kept), then `479c36b` (gate) and `42c1826` (content). Pushed with `--force-with-lease=taste/phase-3-impeccable:e1303a0`. CI 48658439737 success (both jobs).
+
+### Proof of work: T-003 (fix pass)
+- Gate numbers (local, box, Node v24.22.1): Tier A flagged 0 of 268 units (pre-fix 44 of 189); softer line (lcs ≥ 4, cov ≥ 0.45, dice ≥ 0.30) 29 of 236 (pre-fix 74 of 178); reviewer's lexical hard line (n ≥ 10, lcs ≥ 8, dice ≥ 0.5) 0 (pre-fix 9); Tier B MiniLM ≥ 0.70: 21 of 268, ≥ 0.80: 5 (typeface list, filler-word list, the "Inter, Roboto…" list, emblem names, one OKLCH sentence); no section fails the structure check (worst §6.7 26% matched, 40% monotone).
+- Planted fixture (16 positive, 14 negative, written by the reviewer): Tier A 5/16 caught, 0/14 false positives; Tier B 8/16, 0/14. Negative control: the 5 caught positives planted before §7 of a copy → gate exit 1.
+- 8-word overlap: 0 runs with either upstream (longest 7). License blocks in §11 equal `licenses/*` byte for byte (checked).
+- Copyright check: Impeccable `LICENSE` (Apache-2.0 text) contains no copyright line; `package.json` `"author": "Paul Bakaus"`; `NOTICE.md` lists only ehmo platform-design-skills (iOS/Android refs), OFL fonts and MPL consent rules, all excluded. "Renaissance Geek, Inc." appears nowhere in the pinned tree. AI Design Skills `LICENSE`: "Copyright (c) 2026 Elaya". taste-skill (quoted inside landing-page-design): "Copyright (c) 2026 Leonxlnx".
+- History, disclosed: the first draft of the restored material tripped Tier A on 46 of 110 units and the 8-word check on 15 runs. I rewrote those passages with new examples, new reasoning or a different form (tables, worked examples, alphabetised name lists); the final wording was shaped by the gate.
+- Not done: no second reader for the rewritten text; no agent run with taste.md; §8 not started (owner instruction).
+
+## 2026-12-10 (Phase 3 fixes after the second independent review)
+
+Audit run: ad hoc, 23:25 · Branch head: `89f8257` (taste/phase-3-impeccable) · Auditor: Taste executor (builder) · Verifier: REVIEW-2 scored `c92e51b`; `89f8257` not yet verified
+Domains audited: 7, 17, 19, 24, 25 · Overall (lowest scored): 5.5 (11 Capabilities), Δ 0.0 · Unscored: 8 · At target: 0/16
+
+### Domain deltas (changed only; against REVIEW-2)
+| # | Domain | Before (REVIEW-2) | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 7 | Skills / tools | 6.5 | 7.0 | 7.0 | +0.5 | #3 / T-003, D-015 | short-unit report and count ratchet; fastembed pinned |
+| 19 | Hygiene | 6.0 | 7.0 | 7.0 | +1.0 | #3 / T-003, D-015 | copyright line restored in 4 places; figma-designer wording; T-004 |
+| 24 | QA / output quality | 5.5 | 6.0 | 6.0 | +0.5 | #3 / T-003, D-015 | short flagged 12 → 4 (facts); three mirrors regrouped; Tier B 21 → 26 (report only) |
+| 25 | Merge readiness | 5.5 | 6.0 | 6.0 | +0.5 | #3 | REVIEW-2 blockers addressed; re-verification pending |
+
+### Gate decisions
+- CI run 48661918955 on `89f8257`: `docs` success (incl. the new short-unit line: 4 ≤ ratchet 4), `paraphrase-embedding-report` success with the pinned versions.
+
+## 2026-12-10 (Phase 4: §8 rules table)
+
+Audit run: ad hoc, 23:30 · Branch head: `f8be1a9` (taste/phase-4-rules, stacked on `1f95fdf`) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 8, 10, 11, 12, 13, 17, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 3 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 8 | Ergonomics | 7.0 | 7.5 | 7.5 | +0.5 | #4 / T-004 | sweep order, ID index in §2.3, interim note removed |
+| 10 | Lightweightedness | 6.0 | unscored | – | – | measurement change (D-011) | size reported only: 110,554 B |
+| 11 | Capabilities | 5.5 | 7.0 | 7.0 | +1.5 | #4 / T-004, D-014 | 58 rules; FR-004 built, not eval-verified |
+| 12 | Features | 7.0 | 7.5 | 7.5 | +0.5 | #4 | rules table |
+| 13 | Functionality | 7.5 | 7.5 | 7.5 | 0.0 | #4 | check-rules with fixtures and 11 mutations (REVIEW-2 had 7.0) |
+| 17 | Review rigor | 6.5 | 6.0 | 6.0 | -0.5 | #4 | §8 unreviewed |
+| 25 | Merge readiness | 6.0 | 5.5 | 5.5 | -0.5 | #4 | four stacked drafts, two unreviewed layers |
+
+### Gate decisions
+- CI run 48662611766 on `f8be1a9`: `docs` success (ripgrep installed; `check-rules --require-rg` PASS; rules negative controls PASS; paraphrase gate Tier A 0, short 4 ≤ 4), `paraphrase-embedding-report` success.
+- Pushes: `taste/phase-4-rules` was rebased twice onto the updated Phase 3 head and pushed with `--force-with-lease=taste/phase-4-rules:<expected sha>` each time; Phase 3 pushes were fast-forward. Nothing pushed to `main`; nothing merged.
+
+## 2026-12-10 (Phase 4 after REVIEW-3: noise, misses, consistency, corpus sweep)
+
+Audit run: ad hoc, after REVIEW-3 · Branch head: `55f9a3c` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: none yet
+Domains audited: 11, 13, 23, 24, 25 · Overall (lowest scored): 5.5 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only; against the Phase 4 entry above)
+| # | Domain | Before | After (builder, unverified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 11 | Capabilities | 7.0 | 7.0 | 7.0 | 0.0 | #4 / D-016 | 57 rules; severity vs ban separated |
+| 13 | Functionality | 7.5 | 8.0 | 8.0 | +0.5 | #4 | 23 mutations; methods, severity, clears and real-code fixtures checked |
+| 23 | Verifiability | 7.0 | 7.5 | 7.5 | +0.5 | #4 | committed pinned corpus sweep and labelled noise estimates |
+| 24 | QA / output quality | 6.0 | 6.0 | 6.0 | 0.0 | #4 | REVIEW-3 had 5.5; noise cut on named rules, recall and gradient/eyebrow breadth unaddressed |
+| 25 | Merge readiness | 5.5 | 5.5 | 5.5 | 0.0 | #4 | no independent re-read of the fixes |
+
+### Gate decisions
+- Local gates all green on `55f9a3c` (outline, rules 57 + 23 mutations, overlap, paraphrase gate Tier A 0, short 4). One 12-word run of font sizes in a rule's regex tripped the overlap check and was reordered.
+- Pushed with a plain fast-forward push (`d3d9953..55f9a3c`); no force push, nothing pushed to `main`, nothing merged. CI run 48667177579: `docs`, `paraphrase-embedding-report`, `corpus-sweep` all success.
+
+## 2026-12-11 (Phase 4 after REVIEW-4: grep tiers, held-out labels, recall)
+
+Audit run: ad hoc, after REVIEW-4 · Branch head: `92cd5e4` (taste/phase-4-rules) · Auditor: Taste executor (builder) · Verifier: REVIEW-4 scored `e83d445` at 5.0; these fixes are not yet re-verified
+Domains audited: 4, 7, 11, 13, 17, 19, 23, 24, 25 · Overall (lowest scored): 5.0 (25 Merge readiness), Δ -0.5 against the builder's 5.5, 0.0 against REVIEW-4 · At target: 0/15
+
+### Domain deltas (against REVIEW-4)
+| # | Domain | REVIEW-4 | After (builder, unverified) | Δ | Cause | Evidence |
+|---|---|---|---|---|---|---|
+| 4 | Soundness | 6.5 | 7.0 | +0.5 | D-017 | R-022 vs §6.7 fixed; RTL gate text matches behaviour; D-016 wording |
+| 7 | Skills / tools | 6.5 | 7.0 | +0.5 | D-017 | 31 mutations, end-to-end scope cases, sweep coverage |
+| 13 | Functionality | 6.0 | 6.5 | +0.5 | D-017 | R-018/R-031/R-001 recall up on the reviewer's seeds (not blind) |
+| 19 | Hygiene | 6.5 | 7.0 | +0.5 | D-017 | wording corrected, totals-only file removed |
+| 23 | Verifiability | 6.5 | 7.0 | +0.5 | D-017 | per-hit labels, held-out labels kept as given, seeds committed |
+| 24 | QA | 5.0 | 5.5 | +0.5 | D-017 | candidates not claimed as findings; held-out precision still poor for most grep rules |
+| 25 | Merge readiness | 5.0 | 5.0 | 0.0 | – | unreviewed |
+
+### Gate decisions
+- CI run 48672002311 on `92cd5e4`: `docs`, `paraphrase-embedding-report` and `corpus-sweep` all succeeded (the last fetches both sets and prints the precision/recall table).
+- Local: rules PASS (2 findings, 29 candidates, 7 measure, 19 judge), 31/31 mutations rejected; overlap longest run 7; paraphrase Tier A 0, short 4; Tier B 23/301.
+- Pushed with a plain fast-forward (`e83d445..92cd5e4`). Nothing pushed to `main`, nothing merged.
+

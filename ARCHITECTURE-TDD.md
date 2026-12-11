@@ -58,6 +58,7 @@ Check output in CI logs. CI on PR #1 is the evidence source (see AUDIT-LOG.md).
 ## 12. Testing (TDD)
 - Size report: built-in `--self-test` runs the CLI on 10, 70,001 and 250,000-byte files (all must exit 0) and on a missing file (must fail). There is no cap (D-011).
 - Outline check: required headings in order, credit needles, no `T-nnn` ids in taste.md; `--self-test` applies 6 mutations that must each be rejected.
+- Overlap check: `scripts/check-overlap.mjs` compares word runs (case, punctuation and markdown ignored) of taste.md, Credits section excluded, with every markdown file in the pinned upstream trees (ai-design-skills: 3 files; impeccable `skill/` plus root docs: 57 files). Fails at 8 or more consecutive shared words. `--self-test` plants 8-word, 7-word, case/punctuation-changed and credits-section copies. Limit: catches verbatim runs only, not close paraphrase.
 - Content quality (Phase 5): fixture prompts; compare agent findings with upstream `impeccable detect`.
 
 ## 13. Performance and RAM budgets (measured)

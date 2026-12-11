@@ -1,0 +1,16 @@
+{
+ "_note": "End-to-end tests of file-scope and project-scope clearing and of gates. Each case is a tiny project run through scanProject (scripts/rules-lib.mjs), the same code the corpus sweep uses; 'reported' is the number of hits left after clearing.",
+ "cases": [
+  { "rule": "R-003", "name": "raw slot in a plain page is reported", "files": { "index.html": "<p>Price: {{price}}</p>" }, "reported": 1 },
+  { "rule": "R-003", "name": "a Vue single-file component clears its own slots", "files": { "Price.vue": "<template>\n  <p>{{ price }}</p>\n</template>" }, "reported": 0 },
+  { "rule": "R-003", "name": "a file-scope clear does not leak into another file", "files": { "Price.vue": "<template><p>{{ a }}</p></template>", "about.html": "<p>{{ b }}</p>" }, "reported": 1 },
+  { "rule": "R-003", "name": "a clearing pattern inside a comment does not clear the file", "files": { "page.html": "<!-- <template> -->\n<p>{{ price }}</p>" }, "reported": 1 },
+  { "rule": "R-004", "name": "animation with no reduced-motion handling anywhere is reported", "files": { "a.css": "@keyframes spin { to { transform: rotate(1turn); } }" }, "reported": 1 },
+  { "rule": "R-004", "name": "handling in a script elsewhere in the project clears it", "files": { "a.css": "@keyframes spin { to { transform: rotate(1turn); } }", "app.js": "if (matchMedia('(prefers-reduced-motion: reduce)').matches) stop();" }, "reported": 0 },
+  { "rule": "R-004", "name": "handling mentioned only in a comment does not clear it", "files": { "a.css": "@keyframes spin { to { transform: rotate(1turn); } }\n/* TODO: prefers-reduced-motion */" }, "reported": 1 },
+  { "rule": "R-018", "name": "a shipped Arabic page opens the gate", "files": { "index.html": "<html lang=\"ar\" dir=\"rtl\">", "style.css": ".a { margin-left: 4px; }" }, "reported": 1 },
+  { "rule": "R-018", "name": "an RTL example in a doc comment does not open the gate", "files": { "_rtl.scss": "/// <html lang=\"ar\" dir=\"rtl\">\n.a { margin-left: 4px; }" }, "reported": 0 },
+  { "rule": "R-018", "name": "dir=ltr does not open the gate", "files": { "index.html": "<html dir=\"ltr\" lang=\"en\">", "style.css": ".a { margin-left: 4px; }" }, "reported": 0 },
+  { "rule": "R-018", "name": "a bare dir=rtl demo without an RTL locale does not open the gate", "files": { "demo.html": "<html lang=\"en\"><div dir=\"rtl\">x</div>", "style.css": ".a { margin-left: 4px; }" }, "reported": 0 }
+ ]
+}

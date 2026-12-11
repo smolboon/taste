@@ -6,64 +6,80 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-10 (day 0, re-scored after owner decisions) · Commit: PR #1 head `053d160` (base `main`) · Auditor: Taste executor (builder self-audit) · Verifier: none (not independently verified) · Profile: cli (ASSUMPTION)
+Audit date: 2026-12-11 (Phase 4 audit after REVIEW-4 fixes, on `taste/phase-4-rules`) · Commit: `92cd5e4` · Auditor: Taste executor (builder self-audit) · Verifier: none yet for Phase 4; REVIEW-2 scored Phase 3 at `c92e51b` (5.5) and its fixes (`89f8257`) are not yet re-verified · Profile: cli (ASSUMPTION)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | 3.0 (11 Capabilities) · unscored 9 · n/a 1 proposed (9 RAM usage, owner approval pending) |
-| Previous audit | reported overall 4.0 (Merge readiness) at `db12441`. **That was wrong**: Capabilities was already scored 3.0, so overall was 3.0. Counts were also wrong (it said unscored 12 and 0/13; the real figures were unscored 9, scored 15, 0/15). See AUDIT-LOG.md correction |
+| Overall (lowest scored domain) | **5.0** (25 Merge readiness) · unscored 9 (10 Lightweightedness now unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
+| Previous audit | REVIEW-4 of `e83d445`: 5.0 (24 QA and 25 Merge readiness tied). Builder before that: 5.5 |
 | Scored domains at target (≥ 9.5) | 0/15 |
-| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready anyway: no independent verifier, loop scripts missing |
-| CI | GitHub Actions `checks`, run 48647548351 on `053d160`: size, size self-test, outline, outline negative controls all success |
+| Merge blocked by a drop ≥ 0.3? | no drop. Not merge-ready: §8 and the Phase 3 fixes are unreviewed; four stacked drafts must merge #1 → #2 → #3 → #4 with owner approval |
+| CI | `92cd5e4` (REVIEW-4 fixes): run 48672002311, all three jobs success. `55f9a3c` (REVIEW-3 fixes): run 48667177579 all three jobs (`docs`, `paraphrase-embedding-report`, `corpus-sweep`) success. `f8be1a9`: run 48662611766, jobs `docs` and `paraphrase-embedding-report` success. Phase 3 head `1f95fdf`: run 48662555055 success |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | The deliverable is mostly unwritten (Phase 1 is scaffolding) | 11 | certain × M | T-002 to T-005 |
-| 2 | No independent verifier and no `scripts/verify/*`; every score is a builder self-score | 23, 17 | H × M | T-006, owner picks a verifier |
-| 3 | Loop docs (~103 KB) outweigh the product; trim only saved ~5 KB | 10 | H × L | D-006 (owner) |
+| 1 | §8 rules have only been checked mechanically (IDs, patterns vs fixtures); no agent has swept a real page with them, so false-positive rates and judge-rule clarity are unknown | 24, 11 | M × M | T-005 |
+| 2 | Paraphrase gates are lexical (Tier A) and embedding-based (Tier B, report only); heavy paraphrase passes both (about 6/16 planted cases). The restored material was written right after reading upstream and the first draft tripped Tier A on 46 of 110 units, so the gate shaped the final wording | 24 | M × M | re-review by a second reader (T-005) |
+| 3 | No agent has yet been run with taste.md; no fixture evals | 24, 14-16 | certain × M | T-005 |
 
 ## 2. Scorecard
 
-Builder scores only; no verifier has re-scored. Δ is against the first audit of this PR (`a3906ca`).
+Builder scores after Phase 4. "Review" is REVIEW-2's score of `c92e51b` (blank or – where it did not score). Δ is against the review score where one exists, else against the previous builder score.
 
-| # | Domain | State | Builder | Δ | Evidence |
-|---|---|---|---|---|---|
-| 1 | Architecture | scored | 7.0 | 0.0 | PROJECT-MAP lists every tracked path (hand check with `git ls-files`); edges and cycles hand-checked; `scripts/verify/project-map` missing |
-| 2 | Memory (agent) | unscored | – | | |
-| 3 | Swarm | unscored | – | | |
-| 4 | Soundness | scored | 7.5 | 0.0 | CI run 48647548351 green; pinned SHAs match the upstream clones |
-| 5 | Security | scored | 8.0 | 0.0 | no secrets, no dependencies, CI `contents: read` |
-| 6 | Safety | scored | 7.5 | +0.5 | `main` created and bootstrap branch deleted only on the owner's explicit approval; no merge; one earlier force-push of the feature branch (disclosed) |
-| 7 | Skills / tools | scored | 7.0 | 0.0 | size and outline checks with self-tests exist; loop scripts missing |
-| 8 | Ergonomics | scored | 7.5 | 0.0 | README lists the commands; decisions in `docs/decisions/` |
-| 9 | RAM usage | n/a proposed | – | | no runtime |
-| 10 | Lightweightedness | scored | 6.5 | 0.0 | taste.md 6.7 KB. Loop docs 103,180 B (AGENTS.md 27.8 to 22.7 KB). Correction: the first audit said "~95 KB"; the real figure was ~105 KB. v17 upgrade declined (D-006) |
-| 11 | Capabilities | scored | 3.0 | 0.0 | product not written (sections 1–11 are outlines in this PR) |
-| 12 | Features | scored | 4.0 | 0.0 | outline, rule-table format, credits, size report; decisions now reflected in §2 |
-| 13 | Functionality | scored | 8.0 | 0.0 | size check is report-only since D-011; outline check seen rejecting 6 mutations |
-| 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | Phase 5 eval |
-| 17 | Review rigor | unscored | – | | no independent review |
-| 18 | Sanity | scored | 8.0 | 0.0 | CI green |
-| 19 | Hygiene | scored | 7.0 | +0.5 | `T-`/`R-` ID clash fixed and enforced by check; ~131 template-format slots remain (proof-of-work and gate templates, intentional) plus empty `.gitkeep` dirs |
-| 20–22 | Hardness, Holistic, A/B testing | unscored | – | | |
-| 23 | Verifiability | scored | 8.0 | +0.5 | outline check now has negative controls (6/6 rejected); local re-run succeeded after load dropped. Still no independent verifier and no loop scripts |
-| 24 | QA / output quality | scored | 6.0 | 0.0 | taste.md has no real content yet to review |
-| 25 | Merge readiness | scored | 6.0 | +2.0 | PR targets `main`; owner decisions resolved; still no verifier, so not merge-ready by the loop's own rule |
+| # | Domain | State | Builder | Review | Δ | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | Architecture | scored | 7.0 | – | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
+| 2, 3 | Memory, Swarm | unscored | – | | | |
+| 4 | Soundness | scored | 7.0 | 6.5 | +0.5 | R-022 now matches only `hover:` on the hovered element (agrees with §6.7); RTL gate behaviour matches its text (needs a real RTL locale, ignores comments and `dir="ltr"`); D-016 slots/filler wording corrected |
+| 5 | Security | scored | 8.0 | 8.0 | 0.0 | no secrets, CI `contents: read`; the new CI job installs `fastembed` from PyPI (unpinned, report-only job) |
+| 6 | Safety | scored | 7.0 | 7.5 | -0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
+| 7 | Skills / tools | scored | 7.0 | 6.5 | +0.5 | checker: tier evidence, held-out fixture ban, gate `\b` mutation, 11 end-to-end scope cases (31 mutations); sweep scans scripts and Sass, skips vendored/generated; `rule-quality.mjs` report |
+| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 7.0 | 0.0 | §8 now tells the agent which grep rows are findings and that candidate hits need confirming; most grep rows are candidates, so a sweep is more reading than before |
+| 9 | RAM usage | n/a proposed | – | | | no runtime |
+| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 110,554 B |
+| 11 | Capabilities | scored | 6.0 | 6.0 | 0.0 | 57 rules; only 2 grep rules reach the finding bar on blind held-out labels; recall weak for R-004, R-026, R-002 on the reviewer's seeds |
+| 12 | Features | scored | 7.5 | 7.0 | +0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
+| 13 | Functionality | scored | 6.5 | 6.0 | +0.5 | R-018 seeded recall 13/13 on the reviewer's seeds (was ~25%), R-031 7/10 (was ~40%), R-001 5/7; R-004 project clear now sees `.js` (Bulma). Not blind for those three rules |
+| 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
+| 17 | Review rigor | scored | 7.0 | 7.0 | 0.0 | REVIEW-4 acted on; tiers decided only from its labels; no re-read of these fixes yet |
+| 18 | Sanity | scored | 8.0 | 8.0 | 0.0 | CI run 48658439737 `docs` job success; local runs of every check exit 0 |
+| 19 | Hygiene | scored | 7.0 | 6.5 | +0.5 | D-016 and T-004 slots/filler wording corrected; superseded totals-only estimate file removed |
+| 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
+| 23 | Verifiability | scored | 7.0 | 6.5 | +0.5 | per-hit labels with clause and labeller (tuning), REVIEW-4 labels stored separately and never edited, held-out set pinned, seed fixtures committed. Still one tuning labeller (me), small held-out samples |
+| 24 | QA / output quality | scored | 5.5 | 5.0 | +0.5 | grep candidates no longer claimed as findings; fixed the RTL false open, group-hover and named misses. Not higher: held-out precision is poor on most grep rules (R-002 11%, R-023 29%, R-017 44%), and the fixes have no blind re-measure |
+| 25 | Merge readiness | scored | 5.0 | 5.0 | 0.0 | four stacked drafts; REVIEW-4 fixes unreviewed; owner approval needed |
 
-Overall = lowest scored domain: **3.0** (11 Capabilities).
+Overall = lowest scored domain: **5.0** (25 Merge readiness). Not at target. "Review" column: REVIEW-4's scores of `e83d445` for the domains it scored.
 
 ## 3. Findings (all domains)
 
 | ID | Severity | Finding | Evidence | Recommendation | Task | Status |
 |---|---|---|---|---|---|---|
+| R-01 | P1 | "Own words" not met in §2, §4, §7, §9, §10 and mirrored §3/§5/§6 (review §4, §6.1) | REVIEW.md | restructure and merge, not synonym swaps | T-003 | fixed in `42c1826` (gate: Tier A 0, no mirrored section); re-review pending |
+| R-02 | P1 | Gates blind to paraphrase (16/16 planted passed) | REVIEW.md §5 | adopt sentence gate, fixture, ratchet, negative control | T-003 | fixed (D-012); catch rate 5/16 (A), 8/16 (B) |
+| R-03 | P1 | Contradictions: hover/press, line length, display ceiling, agent-only rules, gradient checklist, tagline reveal, precedence, spacing tokens, translation growth | REVIEW.md §2 | reconcile | T-003 | fixed |
+| R-04 | P1 | Dead §8 references | REVIEW.md §3 | interim rule | T-003 | fixed (§1 interim note; §2.3 is the stand-in) |
+| R-05 | P2 | Repo meta in taste.md; size cap in CI | REVIEW.md §6.6 | move out; report-only size | T-001, T-003 | fixed (D-011, D-013) |
+| R-06 | P2 | License notices not inside taste.md; "© 2025 Paul Bakaus" unverifiable | REVIEW.md §7 | NOTICE block in file; verify copyright | T-003 | fixed (§11 with full texts, guarded by check-overlap) |
+| R-07 | P2 | Dropped upstream ideas (P1 list, P2/P3) | REVIEW.md §8 | restore in own words | T-003 | fixed for P1 and most P2/P3; Refuse list lives in §2.3 prose tables, §8 untouched |
+| R-08 | P2 | Phase 3 audit trail missing | REVIEW.md §6.9 | AUDIT, log, changes/T-003 | T-003 | fixed (this audit) |
 | 25-01 | P1 | No `main` branch; PR base was `bootstrap/empty-base` | owner decision 2026-12-10 | `main` created from `365a9ca`, default branch set, PR retargeted, bootstrap branch deleted | – | fixed (this PR) |
 | 11-01 | P1 | Owner questions Q-01 to Q-04 | PRD.md §11 | decided D-002 to D-005 | – | fixed (this PR) |
 | 19-01 | P2 | `T-` prefix for both rules and tasks | taste.md §8 | `R-nnn`, enforced by `check-outline` | – | fixed (this PR) |
 | 19-02 | P3 | Template-format slots remain in loop docs | grep | keep (format templates); fill as used | T-006 | open |
 | 23-01 | P2 | No independent verifier; loop scripts missing | scripts/verify empty | owner picks a verifier; build `scripts/verify/gate` | T-006 | open |
 | 10-01 | P3 | Loop docs are ~103 KB; upgrade to smort v17 declined | D-006 | owner confirms D-006 or asks for v17 | – | open |
+| 11-02 | P1 | §8 rules table empty (FR-004) | taste.md §8 | write 40-60 rules with checks | T-004 | fixed in Phase 4 (58 rules, D-014) |
+| 24-04 | P2 | §8 grep patterns were fixture-tested only; real-code false-positive rate unknown | REVIEW-3 | committed corpus sweep over five pinned repos, real-code fixtures, before/after noise table | T-004 | partly fixed (D-016): estimates by one labeller, recall unmeasured, no blind pass; T-005 continues |
+| 24-06 | P1 | REVIEW-4: blind grep precision poor outside React/Tailwind; executor labels optimistic and totals-only; recall unmeasured; RTL gate false opens; R-022 vs §6.7; R-031/R-018 recall; sweep blind to .js/.scss and vendored builds; D-016 slots wording | REVIEW-4 | D-017 | T-004 | partly fixed in `92cd5e4`: tiers, held-out labels, seeds, sweep and gate fixes; held-out precision is still poor for most candidate rules (by design they are not findings); re-review pending |
+| 24-05 | P1 | REVIEW-3: noisy R-026, R-029, R-002, R-015, R-028, R-018, R-024, R-004; misses (Tailwind v4, tracking-tighter, video, visual eyebrow); severity vs ban inconsistent; overlaps; R-033 method | REVIEW-3 | D-016 | T-004 | fixed in `55f9a3c`; re-review pending |
+| 24-03 | P1 | REVIEW-2: false copyright claim; short near-copies outside the gate; §2.3/§4.3/§9.3 mirrors; §11 overstated; "fifty years"; vague RTL; figma-designer wording; T-004 size line; fastembed unpinned | REVIEW-2 §6 | fix all | T-003 | fixed in `89f8257` (D-015); re-verification pending |
+| 24-01 | P2 | Verbatim and lexical gates miss heavy paraphrase | planted fixture: 6/16 pass both tiers | Phase 5: second-agent read of the flagged list and the whole file | T-005 | open (narrowed by D-012) |
+| 24-02 | P2 | §11 is exempt from the overlap checks | check-overlap.mjs | license blocks must equal `licenses/*` byte for byte; other prose capped at 4,000 B | – | fixed (D-013) |
+| 4-01 | P3 | Distillation fidelity was self-checked against the source tables (scale, text styles, spacing, radius, palette, timings) but not by a second reader | – | verifier reads §6 against `landing-page-design` | T-005 | open |
+| 12-01 | P3 | Hero gradient-text default conflicts with impeccable's stance | taste.md §2.4, §6.5 | off unless the brief asks | T-003 | fixed |
 | 1-01 | P3 | Plan: "tiny TS" size check; shipped plain Node `.mjs` | scripts/check-size.mjs | accept | – | open |
 | 7-01 | P3 | No routines (gates, nightly audit) were created by this run | dev-loop-setup "Start the loop" | parent bot creates them if the owner wants them | – | open |
 
