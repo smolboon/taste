@@ -1,0 +1,23 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: taste.md size (report only, no cap)
+        run: node scripts/check-size.mjs
+      - name: Size-report self-test
+        run: node scripts/check-size.mjs --self-test
+      - name: Outline, credits and rule-ID format
+        run: node scripts/check-outline.mjs
+      - name: Outline-check negative controls
+        run: node scripts/check-outline.mjs --self-test

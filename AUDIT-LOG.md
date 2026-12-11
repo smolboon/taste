@@ -1,0 +1,127 @@
+# AUDIT-LOG.md: taste audit history (append-only)
+
+<!--
+Owner: agents. Written only by the integration lane (TASKS.md §6), which folds `changes/T-nnn.md` fragments in at the
+nightly docs step (04:45–05:15) and after each enabled gate. All times are local Europe/Amsterdam time.
+-->
+
+AUDIT.md shows the current state; this file shows how it got there.
+
+## Rules
+- MUST: append only. A correction is a new entry: `Correction to <date>: <what> (<evidence>)`.
+- MUST: newest entry at the bottom; one `## <YYYY-MM-DD>` heading per day.
+- MUST: every delta has a cause (PR, task or "measurement change") and evidence; deltas are verified scores (AUDIT.md §0 rule 4).
+- MUST: list every gate decision with its ID, merge metrics per gate and verifier outcomes per PR.
+- MUST NOT: paste raw logs, secrets or personal data (link artifacts), or cite anything not observed (AGENTS.md §6.5).
+
+## Entry template
+
+```markdown
+## <YYYY-MM-DD>
+
+Audit run: <22:00–05:15> · main SHA: <sha> · Auditor: <full ID> · Verifier: <full ID>
+Domains audited: <list> · Overall (lowest scored): <x.x> (<domain>), Δ <±x.x> · Unscored: <n> · At target: <n>/<scored>
+
+### Domain deltas (changed only)
+| # | Domain | Before | After (verified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+
+### Merge blocks
+| PR | Domain | Drop | Cause | Decision item |
+|---|---|---|---|---|
+
+### Gates
+#### <A 07:00 / B 12:30 / C 17:30 / D 21:30>
+- Merged (in order, by owner): <#41 (T-041)> · Reverts: <none>
+- Decisions: <D-017 …>; defaults applied: <none>
+- Merge metrics: PRs open <n> · conflict rate <x/y> · reconciliation <n> min · semantic conflicts <n> · deferred <n>
+- Spot checks: <none / PR #n → result> · Usage: <n>% · Freeze: <off / on>
+
+### Verifier outcomes
+| PR | Tasks | Verdict | Gate run (CI / local) | Failed checks or fake-work findings | QA bar | Report |
+|---|---|---|---|---|---|---|
+
+### A/B outcomes
+| ID | Result (with CI) | Decision (keep / revert) | Decision ID |
+|---|---|---|---|
+
+### Ratchets
+| Metric | Before | After | Held? |
+|---|---|---|---|
+| Test count | | | |
+| Coverage (lines, critical paths) | | | |
+| Mutation score (critical modules) | | | |
+
+### Tasks
+- Created: <T-nnn …> · Ready: <…> · Merged: <…> · Parked: <T-nnn (reason)>
+
+### Known mistakes promoted to AGENTS.md §10
+| # | Symptom | Root cause | Prevention | Source |
+|---|---|---|---|---|
+
+### Notes
+- ASSUMPTIONS: <list or "none"> · Unknowns: <list or "none">
+```
+
+## Example entry
+
+```markdown
+## 2026-11-21
+
+Audit run: 22:00–05:15 · main SHA: <sha> · Auditor: <full ID> · Verifier: <full ID>
+Domains audited: 1, 5, 9, 12, 17, 23, 25 · Overall (lowest scored): 7.9 (RAM usage), Δ +0.2 · Unscored: 4 · At target: 11/21
+
+### Domain deltas (changed only)
+| # | Domain | Before | After (verified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 5 | Security | 8.2 | 8.7 | 9.0 | +0.5 | PR #12 / T-019 authz tests | <gate log> |
+
+### Gates
+#### D 21:30
+- Merged (in order, by owner): #12 (T-019), #14 (T-022) · Reverts: none
+- Decisions: D-016 overnight plan T-023, T-024; defaults applied: none
+- Merge metrics: PRs open 3 · conflict rate 1/3 · reconciliation 18 min · semantic conflicts 0 · deferred 1 (#15 → A)
+```
+
+## Log
+
+<!-- Append entries below this line. -->
+
+## 2026-12-10 (day 0, Phase 1 baseline)
+
+Audit run: Phase 1 PR audit, ~22:00 · PR #1 head `a3906ca` (no `main`) · Auditor: Taste executor (builder) · Verifier: none
+Domains audited: 1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 18, 19, 23, 24, 25 · Overall (lowest scored): 4.0 (25 Merge readiness) · Unscored: 12 (one of them, 9 RAM usage, proposed n/a) · At target: 0/13
+
+### Proof of work: T-001
+- Commit SHA: `a3906ca0c0f5e5200795dc73893ba15889e3da8b` · Branch: `taste/phase-1-scaffold` · Base: `bootstrap/empty-base` (`365a9ca`, empty root)
+- Gate run: GitHub Actions `checks`, run 48643522643, on `pull_request`, success. Steps "taste.md size", "Size-check self-test", "Outline and credits" all success.
+- Commands → exit code (CI log):
+  - `node scripts/check-size.mjs` → 0: `taste.md: 6583 bytes (6.58 KB) · target 45-60 KB · ceiling 70 KB · under-target`
+  - `node scripts/check-size.mjs --self-test` → 0: 70,000 bytes → exit 0; 70,001 bytes → exit 1; band boundaries ok
+  - `node scripts/check-outline.mjs` → 0: `PASS: outline and credits complete`
+- Local re-run: not completed. The box was overloaded (load average ~100–190) and `node` did not start within 20 s.
+- Verbatim overlap (ad hoc, not committed): 8-word runs shared between taste.md and upstream `.md` files: 0 (impeccable), 0 (ai-design-skills).
+- Measurements: taste.md 6,583 bytes. Upstream relevant text: impeccable `skill/SKILL.src.md` + 44 `skill/reference/*.md` = 378,891 bytes; ai-design-skills two SKILL.md = 44,194 bytes; total 423,085 bytes. Needed ratio to reach 45–60 KB: ~11–14% (core sources excluding tool/platform refs and Figma: ~13–18%). Measured on: box, Linux x86_64.
+- ASSUMPTIONS: profile cli; gates 07:00 and 21:30; MIT license; usage cap 70%. Unknowns: owner answers to Q-01–Q-04.
+
+## 2026-12-10 (re-score after owner decisions)
+
+Audit run: ~22:30 · PR #1 head `053d160` (base `main`) · Auditor: Taste executor (builder) · Verifier: none
+Domains re-scored: 6, 10, 19, 23, 25 changed; others re-read, unchanged · Overall (lowest scored): 3.0 (11 Capabilities) · Unscored: 9 · n/a proposed: 1 · At target: 0/15
+
+Correction to 2026-12-10 (day 0): overall was reported as 4.0 (25 Merge readiness). The scorecard already had 11 Capabilities at 3.0, so the lowest scored domain, and therefore overall, was 3.0. The counts "unscored 12, 0/13" were also wrong; the scorecard had 15 scored, 9 unscored and 1 proposed n/a. Also corrected: loop docs were ~105 KB, not "~95 KB".
+
+### Domain deltas (builder scores; none verified)
+| # | Domain | Before | After | Cause | Evidence |
+|---|---|---|---|---|---|
+| 6 | Safety | 7.0 | 7.5 | main/default-branch change done only on explicit owner approval | owner message, `gh api` outputs |
+| 19 | Hygiene | 6.5 | 7.0 | `R-nnn` IDs enforced by check | outline self-test |
+| 23 | Verifiability | 7.5 | 8.0 | outline negative controls 6/6; local runs now complete | `node scripts/check-outline.mjs --self-test` |
+| 25 | Merge readiness | 4.0 | 6.0 | PR on `main`; decisions resolved; verifier still missing | `gh pr view 1` |
+
+### Proof of work: T-001 (update)
+- Commit `053d160` · Gate run: GitHub Actions `checks` run 48647548351, success (steps: size, size self-test, outline, outline negative controls).
+- Branch work done on owner approval: `main` created at `365a9ca`, default branch `main`, PR #1 retargeted to `main`, `bootstrap/empty-base` deleted.
+- Local (box, load average ~2): `node scripts/check-size.mjs` → 0 (6,699 B); `--self-test` → 0; `node scripts/check-outline.mjs` → 0; `--self-test` → 0 (baseline plus 6 rejected mutations).
+- Measured on: box, Linux x86_64, Node v24.22.1.
+- ASSUMPTIONS: profile cli; gates 07:00 and 21:30; usage cap 70%. Unknowns: independent verifier identity.
