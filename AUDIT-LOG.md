@@ -125,3 +125,16 @@ Correction to 2026-12-10 (day 0): overall was reported as 4.0 (25 Merge readines
 - Local (box, load average ~2): `node scripts/check-size.mjs` → 0 (6,699 B); `--self-test` → 0; `node scripts/check-outline.mjs` → 0; `--self-test` → 0 (baseline plus 6 rejected mutations).
 - Measured on: box, Linux x86_64, Node v24.22.1.
 - ASSUMPTIONS: profile cli; gates 07:00 and 21:30; usage cap 70%. Unknowns: independent verifier identity.
+
+## 2026-12-10 (Phase 2: landing-page-design distilled)
+
+Audit run: Phase 2 branch `taste/phase-2-landing-page` · Auditor: Taste executor (builder) · Verifier: none
+Domains changed: 11 (3.0 to 4.0), 12 (4.0 to 5.0) · Overall (lowest scored): 4.0 (11 Capabilities) · Unscored: 9 · n/a proposed: 1 · At target: 0/15
+
+### Proof of work: T-002
+- Content commit `8c920ce`; merged Phase 1 re-score (`fb8260f`) by merge commit (no force-push).
+- Local (box): `node scripts/check-size.mjs` → 0 (21,980 B, cap 25,000); `node scripts/check-outline.mjs` → 0 (self-test 7/7); `node scripts/check-overlap.mjs --self-test` → 0 (5/5); `bash scripts/fetch-upstream.sh` → pinned SHAs 456d9e0, bd7958f; `node scripts/check-overlap.mjs` → 0: ai-design-skills longest shared run 7 words, impeccable 6, runs ≥ 8: 0.
+- Negative control: a real upstream line inserted before §7 of a scratch copy → "OVERLAP 18 words", exit 1.
+- GitHub Actions run: recorded in the PR body once the checks finish (not claimed here).
+- History: the first overlap run on my draft found 21 shared runs of 8+ words (structure-following prose, value lists, checklists). I rewrote them; the passing text is therefore shaped by the check.
+- Not done: no independent read of §3/§5/§6 against the source; no agent has been run with taste.md.
