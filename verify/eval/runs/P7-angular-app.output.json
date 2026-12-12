@@ -1,0 +1,396 @@
+{
+  "page": "P7-angular-app",
+  "items": [
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/core/auth/auth.component.html",
+      "line": 23,
+      "quote": "placeholder=\"Username\"",
+      "why": "The username field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/core/auth/auth.component.html",
+      "line": 33,
+      "quote": "placeholder=\"Email\"",
+      "why": "The email field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/core/auth/auth.component.html",
+      "line": 42,
+      "quote": "placeholder=\"Password\"",
+      "why": "The password field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.html",
+      "line": 15,
+      "quote": "placeholder=\"Article Title\"",
+      "why": "The article title field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.html",
+      "line": 25,
+      "quote": "placeholder=\"What's this article about?\"",
+      "why": "The description field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.html",
+      "line": 35,
+      "quote": "placeholder=\"Write your article (in markdown)\"",
+      "why": "The article body field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.html",
+      "line": 44,
+      "quote": "placeholder=\"Enter tags\"",
+      "why": "The tags field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/settings/settings.component.html",
+      "line": 15,
+      "quote": "placeholder=\"URL of profile picture\"",
+      "why": "The profile picture URL field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/settings/settings.component.html",
+      "line": 25,
+      "quote": "placeholder=\"Username\"",
+      "why": "The username field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/settings/settings.component.html",
+      "line": 35,
+      "quote": "placeholder=\"Short bio about you\"",
+      "why": "The bio field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/settings/settings.component.html",
+      "line": 46,
+      "quote": "placeholder=\"Email\"",
+      "why": "The email field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/settings/settings.component.html",
+      "line": 56,
+      "quote": "placeholder=\"New Password\"",
+      "why": "The new password field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "src/app/features/article/pages/article/article.component.html",
+      "line": 100,
+      "quote": "placeholder=\"Write a comment...\"",
+      "why": "The comment field has no <label> or aria-label; its only label is the placeholder, which disappears once the user types."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/article/components/article-list.component.ts",
+      "line": 124,
+      "quote": ".subscribe(data => {",
+      "why": "The article query subscribes with a next handler only, so a failed request leaves \"Loading articles...\" on screen forever with no error state."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/article/pages/article/article.component.ts",
+      "line": 116,
+      "quote": ".subscribe(() => {",
+      "why": "deleteArticle subscribes without an error handler: a failed delete leaves isDeleting set and shows the user nothing."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/article/pages/home/home.component.ts",
+      "line": 30,
+      "quote": ".pipe(tap(() => this.tagsLoaded.set(true)));",
+      "why": "tags$ only sets tagsLoaded on success; if the tags request fails the sidebar keeps showing \"Loading tags...\" with no error."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.ts",
+      "line": 47,
+      "quote": ".subscribe(([article, { user }]) => {",
+      "why": "Loading an existing article for editing has no error handler, so a failed load leaves an empty form with no message."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/profile/components/profile-articles.component.ts",
+      "line": 32,
+      "quote": "next: (profile: Profile) => {",
+      "why": "The profile lookup has only a next handler; on failure the My Posts list renders nothing at all, with no loading or error state."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/profile/components/profile-favorites.component.ts",
+      "line": 32,
+      "quote": "next: (profile: Profile) => {",
+      "why": "The profile lookup has only a next handler; on failure the Favorited Posts list renders nothing, with no loading or error state."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/article/components/favorite-button.component.ts",
+      "line": 74,
+      "quote": "error: () => {",
+      "why": "The error branch only resets isSubmitting; a failed favorite/unfavorite fails silently with no message to the user."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "src/app/features/profile/components/follow-button.component.ts",
+      "line": 76,
+      "quote": "error: () => {",
+      "why": "The error branch only resets isSubmitting; a failed follow/unfollow fails silently with no message to the user."
+    },
+    {
+      "rule": "R-041",
+      "method": "judge",
+      "file": "src/app/features/article/pages/editor/editor.component.html",
+      "line": 51,
+      "quote": "<i class=\"ion-close-round\" (click)=\"removeTag(tag)\"></i>",
+      "why": "Tag removal is a click handler on a bare <i> icon with no button role, tabindex or key handler, so it cannot be reached by keyboard."
+    },
+    {
+      "rule": "R-041",
+      "method": "judge",
+      "file": "src/app/features/article/components/article-comment.component.ts",
+      "line": 33,
+      "quote": "<i class=\"ion-trash-a\" (click)=\"delete.emit(true)\"></i>",
+      "why": "Comment deletion is a click handler on a bare <i> trash icon, not a button, so keyboard users cannot delete a comment."
+    },
+    {
+      "rule": "R-046",
+      "method": "judge",
+      "file": "src/app/features/article/components/article-list.component.ts",
+      "line": 38,
+      "quote": "No articles are here... yet.",
+      "why": "The empty article list is a bare \"No articles are here... yet.\" with no explanation or first action (e.g. write an article)."
+    },
+    {
+      "rule": "R-046",
+      "method": "judge",
+      "file": "src/app/features/article/pages/home/home.component.html",
+      "line": 69,
+      "quote": "<div [hidden]=\"!tagsLoaded() || tags.length > 0\">No tags are here... yet.</div>",
+      "why": "The empty tag sidebar is a bare \"No tags are here... yet.\" with nothing about what will appear or what to do."
+    },
+    {
+      "rule": "R-046",
+      "method": "judge",
+      "file": "src/app/features/article/pages/article/article.component.html",
+      "line": 120,
+      "quote": "@for (comment of comments(); track comment) {",
+      "why": "When an article has no comments the comment area renders nothing at all; there is no empty state inviting the first comment."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/index.html",
+      "line": 5,
+      "quote": "<title>Conduit</title>",
+      "why": "The document head has a title but no meta description, favicon link, og:image or other share tags."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/index.html",
+      "line": 2,
+      "quote": "<html>",
+      "why": "The <html> element has no lang attribute, and the page shell declares no main landmark (see app.component.html)."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/app/app.component.html",
+      "line": 3,
+      "quote": "<router-outlet></router-outlet>",
+      "why": "The routed content is not wrapped in a <main> landmark and there is no skip link past the navigation."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/app/core/layout/footer.component.html",
+      "line": 6,
+      "quote": "<a href=\"https://github.com/gothinkster/realworld\">RealWorld OSS Project</a>. Code licensed under MIT.",
+      "why": "The footer, the last row on every page, has no link to a privacy statement or terms."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/app/features/article/components/article-meta.component.ts",
+      "line": 12,
+      "quote": "<img [src]=\"article.author.image | defaultImage\" />",
+      "why": "The author avatar has no alt text and is the only content of its profile link, so that link has no accessible name."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/app/features/article/components/article-comment.component.ts",
+      "line": 22,
+      "quote": "<img [src]=\"comment.author.image | defaultImage\" class=\"comment-author-img\" />",
+      "why": "The comment author avatar has no alt text and is the only content of its profile link, so that link has no accessible name."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "src/app/features/profile/pages/profile/profile.component.html",
+      "line": 16,
+      "quote": "<img [src]=\"p.image | defaultImage\" class=\"user-img\" />",
+      "why": "The profile image has no alt attribute."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-002": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 8,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-012": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-016": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-019": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-022": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-023": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-029": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 0,
+      "kept": 0
+    }
+  },
+  "limits": "No rendered page, so the measure rules (R-032 to R-038) were not run, and the judge rules that need a screenshot or a running build could not be checked: R-039 (primary action end to end), R-043 (JS disabled; this is a client-rendered Angular app, so it very likely shows nothing without JavaScript, but that was not run), R-044, R-045, R-050 to R-057, and the hover, focus and pressed rows of R-040/R-041. The pack has no stylesheets: home.component.css, the global/theme CSS and the remote Ionicons/Google Fonts CSS are not included, so CSS-only patterns (R-002, R-011, R-021, R-023, R-025 to R-029 and the like) were checked only against the inline styles in the pack. Grep results: R-003 matched 8 Angular {{ }} interpolations (auth.component.html 5 and 48, article.component.html 53, editor.component.html 52, home.component.html 62, list-errors.component.html 4, article-list.component.ts 48, article-preview.component.ts 25). All 8 were rejected because Angular fills them at runtime. R-018's right-to-left gate did not open. No other grep pattern matched. Under R-049, browser validation of required fields could not be confirmed: the forms rely on Angular validators and set no required attributes. Whether that counts depends on how §6.10 is read, so it was not reported. R-042/R-048: the pack contains no invented claims or sample data; all the content comes from the API."
+}

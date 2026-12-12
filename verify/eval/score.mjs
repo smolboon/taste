@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Phase 5 eval scorer (T-018). Reads labels.json, pages.json and raw/<page>.json (unedited agent outputs) and prints M1-M5.
+// Phase 5 eval scorer (T-018). Reads labels.json, pages.json and runs/<page>.output.json (unedited agent outputs) and prints M1-M5.
 //   node verify/eval/score.mjs [--json out.json] [--md]     score the raw outputs present (a page without one is "not run")
 //   node verify/eval/score.mjs --self-test                  a perfect synthetic output scores 100%/100%; an empty one 0%; a wrong one is caught
 // Matching (pre-registered in changes/T-018.md): same page, same rule ID, same file, line within 3 of one of the label's lines.
@@ -17,7 +17,7 @@ const norm = (f) => String(f ?? "").replace(/^\.?\//, "");
 export const matches = (item, label) => item.rule === label.rule && label.at.map(parseAt).some((a) => a.line > 0 && norm(a.file) === norm(item.file) && Math.abs(a.line - Number(item.line)) <= WINDOW);
 const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(1)}%` : "n/a");
 
-export function score(outputs, adjud = {}) {
+export function score(outputs, adjud = {}, equiv = {}) {
   const res = { perPage: {}, items: 0 };
   const scored = new Set(Object.keys(outputs));
   const truth = LABELS.filter((l) => scored.has(l.page) && l.verdict === "TP" && l.rule !== "none");
@@ -27,7 +27,8 @@ export function score(outputs, adjud = {}) {
   // M1 recall
   const found = truth.filter((l) => allItems.some((it) => it.page === l.page && matches(it, l)));
   const bySrc = (pred) => { const t = truth.filter(pred); return [t.filter((l) => found.includes(l)).length, t.length]; };
-  res.M1 = { recall: [found.length, truth.length], grep: bySrc((l) => l.source === "grep"), reading: bySrc((l) => l.source === "reading"), detectorBacked: bySrc((l) => !!l.detector),
+  const foundAdj = truth.filter((l) => found.includes(l) || equiv[l.id]);
+  res.M1 = { recall: [found.length, truth.length], recallAdjudicated: [foundAdj.length, truth.length], grep: bySrc((l) => l.source === "grep"), reading: bySrc((l) => l.source === "reading"), detectorBacked: bySrc((l) => !!l.detector),
     locationOnly: [truth.filter((l) => allItems.some((it) => it.page === l.page && matches({ ...it, rule: l.rule }, l))).length, truth.length],
     missed: truth.filter((l) => !found.includes(l)).map((l) => `${l.id} ${l.page} ${l.rule} ${l.at[0]} (${l.source})`) };
   // M2 precision, M3, M4
@@ -41,7 +42,7 @@ export function score(outputs, adjud = {}) {
     if (it.rule === "R-001") { r001.items++; if (!ok) r001.wrong++; }
   }
   res.items = allItems.length;
-  res.M2 = { strict: [tp, allItems.length], onFpLabel: onFp, unmatched, adjudicated: [adjTp, allItems.length], adjudicatedCount: Object.keys(adjud).length, unmatchedList };
+  res.M2 = { strict: [tp, allItems.length], onFpLabel: onFp, unmatched, adjudicated: [adjTp, allItems.length], adjudicatedCount: Object.keys(adjud).length, arguable: Object.values(adjud).filter((a) => a.verdict === "arguable").length, unmatchedList };
   res.M3 = { candidateItemsOnFpLabels: cand.wrong, candidateItems: cand.items };
   res.M4 = { r001Wrong: r001.wrong, r001Items: r001.items };
   const neg = pages.filter((p) => p.negativeControl).map((p) => p.id);
@@ -55,16 +56,18 @@ export function score(outputs, adjud = {}) {
 
 function load() {
   const outputs = {};
-  for (const p of pages) { const f = join(here, "raw", `${p.id}.json`); if (existsSync(f)) outputs[p.id] = JSON.parse(readFileSync(f, "utf8")); }
+  for (const p of pages) { const f = join(here, "runs", `${p.id}.output.json`); if (existsSync(f)) outputs[p.id] = JSON.parse(readFileSync(f, "utf8")); }
   const af = join(here, "adjudication.json");
-  return { outputs, adjud: existsSync(af) ? JSON.parse(readFileSync(af, "utf8")).items ?? {} : {} };
+  const aj = existsSync(af) ? JSON.parse(readFileSync(af, "utf8")) : {};
+  return { outputs, adjud: aj.items ?? {}, equiv: aj.recallEquivalent ?? {} };
 }
 function report(r) {
   const L = [];
   L.push(`items reported: ${r.items}`);
   L.push(`M1 recall (TP labels matched): ${r.M1.recall.join("/")} = ${pct(...r.M1.recall)}  [bar >= 80%: ${r.M1.recall[1] && r.M1.recall[0] / r.M1.recall[1] >= 0.8 ? "MET" : "NOT MET"}]`);
+  L.push(`   adjudicated recall (same defect reported at another location; written after the run, not strict): ${r.M1.recallAdjudicated.join("/")} = ${pct(...r.M1.recallAdjudicated)}`);
   L.push(`   by truth source: grep ${r.M1.grep.join("/")} (${pct(...r.M1.grep)}), reading ${r.M1.reading.join("/")} (${pct(...r.M1.reading)}), detector-backed ${r.M1.detectorBacked.join("/")} (${pct(...r.M1.detectorBacked)}); location-only (any rule) ${r.M1.locationOnly.join("/")} (${pct(...r.M1.locationOnly)})`);
-  L.push(`M2 precision of findings, strict: ${r.M2.strict.join("/")} = ${pct(...r.M2.strict)} (on an FP label: ${r.M2.onFpLabel}, matching no label: ${r.M2.unmatched}); after adjudication of unmatched items (written after seeing output): ${r.M2.adjudicated.join("/")} = ${pct(...r.M2.adjudicated)} (${r.M2.adjudicatedCount} adjudicated)`);
+  L.push(`M2 precision of findings, strict: ${r.M2.strict.join("/")} = ${pct(...r.M2.strict)} (on an FP label: ${r.M2.onFpLabel}, matching no label: ${r.M2.unmatched}); after adjudication of unmatched items (written after seeing output): ${r.M2.adjudicated.join("/")} = ${pct(...r.M2.adjudicated)} (${r.M2.adjudicatedCount} adjudicated, of which ${r.M2.arguable} arguable and counted as not correct)`);
   L.push(`M3 grep-candidate items on an FP label (innocent candidate kept as a finding): ${r.M3.candidateItemsOnFpLabels} of ${r.M3.candidateItems} candidate-rule items (${pct(r.M3.candidateItemsOnFpLabels, r.M3.candidateItems)})`);
   L.push(`M4 R-001 items not matching a TP label: ${r.M4.r001Wrong} of ${r.M4.r001Items}`);
   for (const [p, v] of Object.entries(r.M5)) L.push(`M5 negative control ${p}: ${v.run ? `${v.items} items, ${v.onTpLabel} on a TP label (page has ${v.tpLabels} TP labels)` : "not run"}`);
@@ -89,8 +92,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`self-test item ${WINDOW + 1} lines off: not matched -> ${c4 ? "ok" : "WRONG"}`);
     process.exit(ok ? 0 : 1);
   }
-  const { outputs, adjud } = load();
-  if (!Object.keys(outputs).length) { console.log("no raw outputs under verify/eval/raw/ yet (agent run pending)"); process.exit(0); }
-  const r = score(outputs, adjud); console.log(report(r));
+  const { outputs, adjud, equiv } = load();
+  if (!Object.keys(outputs).length) { console.log("no raw outputs under verify/eval/runs/ yet (agent run pending)"); process.exit(0); }
+  const r = score(outputs, adjud, equiv); console.log(report(r));
   const j = process.argv.indexOf("--json"); if (j > 0) writeFileSync(process.argv[j + 1], JSON.stringify(r, null, 1));
 }

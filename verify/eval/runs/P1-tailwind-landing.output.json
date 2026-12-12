@@ -1,0 +1,668 @@
+{
+  "page": "P1-tailwind-landing",
+  "items": [
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 28,
+      "quote": "<a class=\"toggleColour text-white no-underline hover:no-underline font-bold text-2xl lg:text-4xl\" href=\"#\">",
+      "why": "The header logo anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 51,
+      "quote": "<a class=\"inline-block py-2 px-4 text-black font-bold no-underline\" href=\"#\">Active</a>",
+      "why": "The nav \"Active\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 54,
+      "quote": "<a class=\"inline-block text-black no-underline hover:text-gray-800 hover:text-underline py-2 px-4\" href=\"#\">link</a>",
+      "why": "The nav \"link\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 57,
+      "quote": "<a class=\"inline-block text-black no-underline hover:text-gray-800 hover:text-underline py-2 px-4\" href=\"#\">link</a>",
+      "why": "The nav \"link\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 440,
+      "quote": "<a href=\"#\" class=\"flex flex-wrap no-underline hover:no-underline\">",
+      "why": "The card 1 link anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 462,
+      "quote": "<a href=\"#\" class=\"flex flex-wrap no-underline hover:no-underline\">",
+      "why": "The card 2 link anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 484,
+      "quote": "<a href=\"#\" class=\"flex flex-wrap no-underline hover:no-underline\">",
+      "why": "The card 3 link anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 628,
+      "quote": "<a class=\"text-pink-600 no-underline hover:no-underline font-bold text-2xl lg:text-4xl\" href=\"#\">",
+      "why": "The footer logo anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 644,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">FAQ</a>",
+      "why": "The footer \"FAQ\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 647,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Help</a>",
+      "why": "The footer \"Help\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 650,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Support</a>",
+      "why": "The footer \"Support\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 658,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Terms</a>",
+      "why": "The footer \"Terms\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 661,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Privacy</a>",
+      "why": "The footer \"Privacy\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 669,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Facebook</a>",
+      "why": "The footer \"Facebook\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 672,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Linkedin</a>",
+      "why": "The footer \"Linkedin\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 675,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Twitter</a>",
+      "why": "The footer \"Twitter\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 683,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Official Blog</a>",
+      "why": "The footer \"Official Blog\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 686,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">About Us</a>",
+      "why": "The footer \"About Us\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 689,
+      "quote": "<a href=\"#\" class=\"no-underline hover:underline text-gray-800 hover:text-pink-500\">Contact</a>",
+      "why": "The footer \"Contact\" anchor points at href=\"#\"; I read the whole tag and element (no data-toggle/target, no click attribute, no id) and both scripts (the scroll handler only recolours .toggleColour, the document click handler only toggles #nav-content via #nav-toggle), so nothing makes it a control."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 122,
+      "quote": "Lorem ipsum dolor sit amet",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 125,
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 415,
+      "quote": "Lorem ipsum dolor sit amet",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 418,
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 445,
+      "quote": "Lorem ipsum dolor sit amet.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 448,
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 467,
+      "quote": "Lorem ipsum dolor sit amet.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 470,
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 489,
+      "quote": "Lorem ipsum dolor sit amet.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 492,
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.",
+      "why": "Lorem ipsum dummy text shipped as visible page copy in index.html (a shipped page, not a fixture); I read the surrounding h3/p/card element to confirm it is body content, not an input placeholder."
+    },
+    {
+      "rule": "R-012",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 708,
+      "quote": "document.addEventListener(\"scroll\", function () {",
+      "why": "The scroll listener re-runs the class toggling on every scroll event; I read the whole handler (lines 708-742) and it has no requestAnimationFrame or other throttle."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 41,
+      "quote": "<button id=\"nav-toggle\" class=\"flex items-center p-1 text-pink-800 hover:text-gray-900 focus:outline-none focus:shadow-o",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 62,
+      "quote": "class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow opaci",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 82,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg fo",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 454,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 476,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 498,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 532,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 555,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 578,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 619,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg fo",
+      "why": "This interface button transition uses ease-in-out (off the base curve); I read the class list: it is a routine hover transition, not an endless loop, so the infinite/linear exemption does not apply."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 41,
+      "quote": "<button id=\"nav-toggle\" class=\"flex items-center p-1 text-pink-800 hover:text-gray-900 focus:outline-none focus:shadow-o",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 62,
+      "quote": "class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow opaci",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 82,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg fo",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 454,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 476,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 498,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 532,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 555,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 578,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "index.html",
+      "line": 619,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg fo",
+      "why": "hover:scale-105 sits on the hovered button itself (not a group-hover/peer-hover child), so the box under the pointer grows on hover."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 19,
+      "quote": "background: linear-gradient(90deg, #d53369 0%, #daae51 100%);",
+      "why": "The .gradient class is a linear-gradient fill used for the whole body background (line 23), the buttons and the heading rules; it is not a photo legibility fade, hairline or gradient text."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "index.html",
+      "line": 75,
+      "quote": "<p class=\"uppercase tracking-loose w-full\">What business are you?</p>",
+      "why": "Normal-size white text on the body gradient (#d53369 to #daae51): white on #d53369 is 4.66:1 but falls to about 3.3:1 mid-gradient and 2.07:1 at #daae51, so this 16px label is under 4.5:1 wherever it sits right of the far left edge."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "index.html",
+      "line": 454,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus",
+      "why": "White bold 16px button text on the .gradient fill (#d53369 to #daae51) is about 3.3:1 at the centre and 2.07:1 at the right end, below 4.5:1 for normal-size text; the same pair repeats on the Action/Sign Up buttons at 476, 498, 532, 555, 578 and on #navAction after scroll."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "index.html",
+      "line": 131,
+      "quote": "<a class=\"text-pink-500 underline\" href=\"https://undraw.co/\">undraw.co</a>",
+      "why": "text-pink-500 (#ec4899) link text on the white section is 3.53:1, below 4.5:1 for body-size text."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "index.html",
+      "line": 423,
+      "quote": "<a class=\"text-pink-500 underline\" href=\"https://undraw.co/\">undraw.co</a>",
+      "why": "text-pink-500 (#ec4899) link text on the white section is 3.53:1, below 4.5:1 for body-size text."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "index.html",
+      "line": 41,
+      "quote": "<button id=\"nav-toggle\" class=\"flex items-center p-1 text-pink-800 hover:text-gray-900 focus:outline-none focus:shadow-o",
+      "why": "The mobile menu button is a 24px (h-6 w-6) icon with p-1 padding, about 32px square, under the 44px target."
+    },
+    {
+      "rule": "R-036",
+      "method": "measure",
+      "file": "index.html",
+      "line": 62,
+      "quote": "class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow opaci",
+      "why": "At lg widths the nav \"Action\" button carries exactly the same white, bold, rounded-full, py-4 px-8 shadow styling as the hero \"Subscribe\" button (line 82), giving two equally loud primary buttons in the first screen."
+    },
+    {
+      "rule": "R-039",
+      "method": "judge",
+      "file": "index.html",
+      "line": 82,
+      "quote": "<button class=\"mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg fo",
+      "why": "The hero \"Subscribe\" button, the page's primary action, sits in no form and has no handler or link in the markup or scripts, so pressing it does nothing."
+    },
+    {
+      "rule": "R-043",
+      "method": "judge",
+      "file": "index.html",
+      "line": 48,
+      "quote": "<div class=\"w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black",
+      "why": "The navigation list is hidden below lg (class \"hidden\") and only the script at 748-779 removes that class, so with JavaScript off the menu links are unreachable on small screens."
+    },
+    {
+      "rule": "R-042",
+      "method": "judge",
+      "file": "index.html",
+      "line": 528,
+      "quote": "£0",
+      "why": "Pricing shows \"£0 for one user\" (and \"£x.99 / per user\" tiers at 551 and 574) with nothing on the page tracing these prices to a supplied source."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 88,
+      "quote": "<img class=\"w-full md:w-4/5 z-50\" src=\"hero.png\" />",
+      "why": "The hero image has no alt attribute."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 10,
+      "quote": "<meta name=\"description\" content=\"Simple landind page\" />",
+      "why": "The meta description is a stub with a typo (\"Simple landind page\"), not a real description of the page."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 22,
+      "quote": "</head>",
+      "why": "The head closes with no favicon link and no share image (og:image / twitter:image) meta."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 23,
+      "quote": "<body class=\"leading-normal tracking-normal text-white gradient\" style=\"font-family: 'Source Sans Pro', sans-serif;\">",
+      "why": "The body opens with no skip link, and the page has no <main> landmark (content sits in bare divs and sections between nav and footer)."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "index.html",
+      "line": 72,
+      "quote": "<div class=\"container px-3 mx-auto flex flex-wrap flex-col md:flex-row items-center\">",
+      "why": "The hero is the stock template skeleton: text column left (md:w-2/5, md:text-left) with a product image right (md:w-3/5)."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "index.html",
+      "line": 432,
+      "quote": "<h2 class=\"w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800\">",
+      "why": "A centred \"Title\" headline over three equal cards (md:w-1/3 each, eyebrow, title, two lines, button), followed by three equal pricing tiles: equal-tile sections form the page's main structure."
+    },
+    {
+      "rule": "R-057",
+      "method": "judge",
+      "file": "index.html",
+      "line": 538,
+      "quote": "<div class=\"flex flex-col w-5/6 lg:w-1/3 mx-auto lg:mx-0 rounded-lg bg-white mt-4 sm:-mt-6 shadow-lg z-10\">",
+      "why": "The Basic pricing card is a rounded-lg shadow-lg box that contains two further shadowed boxes (lines 539 and 549), a card inside a card."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 19,
+      "kept": 19
+    },
+    "R-002": {
+      "read": 10,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 10,
+      "kept": 10
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-012": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-016": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-019": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 10,
+      "kept": 10
+    },
+    "R-022": {
+      "read": 10,
+      "kept": 10
+    },
+    "R-023": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-029": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 0,
+      "kept": 0
+    }
+  },
+  "limits": "No rendered page, so these need a browser: R-034 (LCP/INP/CLS), R-035 (phone overflow and fold position), R-037 (characters per line), R-038 (computed radii), the screenshot parts of R-036 and R-051/R-052, and R-040/R-041/R-044/R-053/R-055/R-056 beyond what the markup shows. Contrast figures for text on the gradient are estimated from the gradient stops and the text position in the source. Touch-target sizes other than the menu button (nav links about 40px tall, footer text links) need measuring. R-018 was skipped: its gate is closed (html lang=\"en\", no RTL locale). R-004 had no hits (transitions only, no keyframes or animate- classes). All 10 R-002 hits were cleared on their own line by focus:shadow-outline; whether that class actually draws anything in the linked Tailwind 2.2.19 build needs checking on a rendered page. Line 75 (\"What business are you?\", uppercase, above the h1) and the \"xGETTING STARTED\" lines (442, 464, 486) look like eyebrow labels, but tracking-loose does not match the R-031 pattern and the rule needs a screenshot to confirm, so they are not reported. More filler copy that no grep pattern catches (\"Title\", \"Main Hero Message to sell yourself!\", \"Thing\", \"link\", \"Action\", \"£x.99\") is left to a human read."
+}

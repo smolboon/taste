@@ -1,0 +1,608 @@
+{
+  "page": "P4-rtl-resume",
+  "items": [
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 91,
+      "quote": "animation: float 9s ease-in-out infinite;",
+      "why": "Endless float animation on decorative orb 1; I searched the whole project for prefers-reduced-motion, motion-reduce:, motion-safe: and reducedMotion and found none, so this travel runs for users who asked for reduced motion."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 97,
+      "quote": "animation: float 11s ease-in-out infinite reverse;",
+      "why": "Endless float animation on orb 2 with no reduced-motion handling anywhere in the project (confirmed by searching all six files)."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 103,
+      "quote": "animation: float 8s ease-in-out infinite;",
+      "why": "Endless float animation on orb 3 with no reduced-motion handling anywhere in the project."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 270,
+      "quote": "animation: spin 20s linear infinite;",
+      "why": "The dashed profile ring spins forever (spin 20s linear infinite) and nothing disables it under prefers-reduced-motion."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 280,
+      "quote": "@apply w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse;",
+      "why": "The status dot pulses forever via animate-pulse with no motion-reduce: variant and no reduced-motion query in the project."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 292,
+      "quote": "animation: blink 0.9s step-end infinite;",
+      "why": "The typewriter cursor blinks endlessly (and main.js types and deletes text in a perpetual setTimeout loop) with no reduced-motion check in CSS or JS."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 307,
+      "quote": "animation: fadeInUp 0.7s ease-out forwards;",
+      "why": "Every hero item rises 24px into place with fadeInUp; I read the keyframes at lines 295-298 and found no reduced-motion override that drops the travel."
+    },
+    {
+      "rule": "R-012",
+      "method": "grep-candidate",
+      "file": "src/main.js",
+      "line": 58,
+      "quote": "window.addEventListener(",
+      "why": "A scroll listener (call split across lines 58-59) toggles header-scrolled on every scroll event; I read the handler at 60-62 and it has no requestAnimationFrame throttle, only passive:true."
+    },
+    {
+      "rule": "R-015",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 38,
+      "quote": "<h1 class=\"hero-item hero-delay-2 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] tracking-tight te",
+      "why": "The hero h1 uses lg:text-[3.25rem] (52px), which is not a §6.1 step (48 or 60) and is not on the same-line clear list."
+    },
+    {
+      "rule": "R-015",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 204,
+      "quote": "@apply text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 leading-tight;",
+      "why": "Stat labels use text-[10px], below the smallest scale step (12px) and not on the clear list."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 38,
+      "quote": "<h1 class=\"hero-item hero-delay-2 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] tracking-tight te",
+      "why": "The hero name heading is set font-extrabold (800), heavier than bold."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 85,
+      "quote": "<span class=\"text-white text-7xl font-black select-none\">${profile.name.charAt(0)}</span>",
+      "why": "The avatar initial is set font-black (900), heavier than bold."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 169,
+      "quote": "@apply text-3xl sm:text-4xl font-extrabold tracking-tight",
+      "why": ".section-title, used for every section h2, is font-extrabold (800)."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 200,
+      "quote": "@apply text-2xl font-extrabold text-primary-600 dark:text-primary-400;",
+      "why": ".stat-value numbers are font-extrabold (800)."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 148,
+      "quote": "<div class=\"relative pr-10 pb-10 last:pb-0 reveal\" style=\"transition-delay:${i * 100}ms\">",
+      "why": "The page is lang=\"fa\" dir=\"rtl\" (gate open), and the timeline item reserves its rail with physical pr-10 rather than ps-10."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 171,
+      "quote": "<div class=\"relative mr-1\">${itemsHtml}<div class=\"timeline-line\" aria-hidden=\"true\"></div></div>",
+      "why": "The timeline wrapper uses physical mr-1 on an RTL page; ms-1 is the logical form."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 89,
+      "quote": "@apply w-[min(520px,90vw)] h-[min(520px,90vw)] top-0 right-0 translate-x-1/4 -translate-y-1/4;",
+      "why": "Orb 1 is placed with physical right-0 (and a physical translate-x) on an RTL page instead of end-0/start-0."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 95,
+      "quote": "@apply w-[min(420px,80vw)] h-[min(420px,80vw)] top-1/2 left-0 -translate-x-1/4 -translate-y-1/2;",
+      "why": "Orb 2 is placed with physical left-0 on an RTL page."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 101,
+      "quote": "@apply w-[min(300px,70vw)] h-[min(300px,70vw)] bottom-0 right-1/4 translate-y-1/4;",
+      "why": "Orb 3 is placed with physical right-1/4 on an RTL page."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 229,
+      "quote": "@apply absolute top-2 bottom-0 right-[15px] w-px bg-slate-200 dark:bg-slate-700;",
+      "why": "The timeline line is pinned with physical right-[15px], so it would not mirror for an LTR locale; start-[15px] is the logical form."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 233,
+      "quote": "@apply absolute right-[9px] top-7 w-3.5 h-3.5 rounded-full",
+      "why": "The timeline dot is pinned with physical right-[9px], tied to the line above."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 274,
+      "quote": "@apply absolute top-1 left-1 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold z-10",
+      "why": "The status badge on the profile card is pinned with physical top-1 left-1 instead of end-1."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 291,
+      "quote": "@apply text-primary-500 mr-0.5 text-lg;",
+      "why": "The typewriter cursor pseudo-element is spaced with physical mr-0.5 rather than ms-0.5."
+    },
+    {
+      "rule": "R-019",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 317,
+      "quote": "@apply bg-gradient-to-l from-primary-600 via-primary-500 to-accent-500 bg-clip-text text-transparent;",
+      "why": ".gradient-text paints text with a gradient through bg-clip-text, and render.js:43 applies it to the hero typewriter line; no brief asks for the hero fade."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "src/style.css",
+      "line": 182,
+      "quote": "hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];",
+      "why": ".btn-primary itself lifts with hover:-translate-y-0.5; this is the hovered element, not a child under group-hover."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "src/style.css",
+      "line": 192,
+      "quote": "hover:-translate-y-0.5 active:scale-[0.98];",
+      "why": ".btn-outline itself lifts with hover:-translate-y-0.5 on the hovered box."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "src/style.css",
+      "line": 212,
+      "quote": "hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-0.5 hover:shadow-glow;",
+      "why": ".skill-tag chips lift themselves on hover (hover:-translate-y-0.5), so the hovered box moves."
+    },
+    {
+      "rule": "R-027",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 152,
+      "quote": "backdrop-blur-glass border border-slate-200/70 dark:border-slate-700/50",
+      "why": ".glass-card (translucent, backdrop-blur-glass) is the general surface for skill panels, experience cards, project cards, stat cards, the profile card and the contact panel, which goes well beyond the floating nav."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 84,
+      "quote": "<div class=\"w-full aspect-square rounded-2xl bg-gradient-to-br from-primary-500 via-primary-600 to-accent-500 flex items",
+      "why": "The avatar square is filled with a primary-to-accent bg-gradient-to-br, and no clearing pattern applies."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 216,
+      "quote": "<div class=\"absolute inset-0 bg-gradient-to-br from-primary-500/5 to-accent-500/5 pointer-events-none\"></div>",
+      "why": "The contact panel lays a full-bleed bg-gradient-to-br tint over the card as a fill."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 68,
+      "quote": "linear-gradient(rgba(68, 76, 231, 0.03) 1px, transparent 1px),",
+      "why": ".bg-mesh draws a graph-paper grid from two linear-gradients (lines 68-69) as page texture over no real chart or map."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 76,
+      "quote": "linear-gradient(rgba(128, 152, 249, 0.05) 1px, transparent 1px),",
+      "why": "The dark-mode .bg-mesh redraws the same graph-paper grid texture (lines 76-77)."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 90,
+      "quote": "background: radial-gradient(circle, rgba(68, 76, 231, 0.22) 0%, transparent 70%);",
+      "why": "Orb 1 is a radial-gradient fill used as a decorative background glow."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 96,
+      "quote": "background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, transparent 70%);",
+      "why": "Orb 2 is a radial-gradient decorative fill."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 102,
+      "quote": "background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);",
+      "why": "Orb 3 is a radial-gradient decorative fill."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 220,
+      "quote": "@apply h-full rounded-full bg-gradient-to-l from-primary-500 to-accent-500 transition-all duration-1000 ease-out;",
+      "why": "The skill progress fill is a bg-gradient-to-l from primary to accent rather than a flat palette fill."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 153,
+      "quote": "shadow-glass dark:shadow-glass-dark rounded-2xl",
+      "why": "The pattern had no hit, so I did the rule's follow-up look at each card: .glass-card declares a full border (line 152) plus the wide soft shadow-glass, so elevation is stated twice on every card."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "tailwind.config.js",
+      "line": 40,
+      "quote": "glow: '0 0 48px rgba(68, 76, 231, 0.18)',",
+      "why": "The shadow-glow token is a coloured glow with no offset (0 0 48px indigo), applied on hover to .icon-btn, .btn-primary and .skill-tag."
+    },
+    {
+      "rule": "R-031",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 125,
+      "quote": "<div class=\"section-badge\">${icons.code} مهارت‌ها</div>",
+      "why": "The pattern had no hit because the label is built as a badge, but the source order shows the small .section-badge pill \"مهارت‌ها\" sitting directly above the h2 section title."
+    },
+    {
+      "rule": "R-031",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 167,
+      "quote": "<div class=\"section-badge\">${icons.briefcase} سوابق</div>",
+      "why": "The .section-badge \"سوابق\" sits directly above the experience h2, which is an eyebrow label."
+    },
+    {
+      "rule": "R-031",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 204,
+      "quote": "<div class=\"section-badge\">${icons.layers} پروژه‌ها</div>",
+      "why": "The .section-badge \"پروژه‌ها\" sits directly above the projects h2, which is an eyebrow label."
+    },
+    {
+      "rule": "R-031",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 218,
+      "quote": "<div class=\"section-badge mx-auto\">تماس</div>",
+      "why": "The .section-badge \"تماس\" sits directly above the contact h2, which is an eyebrow label."
+    },
+    {
+      "rule": "R-031",
+      "method": "grep-candidate",
+      "file": "src/sections/render.js",
+      "line": 29,
+      "quote": "<div class=\"hero-item hero-delay-1 section-badge\">",
+      "why": "The hero opens with a .section-badge kicker \"آماده همکاری\" above the greeting and the h1 name."
+    },
+    {
+      "rule": "R-011",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 220,
+      "quote": "@apply h-full rounded-full bg-gradient-to-l from-primary-500 to-accent-500 transition-all duration-1000 ease-out;",
+      "why": "The pattern missed this because transition-all hides the property: I read lines 220-226, and the progress fill transitions width from 0 to var(--progress), which animates a layout property."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 30,
+      "quote": "<section id=\"hero\" class=\"min-h-[88vh] flex items-center mb-32 scroll-mt-28\"></section>",
+      "why": "Each section is spaced with mb-32 (128px) and main uses pt-28 (112px), both above the 96px ceiling of the closed §6.2 scale."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "src/style.css",
+      "line": 178,
+      "quote": "@apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl",
+      "why": "Main buttons use px-7 py-3.5 (28px/14px) and gap-2.5 (10px), all off the §6.2 scale; §6.2 sets 12px sides and 8px top and bottom."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "src/style.css",
+      "line": 317,
+      "quote": "@apply bg-gradient-to-l from-primary-600 via-primary-500 to-accent-500 bg-clip-text text-transparent;",
+      "why": "Computed from the config colours: the gradient-text end stop accent-500 #0ea5e9 on the slate-50 #f8fafc page is 2.65:1, under even the 3:1 large-text minimum."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "src/style.css",
+      "line": 275,
+      "quote": "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400",
+      "why": "The status badge \"آنلاین\" is 12px text in emerald-600 #059669 on emerald-50 #ecfdf5, which computes to 3.58:1, under the 4.5:1 body-text threshold."
+    },
+    {
+      "rule": "R-038",
+      "method": "measure",
+      "file": "src/sections/render.js",
+      "line": 84,
+      "quote": "<div class=\"w-full aspect-square rounded-2xl bg-gradient-to-br from-primary-500 via-primary-600 to-accent-500 flex items",
+      "why": "The avatar is rounded-2xl (16px) inside a rounded-2xl glass card with p-6 (24px) gap; inner = 16 − 24 is at most 2, so the inner shape should be square rather than matching the outer curve."
+    },
+    {
+      "rule": "R-041",
+      "method": "judge",
+      "file": "src/style.css",
+      "line": 260,
+      "quote": "opacity-0 group-hover:opacity-100 transition-all duration-300",
+      "why": "The project overlay, including its only \"مشاهده\" external link (render.js:189), shows only on group-hover:opacity-100, with no focus-within or touch equivalent, so keyboard and touch users tab onto an invisible link or never see it."
+    },
+    {
+      "rule": "R-043",
+      "method": "judge",
+      "file": "index.html",
+      "line": 30,
+      "quote": "<section id=\"hero\" class=\"min-h-[88vh] flex items-center mb-32 scroll-mt-28\"></section>",
+      "why": "Every section ships empty and is filled only by renderAll() in main.js, so with JavaScript off the page has no content."
+    },
+    {
+      "rule": "R-043",
+      "method": "judge",
+      "file": "src/style.css",
+      "line": 239,
+      "quote": "@apply opacity-0 translate-y-6 transition-all duration-700 ease-out;",
+      "why": ".reveal starts at opacity-0 and becomes visible only when an IntersectionObserver adds .visible; .hero-item (line 306) also starts at opacity:0."
+    },
+    {
+      "rule": "R-053",
+      "method": "judge",
+      "file": "src/sections/render.js",
+      "line": 124,
+      "quote": "<div class=\"reveal mb-12\">",
+      "why": "Every section header, card, tag, bar and timeline item carries the same .reveal fade-and-rise-24px entrance (style.css:238-244), with only staggered delays."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "src/data/content.js",
+      "line": 18,
+      "quote": "{ value: '+۳', label: 'سال تجربه' },",
+      "why": "The hero stats (+3 years, +20 projects, +10 collaborations) are invented numbers shown with no sample label, and a visitor could believe them."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "src/data/content.js",
+      "line": 38,
+      "quote": "{ name: 'توسعه فرانت‌اند', level: 92 },",
+      "why": "The skill-level percentages (92%, 95%, 88%…) are invented, believable figures with no sample marking."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 11,
+      "quote": "<body class=\"font-sans text-slate-800 dark:text-slate-100 transition-all duration-300 min-h-screen\">",
+      "why": "The body opens with decorative layers and the header, and no skip link to main is present anywhere in the source."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 10,
+      "quote": "</head>",
+      "why": "The head closes with a title, description and favicon but no share image (og:image) or other Open Graph tags."
+    },
+    {
+      "rule": "R-055",
+      "method": "judge",
+      "file": "src/sections/render.js",
+      "line": 85,
+      "quote": "<span class=\"text-white text-7xl font-black select-none\">${profile.name.charAt(0)}</span>",
+      "why": "A gradient square with the name's first letter stands in for the missing profile photo."
+    },
+    {
+      "rule": "R-055",
+      "method": "judge",
+      "file": "src/data/content.js",
+      "line": 68,
+      "quote": "encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"240\" viewBox=\"0 0 400 240\"><defs><linear",
+      "why": "The project \"images\" are generated gradient SVGs with the title written on them, standing in for real project screenshots."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "src/sections/render.js",
+      "line": 61,
+      "quote": "<div class=\"hero-item hero-delay-5 grid grid-cols-3 gap-2 sm:gap-3 max-w-md mb-8 min-w-0\">",
+      "why": "The hero follows the big-stat skeleton: text block, a portrait card beside it, and a strip of three equal stat tiles (extrabold figure over a 10px caption)."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-002": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 11,
+      "kept": 7
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-012": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-016": {
+      "read": 5,
+      "kept": 4
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 11,
+      "kept": 9
+    },
+    "R-019": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-023": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 3,
+      "kept": 1
+    },
+    "R-028": {
+      "read": 10,
+      "kept": 8
+    },
+    "R-029": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 5,
+      "kept": 5
+    }
+  },
+  "limits": "No rendered page was available, so I did not measure R-032 touch targets (src/icons.js, which sizes the icons, is not in the pack), R-034 performance, R-035 phone overflow, R-036 primary actions in the first screen beyond reading the markup (one btn-primary, one btn-outline), or R-037 line length for Persian text. R-033 covers only colour pairs computed from the config; text over translucent glass, orbs and the project-image overlay needs a render. R-039 (whether assets/resume.pdf exists and downloads) could not be checked, and R-052 and R-056 need screenshots. Counting notes: R-004 rejects @keyframes definitions (284, 295, 300) as duplicates of their animation lines and the unused tailwind.config.js:43 animation config. R-016 rejects the @font-face weight 800 (font loading). R-018 rejects the two IntersectionObserver rootMargin hits in main.js (they are not CSS, and their left and right values are equal). R-021: all 5 hits are cleared on the same line by 'infinite'. R-027 rejects the nav bar and mobile nav menu (navigation blur is allowed). R-028: 3 hits are cleared on the same line (mask-image at 71, to-transparent at 259, bg-clip-text at 317), and 69 and 77 are folded into 68 and 76. R-012 counts a call split across two lines that line-by-line rg misses. Rows for R-011, R-025, R-029 and R-031 count source reads with no pattern hit: transition-all hides width, Tailwind spacing steps fall off the §6.2 scale, the border-plus-shadow card look, and badge-style eyebrows found by DOM order instead of a screenshot. Persian template placeholders ('نام شما', 'لوگو شما', the sample bio) are obvious template slots for a resume template, not English filler, so I did not report them under R-009."
+}

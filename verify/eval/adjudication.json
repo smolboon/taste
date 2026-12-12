@@ -1,0 +1,485 @@
+{
+ "note": "post-run, single adjudicator who wrote the labels, not blind; see changes/T-018.md",
+ "recallEquivalent": {
+  "L024": "R-004 is a project-level rule; the agent reported it on the 7 motion declarations in style.css instead of the tailwind.config.js entry",
+  "L101": "same defect (one reveal on every block) reported at src/sections/render.js:124 instead of main.js:102/120"
+ },
+ "items": {
+  "P1-tailwind-landing#51": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#52": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#53": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#54": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#55": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#56": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#58": {
+   "verdict": "arguable",
+   "why": "hamburger menu hidden below lg until a script toggles it: a normal pattern, R-043 is about content"
+  },
+  "P1-tailwind-landing#59": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#61": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#62": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#63": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#64": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P1-tailwind-landing#65": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#37": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#38": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#39": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#40": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#41": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#51": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#52": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#53": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#54": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#55": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#56": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#57": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#58": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#75": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#76": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#83": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P2-bootstrap-agency#84": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#22": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#24": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#26": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#27": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#31": {
+   "verdict": "arguable",
+   "why": "figures are invented, but the footer carries a sample label (the agent said so)"
+  },
+  "P3-rtl-shoe-store#32": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#33": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#34": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#35": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P3-rtl-shoe-store#36": {
+   "verdict": "arguable",
+   "why": "split hero judged from markup only"
+  },
+  "P4-rtl-resume#36": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#37": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#41": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#42": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#43": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#44": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#45": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#46": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#47": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#48": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#49": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#51": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#52": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#53": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#54": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#55": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#56": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#57": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#58": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P4-rtl-resume#59": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#70": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#71": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#72": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#73": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#75": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#76": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#77": {
+   "verdict": "arguable",
+   "why": "contacts block collapsed behind a toggle by design on small screens"
+  },
+  "P5-plain-portfolio#78": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#82": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#83": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P5-plain-portfolio#84": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#13": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#14": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#15": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#16": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#17": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#18": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#19": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#20": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#21": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#22": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#23": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#24": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P6-react-landing#25": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#12": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#13": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#14": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#15": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#16": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#17": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#18": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#19": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#20": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#22": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#24": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#25": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#26": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#27": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#28": {
+   "verdict": "arguable",
+   "why": "no <main> in app.component.html, but a routed page may supply one"
+  },
+  "P7-angular-app#29": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P7-angular-app#32": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#3": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#8": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#9": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#10": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#11": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#12": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#13": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#14": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#15": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#16": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#17": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#18": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#19": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#20": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#21": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#22": {
+   "verdict": "arguable",
+   "why": "equal-tile grid is the page's argument, but R-051 needs a template skeleton, a stretch for a demo grid"
+  },
+  "P8-tailwind-react-starter#23": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  },
+  "P8-tailwind-react-starter#24": {
+   "verdict": "TP",
+   "why": "checked against the pinned source / recomputed"
+  }
+ }
+}

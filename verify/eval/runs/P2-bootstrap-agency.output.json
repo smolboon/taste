@@ -1,0 +1,812 @@
+{
+  "page": "P2-bootstrap-agency",
+  "items": [
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 52,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 61,
+      "quote": "<p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo invent",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 69,
+      "quote": "<p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo invent",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 77,
+      "quote": "<p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo invent",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 87,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 188,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 198,
+      "quote": "<div class=\"timeline-body\"><p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut volup",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 208,
+      "quote": "<div class=\"timeline-body\"><p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut volup",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 218,
+      "quote": "<div class=\"timeline-body\"><p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut volup",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 228,
+      "quote": "<div class=\"timeline-body\"><p class=\"text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut volup",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 250,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 285,
+      "quote": "<div class=\"col-lg-8 mx-auto text-center\"><p class=\"large text-muted\">Lorem ipsum dolor sit amet, consectetur adipisicin",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 313,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 401,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 403,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 436,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 438,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 471,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 473,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 506,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 508,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 541,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 543,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 576,
+      "quote": "<p class=\"item-intro text-muted\">Lorem ipsum dolor sit amet consectetur.</p>",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "dist/index.html",
+      "line": 578,
+      "quote": "<p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolo",
+      "why": "Latin dummy text shipped as visible copy in the built page (dist/index.html, not a test or fixture); read the element and it is body or subheading copy, not an input placeholder."
+    },
+    {
+      "rule": "R-011",
+      "method": "grep-candidate",
+      "file": "src/scss/components/_navbar.scss",
+      "line": 55,
+      "quote": "transition: padding-top 0.3s ease-in-out,",
+      "why": "Navbar transitions padding-top and padding-bottom (layout properties that reflow the bar) on scroll-shrink; read the #mainNav rule and the .navbar-shrink state that changes the padding."
+    },
+    {
+      "rule": "R-011",
+      "method": "grep-candidate",
+      "file": "src/scss/components/_navbar.scss",
+      "line": 64,
+      "quote": "transition: height 0.3s ease-in-out;",
+      "why": "Brand logo animates height (a size property) when the navbar shrinks; read the img rule and the .navbar-shrink override to 1.5rem."
+    },
+    {
+      "rule": "R-012",
+      "method": "grep-candidate",
+      "file": "dist/js/scripts.js",
+      "line": 30,
+      "quote": "document.addEventListener('scroll', navbarShrink);",
+      "why": "Scroll listener calls navbarShrink on every scroll event with no requestAnimationFrame throttle; read the handler (lines 13-24), which queries the DOM and toggles a class each time."
+    },
+    {
+      "rule": "R-015",
+      "method": "grep-candidate",
+      "file": "src/scss/sections/_timeline.scss",
+      "line": 147,
+      "quote": "font-size: 13px;",
+      "why": "13px is off the type scale; read the rule: it sets the 'Be Part Of Our Story!' timeline circle heading at desktop widths."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "src/scss/sections/_portfolio.scss",
+      "line": 25,
+      "quote": "transition: opacity ease-in-out 0.25s;",
+      "why": "Portfolio hover overlay fades with ease-in-out, off the base curve; read the rule: a routine interface hover transition, not an endless loop."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "src/scss/components/_navbar.scss",
+      "line": 55,
+      "quote": "transition: padding-top 0.3s ease-in-out,",
+      "why": "Navbar padding transition uses ease-in-out (continued on line 56 for padding-bottom); read the rule: a routine state change on scroll."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "src/scss/components/_navbar.scss",
+      "line": 60,
+      "quote": "transition: font-size 0.3s ease-in-out;",
+      "why": "Brand font-size transition uses ease-in-out; read the rule: a routine navbar shrink state change."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "src/scss/components/_navbar.scss",
+      "line": 64,
+      "quote": "transition: height 0.3s ease-in-out;",
+      "why": "Logo height transition uses ease-in-out; read the rule: a routine navbar shrink state change."
+    },
+    {
+      "rule": "R-023",
+      "method": "grep-candidate",
+      "file": "src/scss/_global.scss",
+      "line": 40,
+      "quote": "font-style: italic;",
+      "why": "Every section subheading (h3.section-subheading) is set in italic; read the rule: interface subheadings, not a quotation or a work title."
+    },
+    {
+      "rule": "R-023",
+      "method": "grep-candidate",
+      "file": "src/scss/sections/_masthead.scss",
+      "line": 18,
+      "quote": "font-style: italic;",
+      "why": "Hero subheading 'Welcome To Our Studio!' is italic (repeated at line 40 for the md breakpoint); read both rules: interface copy, not a quotation."
+    },
+    {
+      "rule": "R-023",
+      "method": "grep-candidate",
+      "file": "src/scss/sections/_portfolio.scss",
+      "line": 53,
+      "quote": "font-style: italic;",
+      "why": "Portfolio caption category labels (Illustration, Graphic Design...) are italic; read the rule: interface labels."
+    },
+    {
+      "rule": "R-023",
+      "method": "grep-candidate",
+      "file": "src/scss/sections/_portfolio.scss",
+      "line": 77,
+      "quote": "font-style: italic;",
+      "why": "Modal intro line (p.item-intro) is italic; read the rule: interface body copy, not a quotation."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "src/scss/components/_buttons.scss",
+      "line": 17,
+      "quote": "height: 2.5rem;",
+      "why": "Social icon buttons (.btn-social, used in the team and footer rows) are 2.5rem = 40px square, under the 44px target, read from the stylesheet rather than measured on a render."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "src/scss/variables/_colors.scss",
+      "line": 15,
+      "quote": "$min-contrast-ratio: 1.5;",
+      "why": "Lowering Bootstrap's $min-contrast-ratio to 1.5 lets white text sit on the #ffc800 primary buttons (computed 1.55:1 for white on #ffc800, below 4.5:1 for 18px bold button labels)."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "src/scss/sections/_contact.scss",
+      "line": 50,
+      "quote": "color: $gray-400;",
+      "why": "Placeholder text is $gray-400 (Bootstrap default #ced4da) on the white form-control, computed 1.49:1, far below 4.5:1, and the placeholder is each field's only label."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "dist/index.html",
+      "line": 87,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "text-muted subheading (Bootstrap 5 default #6c757d) on the bg-light (#f8f9fa) Portfolio section computes to 4.45:1, under 4.5:1 for 16px text (assumes Bootstrap 5.2 default colours)."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "dist/index.html",
+      "line": 250,
+      "quote": "<h3 class=\"section-subheading text-muted\">Lorem ipsum dolor sit amet consectetur.</h3>",
+      "why": "Same text-muted on bg-light pairing in the Team section (also lines 257, 267, 277, 285) computes to 4.45:1, under 4.5:1 (assumes Bootstrap 5.2 default colours)."
+    },
+    {
+      "rule": "R-039",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 322,
+      "quote": "<form id=\"contactForm\" data-sb-form-api-token=\"API_TOKEN\">",
+      "why": "The contact form, the page's main conversion action, posts to SB Forms with the literal token API_TOKEN, and its success message says the form must still be activated, so submitting cannot reach anyone."
+    },
+    {
+      "rule": "R-042",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 294,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/microsoft.svg\" alt=\"...\" aria-label=",
+      "why": "Microsoft logo shown as a client with nothing on the page or in the brief supporting the claim."
+    },
+    {
+      "rule": "R-042",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 297,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/google.svg\" alt=\"...\" aria-label=\"Go",
+      "why": "Google logo shown as a client with nothing on the page or in the brief supporting the claim."
+    },
+    {
+      "rule": "R-042",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 300,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/facebook.svg\" alt=\"...\" aria-label=\"",
+      "why": "Facebook logo shown as a client with nothing on the page or in the brief supporting the claim."
+    },
+    {
+      "rule": "R-042",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 303,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/ibm.svg\" alt=\"...\" aria-label=\"IBM L",
+      "why": "IBM logo shown as a client with nothing on the page or in the brief supporting the claim."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 327,
+      "quote": "<input class=\"form-control\" id=\"name\" type=\"text\" placeholder=\"Your Name *\" data-sb-validations=\"required\" />",
+      "why": "Name input has no <label> or aria-label; its only label is the placeholder 'Your Name *'."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 332,
+      "quote": "<input class=\"form-control\" id=\"email\" type=\"email\" placeholder=\"Your Email *\" data-sb-validations=\"required,email\" />",
+      "why": "Email input has no <label> or aria-label; its only label is the placeholder 'Your Email *'."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 338,
+      "quote": "<input class=\"form-control\" id=\"phone\" type=\"tel\" placeholder=\"Your Phone *\" data-sb-validations=\"required\" />",
+      "why": "Phone input has no <label> or aria-label; its only label is the placeholder 'Your Phone *'."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 345,
+      "quote": "<textarea class=\"form-control\" id=\"message\" placeholder=\"Your Message *\" data-sb-validations=\"required\"></textarea>",
+      "why": "Message textarea has no <label> or aria-label; its only label is the placeholder 'Your Message *'."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 256,
+      "quote": "<h4>Parveen Anand</h4>",
+      "why": "Invented team member 'Parveen Anand, Lead Designer' presented as real, with no sample label."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 266,
+      "quote": "<h4>Diana Petersen</h4>",
+      "why": "Invented team member 'Diana Petersen, Lead Marketer' presented as real, with no sample label."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 276,
+      "quote": "<h4>Larry Parker</h4>",
+      "why": "Invented team member 'Larry Parker, Lead Developer' presented as real, with no sample label."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 195,
+      "quote": "<h4>2009-2011</h4>",
+      "why": "Invented company history (dates 2009-2011, March 2011, December 2015, July 2020 and their milestones) shown as fact with no sample label."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 6,
+      "quote": "<meta name=\"description\" content=\"\" />",
+      "why": "Meta description is empty (and meta author on line 7 is empty)."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 18,
+      "quote": "</head>",
+      "why": "The head closes with no share image (no og:image or twitter:image meta)."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 19,
+      "quote": "<body id=\"page-top\">",
+      "why": "No skip link after <body>, and the page has no <main> landmark wrapping the sections."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 383,
+      "quote": "<a class=\"link-dark text-decoration-none me-3\" href=\"#!\">Privacy Policy</a>",
+      "why": "Privacy Policy and Terms of Use (line 384) links point at '#!', so there is no real privacy or terms page."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 23,
+      "quote": "<a class=\"navbar-brand\" href=\"#page-top\"><img src=\"assets/img/navbar-logo.svg\" alt=\"...\" /></a>",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 97,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/1.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 112,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/2.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 127,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/3.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 142,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/4.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 157,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/5.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 172,
+      "quote": "<img class=\"img-fluid\" src=\"assets/img/portfolio/6.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 192,
+      "quote": "<div class=\"timeline-image\"><img class=\"rounded-circle img-fluid\" src=\"assets/img/about/1.jpg\" alt=\"...\" /></div>",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 202,
+      "quote": "<div class=\"timeline-image\"><img class=\"rounded-circle img-fluid\" src=\"assets/img/about/2.jpg\" alt=\"...\" /></div>",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 212,
+      "quote": "<div class=\"timeline-image\"><img class=\"rounded-circle img-fluid\" src=\"assets/img/about/3.jpg\" alt=\"...\" /></div>",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 222,
+      "quote": "<div class=\"timeline-image\"><img class=\"rounded-circle img-fluid\" src=\"assets/img/about/4.jpg\" alt=\"...\" /></div>",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 255,
+      "quote": "<img class=\"mx-auto rounded-circle\" src=\"assets/img/team/1.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 265,
+      "quote": "<img class=\"mx-auto rounded-circle\" src=\"assets/img/team/2.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 275,
+      "quote": "<img class=\"mx-auto rounded-circle\" src=\"assets/img/team/3.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 294,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/microsoft.svg\" alt=\"...\" aria-label=",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 297,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/google.svg\" alt=\"...\" aria-label=\"Go",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 300,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/facebook.svg\" alt=\"...\" aria-label=\"",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 303,
+      "quote": "<a href=\"#!\"><img class=\"img-fluid img-brand d-block mx-auto\" src=\"assets/img/logos/ibm.svg\" alt=\"...\" aria-label=\"IBM L",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description and the enclosing link's accessible name is '...'."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 402,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/1.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 437,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/2.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 472,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/3.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 507,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/4.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 542,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/5.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 577,
+      "quote": "<img class=\"img-fluid d-block mx-auto\" src=\"assets/img/portfolio/6.jpg\" alt=\"...\" />",
+      "why": "Image alt text is the placeholder '...', so screen readers announce no description."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 54,
+      "quote": "<div class=\"row text-center\">",
+      "why": "Services is a centred headline over three equal tiles (icon in a circle, short title, two lines of copy), the template skeleton."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "dist/index.html",
+      "line": 252,
+      "quote": "<div class=\"row\">",
+      "why": "Team is a second section built from three equal tiles (photo, name, role, social icons), so equal-tile sections make up most of the page's structure along with the six-tile portfolio grid."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-002": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 25,
+      "kept": 25
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-012": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-016": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-019": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 5,
+      "kept": 4
+    },
+    "R-022": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-023": {
+      "read": 5,
+      "kept": 4
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-029": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 0,
+      "kept": 0
+    }
+  },
+  "limits": "No rendered page, so these could not be checked: R-034 (performance), R-035 (phone overflow and fold), R-036 (primary actions in the first screen; the source shows only one, 'Tell Me More'), R-037 (characters per line), R-038 (computed radii), R-040, R-041, R-043, R-044, R-046 (interaction, keyboard, no-JS, greyscale and empty states), R-045, R-052, R-053 to R-057 (screenshot judgements). R-032 and R-033 were read from the stylesheets and computed with Bootstrap 5.2 default colours, not measured on a render; other colour pairs (navbar links, footer) were not checked. The Bootstrap and Font Awesome CSS is not in the pack, so contrast and target sizes they set are unverified. R-018 is skipped because its right-to-left gate does not open (lang=\"en\"). R-004 had no hits: the page uses transitions but no keyframes or animation declarations. Two hits were merged into the line above them rather than reported twice: R-021 _navbar.scss:56 is the same declaration as line 55, and R-023 _masthead.scss:40 is the same element as line 18. R-001's pattern does not match href=\"#!\", so the 15 '#!' links (team and footer social buttons, client logos, privacy and terms) are not counted under R-001 even though they lead nowhere; only privacy and terms are reported, under R-049. R-031 had no hits; the italic masthead subheading 'Welcome To Our Studio!' (index.html:42) sits above the hero heading, but confirming it as an eyebrow needs a screenshot."
+}
