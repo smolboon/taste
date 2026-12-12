@@ -348,3 +348,31 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Measured on: 2026-12-12 CET, box, Linux x86_64, Node v24.22.1, ripgrep on PATH; corpus at the pins in `verify/corpus.json`.
 - CI: pending at the time of writing (run ids appended below after push).
 - CI (appended): PR #7 head `bc2e9af`, pull_request run 48980037303 (started 14:30 CET): `docs`, `label-provenance` (430 labelled lines read at pinned commits, 0 absent), `paraphrase-embedding-report`, `corpus-sweep` all success. The run for this CI-note commit is recorded on PR #7.
+
+## 2026-12-12 (REVIEW-6 fixes on `taste/review6-fixes`, stacked on `taste/review5-fixes`)
+
+- Cause: REVIEW-6 (blind, `6bdc51e`) scored #7 at 5.5 (QA lowest) and judged #6 and #7 OK to merge on the owner's say-so. Owner asked for its open items on a new draft PR stacked on #7. Decision D-019; tasks T-012 to T-017; proof in `changes/T-012.md` to `T-017.md`.
+- Code commit `ff2edb4`; docs commit on top. Builder re-score, unverified.
+- Gate decisions: R-009 `grep-finding` to `grep-candidate` (pooled 49/226, 21.7% > 20%); R-022 `grep-candidate` to `grep-finding` (25 labelled lines on the current pattern hash, 0 FP; promoted only after the pattern binding landed). R-001 stays a candidate.
+- Commands, all run on `ff2edb4` on the box (Node v24.22.1, ripgrep on PATH), exit codes:
+
+| Command | Exit |
+|---|---|
+| `node scripts/check-size.mjs` and `--self-test` | 0 / 0 (taste.md 120,860 B; report only, no cap) |
+| `node scripts/check-outline.mjs` and `--self-test` | 0 / 0 |
+| `node scripts/corpus-sweep.mjs --fetch --set review6` (new set, 15 repos, sparse) | 0 |
+| `node scripts/check-rules.mjs --require-rg --require-corpus` | 0 (57 rules · grep-finding 1, grep-candidate 30, measure 7, judge 19 · 2,139 labelled lines read at pinned commits, 0 absent) |
+| `node scripts/check-rules.mjs --self-test` | 0 (52 mutations rejected, baseline passes; G1, G2, G3, G6 each rejected for the stated reason) |
+| `node scripts/check-overlap.mjs --self-test` / `node scripts/check-overlap.mjs` | 0 / 0 |
+| `node scripts/check-paraphrase-gate.mjs --self-test` / `--negative-control` / `--top 20` | 0 / 0 / 0 (5/16 caught, 0/14 FP; Tier A 0 ≤ 0, short 4 ≤ 4) |
+| `/workspace/taste-review/venv/bin/python scripts/paraphrase-embed.py --self-test` | 0 (Tier B 8/16, 0/14 FP; report only) |
+| `node scripts/derive-review5-labels.mjs` / `node scripts/derive-review6-labels.mjs --r001 …labels-all.json` | 0 / 0 (count checks equal the reviewers') |
+| `node scripts/rule-quality.mjs --md` | 0 |
+
+- R-009 re-measure: pooled labels on the unchanged pattern 49 FP in 226 (REVIEW-4 1/8, REVIEW-5 3/16, REVIEW-6 strict 45/202) = 21.7%. After the exemption, the REVIEW-6 lines give 162 reported, 0 FP (in-sample; not counted).
+- R-001 re-measure (old matcher at `6bdc51e` vs new, REVIEW-5 and REVIEW-6 labels): REVIEW-6 lines reported TP/FP 1,407/49 to 1,417/27 (3.4% to 1.9% FP; 24 of the 27 are visibly disabled links); true dead links cleared 10 to 0; REVIEW-5 lines 222/0 to 222/0. In-sample.
+- Corpus effect of the wider test-file skip and the R-018 changes: reported hits on tuning, held-out and review5 sets unchanged (279, 1,377, 1,319); R-018 mirror skips 0 on all four sets.
+- Overall before to after: 5.5 (24 QA) to 5.5 (24 QA), builder claim. Domain changes: 7 Skills / tools +0.5, 19 Hygiene +0.5, 23 Verifiability +0.5; the rest unchanged.
+- Needs the owner: make `label-provenance` a required status check and protect `main`. Not done; no repository setting was changed.
+- Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
+- CI: pending at the time of writing (run ids appended below after push).
