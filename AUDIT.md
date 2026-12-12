@@ -16,7 +16,7 @@ Audit date: 2026-12-12 (builder re-score of the REVIEW-5 fix branch `taste/revie
 | Previous audit | Post-merge re-score of `main` `523630e` (PR #6): 5.0 (24 QA and 25 Merge readiness tied). REVIEW-5 of `b40f65f`: 5.0 (same two) |
 | Scored domains at target (≥ 9.5) | 0/15 |
 | Merge blocked by a drop ≥ 0.3? | no drop. REVIEW-5's four blockers and its P3 fetch item are fixed on this branch (D-018, changes/T-007 to T-011), not yet re-reviewed. R-001 is a `grep-candidate` again |
-| CI | this branch: see AUDIT-LOG.md 2026-12-12 (run ids added after push). `main` `523630e`: push run 48839604904 success. Local gate on `2f6619e` plus docs: every blocking command exit 0, including `check-rules --require-rg --require-corpus` |
+| CI | this branch: PR #7 head `bc2e9af`, pull_request run 48980037303: all four jobs (`docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep`) success. `main` `523630e`: push run 48839604904 success. Local gate on `2f6619e` plus docs: every blocking command exit 0, including `check-rules --require-rg --require-corpus` |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|

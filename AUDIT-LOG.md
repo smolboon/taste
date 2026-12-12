@@ -347,3 +347,4 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Overall before → after: 5.0 (24 QA and 25 Merge readiness, tied) → 5.0 (25 Merge readiness), builder claim.
 - Measured on: 2026-12-12 CET, box, Linux x86_64, Node v24.22.1, ripgrep on PATH; corpus at the pins in `verify/corpus.json`.
 - CI: pending at the time of writing (run ids appended below after push).
+- CI (appended): PR #7 head `bc2e9af`, pull_request run 48980037303 (started 14:30 CET): `docs`, `label-provenance` (430 labelled lines read at pinned commits, 0 absent), `paraphrase-embedding-report`, `corpus-sweep` all success. The run for this CI-note commit is recorded on PR #7.
