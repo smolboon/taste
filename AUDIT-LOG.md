@@ -414,3 +414,4 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Local gates: all exit 0 (list in `changes/T-020.md`, follow-up section). taste.md size, report only: 122,969 B (unchanged).
 - No release, no tag, nothing merged, no repository setting changed.
 
+- CI (follow-up): head `0306d66`, pull_request run 49008609985: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success; the new steps (four self-tests in `docs`; eval2 fetch, round-2 label check, its mutation self-test, agent-folder check in `label-provenance`) all success.
