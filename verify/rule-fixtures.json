@@ -11,6 +11,17 @@
    "<a href=\"/pricing\">Pricing</a>",
    "<a href=\"#faq\">FAQ</a>",
    "<a href=\"/\">Home</a>"
+  ],
+  "clearPos": [
+   "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\">",
+   "<a href=\"#\" role=\"button\" data-bs-toggle=\"dropdown\">Menu</a>",
+   "<a href=\"#\" (click)=\"open($event)\">Open</a>",
+   "<a href=\"javascript:void(0)\" @click=\"toggle\">Toggle</a>",
+   "<a class=\"dropdown-toggle\" href=\"#\">More</a>"
+  ],
+  "clearNeg": [
+   "<a class=\"dropdown-item\" href=\"#\">Show All Alerts</a>",
+   "<a href=\"#\" class=\"social-icon\"><i class=\"fab fa-github\"></i></a>"
   ]
  },
  "R-002": {

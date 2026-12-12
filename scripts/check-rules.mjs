@@ -3,6 +3,8 @@
 //   node scripts/check-rules.mjs                check taste.md §8 against verify/rule-fixtures.json and verify/rule-meta.json
 //   node scripts/check-rules.mjs --require-rg   fail if ripgrep is missing (CI uses this)
 //   node scripts/check-rules.mjs --self-test    negative controls: each mutation below must make the check fail
+//   node scripts/check-rules.mjs --require-corpus  fail unless every labelled file:line was read from .corpus at its pinned commit (CI)
+//   node scripts/check-rules.mjs --print-label-pins  print the sha256 of each label file (to update LABEL_SHA256 with a label change)
 // Checks:
 //  - structure: 7 cells, IDs R-nnn unique and sequential from R-001, 40 to 60 rules, method grep/measure/judge, severity P0-P3,
 //    no dangling R-nnn reference, every rule listed exactly once in the §2.3 index, the two bans cited in §2.1 are the "No exceptions" rows;
@@ -16,24 +18,52 @@
 //    from the held-out corpus;
 //  - gates ignore comment lines (a gate fixture that is a comment must not open it), and every \b in a gate is load-bearing:
 //    the self-test strips them and expects a gateNeg fixture to open the gate;
-//  - tiers (D-017): a `grep-finding` rule needs blind held-out labels in verify/heldout-labels.json with a sample of at least
-//    minSample hits and a false-positive share at most maxFpRate, labelled on the current pattern (or with a stated patternChange);
+//  - tiers (D-017, D-018): a `grep-finding` rule needs per-hit labels from an independent review (LABEL_FILES) with
+//    n >= MIN_SAMPLE and FP share <= MAX_FP_RATE, both fixed in this file. Only labels with verifiable provenance count: a
+//    listed reviewer, a repo in a held-out set that reviewer saw, the repo's pinned SHA, a file:line, and line text that the
+//    rule's current pattern matches (clears added later do not remove a labelled line from the count). Each label file is
+//    pinned by sha256 below, so a label edit is a visible code change. With the corpus present (CI fetches it; --require-corpus
+//    makes it mandatory) every labelled file:line is read at the pinned commit and must still hold the labelled text.
+//    Aggregate fields (sample, fp, pattern, patternChange) and any threshold keys in the label files are ignored or rejected;
 //  - end to end: every case in verify/scope-fixtures.json (tiny projects) yields the stated number of reported hits through
 //    scanProject, the code the corpus sweep uses, so file-scope and project-scope clears and gates are exercised on whole projects.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { METHODS, SEV, isGrep, isComment, scanProject, section8, rows, patternOf, clearsOf, gateOf, compile } from "./rules-lib.mjs";
+import { METHODS, SEV, isGrep, isComment, isGenerated, isTestFile, scanProject, section8, rows, patternOf, clearsOf, gateOf, compile } from "./rules-lib.mjs";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const hasRg = spawnSync("rg", ["--version"]).status === 0;
 const IMPACT_SEV = { blocks: "P0", difficulty: "P1", "wcag-aa": "P1", workaround: "P2", cosmetic: "P3" };
 const PROVENANCE = /^[\w.-]+\/[\w.-]+@[0-9a-f]{7,40} \S.*:\d+$/;
 const readJson = (...p) => JSON.parse(readFileSync(join(root, ...p), "utf8"));
-const HELDOUT = readJson("verify", "heldout-labels.json");
 const SCOPE = readJson("verify", "scope-fixtures.json");
-const HELDOUT_REPOS = readJson("verify", "corpus.json").sets.heldout.map((r) => r.name);
+const GENERATED = readJson("verify", "generated-fixtures.json");
+const CORPUS = readJson("verify", "corpus.json");
+const HELD_SETS = ["heldout", "review5"];
+const HELDOUT_REPOS = HELD_SETS.flatMap((s) => CORPUS.sets[s].map((r) => r.name));
+// The tier bar and the label sources are fixed here, in code (REVIEW-5 §4: data the check reads must not set its own bar).
+const MIN_SAMPLE = 5, MAX_FP_RATE = 0.2;
+const REVIEWERS = { "REVIEW-4": ["heldout"], "REVIEW-5": ["heldout", "review5"] };
+const LABEL_FILES = ["verify/heldout-labels.json", "verify/review5-labels.json"];
+const LABEL_SHA256 = {
+  "verify/heldout-labels.json": "b7d0d11e396b4ad522849476f009eab077fae2703c1e821093551f661914b987",
+  "verify/review5-labels.json": "fcf9b112af4954a820a4712226d816ac6e3252130d8ae0927a76fa6ebb4d285d",
+};
+const LABELS = Object.fromEntries(LABEL_FILES.map((f) => [f, readJson(...f.split("/"))]));
+const labelRecords = (doc) => Object.entries(doc.rules ?? {}).flatMap(([rule, v]) => (Array.isArray(v) ? v : v.hits ?? []).map((h) => ({ rule, ...h })));
+export const labelDigest = (doc) => createHash("sha256").update(JSON.stringify(labelRecords(doc).filter((h) => h.label).map((h) => [h.rule, h.by, h.repo, h.sha, h.at, h.text, h.label]).sort())).digest("hex");
+const pinOf = Object.fromEntries(Object.entries(CORPUS.sets).flatMap(([set, rs]) => rs.map((r) => [r.name, { set, commit: r.commit }])));
+const corpusLines = new Map();
+function corpusLine(repo, sha, file, line) { // undefined when the corpus checkout at that SHA is not present
+  const d = join(root, ".corpus", repo.replace("/", "_"));
+  if (!corpusLines.has(d)) { const h = spawnSync("git", ["rev-parse", "HEAD"], { cwd: d, encoding: "utf8" }); corpusLines.set(d, existsSync(join(d, ".git")) && h.status === 0 ? h.stdout.trim() : null); }
+  if (corpusLines.get(d) !== sha) return undefined;
+  const p = join(d, file); if (!existsSync(p)) return null;
+  return readFileSync(p, "utf8").split("\n")[line - 1] ?? null;
+}
 
 function rgHit(pattern, line) {
   const r = spawnSync("rg", ["-i", "-q", "-e", pattern], { input: line + "\n" });
@@ -41,8 +71,31 @@ function rgHit(pattern, line) {
 }
 const portable = (p) => !/\(\?[=!<]|\\[1-9]/.test(p);
 
-export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDOUT, scope = SCOPE } = {}) {
+export function evaluate(taste, fixtures, meta, { useRg = hasRg, labels = LABELS, pins = LABEL_SHA256, scope = SCOPE, generated = GENERATED, isGen = isGenerated, scanOpts = {}, requireCorpus = false, readLine = corpusLine } = {}) {
   const fails = [];
+  // label files: fixed bar, pinned content, provenance per labelled hit
+  const evidence = [];
+  for (const [f, doc] of Object.entries(labels)) {
+    for (const k of ["minSample", "maxFpRate", "minsample", "maxFP"]) if (k in doc) fails.push(`${f}: "${k}" is set in the label file; the tier bar is fixed in scripts/check-rules.mjs`);
+    const dg = labelDigest(doc);
+    if (pins[f] !== dg) fails.push(`${f}: labels changed (sha256 ${dg.slice(0, 12)}, pinned ${String(pins[f]).slice(0, 12)}); a label change must update LABEL_SHA256 in scripts/check-rules.mjs and name its review`);
+    for (const h of labelRecords(doc).filter((x) => x.label)) {
+      const where = `${f} ${h.rule} ${h.repo} ${h.at}`;
+      const prob = !["TP", "FP"].includes(h.label) ? `label "${h.label}" is not TP/FP`
+        : !(h.by in REVIEWERS) ? `labeller "${h.by}" is not a listed independent review`
+        : !pinOf[h.repo] ? "repo is not in verify/corpus.json"
+        : !REVIEWERS[h.by].includes(pinOf[h.repo].set) ? `repo is in set "${pinOf[h.repo].set}", which ${h.by} did not label blind`
+        : h.sha !== pinOf[h.repo].commit ? `sha ${String(h.sha).slice(0, 7)} is not the pinned ${pinOf[h.repo].commit.slice(0, 7)}`
+        : !/^[^\s:][^:]*:\d+$/.test(h.at ?? "") ? `at "${h.at}" is not file:line`
+        : !h.text ? "no labelled line text" : "";
+      if (prob) { fails.push(`label provenance: ${where}: ${prob}`); continue; }
+      const [file, ln] = [h.at.replace(/:\d+$/, ""), Number(h.at.match(/:(\d+)$/)[1])];
+      const real = readLine(h.repo, h.sha, file, ln);
+      if (real === undefined) { if (requireCorpus) fails.push(`label provenance: ${where}: corpus checkout at ${h.sha.slice(0, 7)} not present (--require-corpus)`); }
+      else if (real === null || real.trim().slice(0, h.text.length) !== h.text) { fails.push(`label provenance: ${where}: the line at the pinned commit is not the labelled text`); continue; }
+      evidence.push(h);
+    }
+  }
   const rs = rows(taste);
   if (!section8(taste)) return ["§8 section not found"];
   const metaIds = new Set(Object.keys(meta));
@@ -104,7 +157,7 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDO
     try { re = compile(p); cres = clears.map((c) => compile(c.pattern)); gre = gate ? compile(gate) : null; } catch (e) { fails.push(`${r.id}: pattern does not compile: ${e.message}`); continue; }
     const fx = fixtures[r.id];
     if (!fx || !fx.pos?.length || !fx.neg?.length) { fails.push(`${r.id}: needs at least one positive and one negative fixture`); continue; }
-    const lineClear = (line) => clears.some((c, i) => c.scope !== "project" && c.scope !== "file" && cres[i].test(line));
+    const lineClear = (line) => clears.some((c, i) => c.scope !== "project" && c.scope !== "file" && cres[i].test(line)); // a one-line fixture is its own tag
     const anyClear = (line) => cres.some((c) => c.test(line));
     const reported = (line) => re.test(line) && !lineClear(line);
     const rgReported = (line) => { const h = rgHit(p, line); if (h.error) return { error: h.error }; if (!h.hit) return { hit: false };
@@ -112,15 +165,12 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDO
     const need = (cond, msg) => { if (!cond) fails.push(`${r.id}: ${msg}`); };
     for (const s of fx.pos) need(reported(s), `misses positive fixture ${JSON.stringify(s)}`);
     for (const s of fx.neg) need(!reported(s), `reports negative fixture ${JSON.stringify(s)}`);
-    // tier evidence
+    // tier evidence: counted from per-hit labels only, against the bar fixed in this file
     if (r.method === "grep-finding") {
-      const h = heldout.rules?.[r.id];
-      if (!h) need(false, "grep-finding without held-out labels (verify/heldout-labels.json)");
-      else {
-        need(h.sample >= heldout.minSample, `grep-finding on a held-out sample of ${h.sample} (need >= ${heldout.minSample})`);
-        need(h.sample > 0 && h.fp / h.sample <= heldout.maxFpRate, `grep-finding with held-out false positives ${h.fp}/${h.sample} (> ${heldout.maxFpRate})`);
-        need(h.pattern === p || (h.patternChange ?? "").length > 40, "grep-finding whose pattern changed since its held-out labels, with no stated patternChange");
-      }
+      const ev = evidence.filter((h) => h.rule === r.id && re.test(h.text));
+      const n = ev.length, fp = ev.filter((h) => h.label === "FP").length;
+      need(n >= MIN_SAMPLE, `grep-finding with ${n} labelled held-out lines that its current pattern matches (need >= ${MIN_SAMPLE}; per-hit labels with provenance only)`);
+      need(n > 0 && fp / n <= MAX_FP_RATE, `grep-finding with held-out false positives ${fp}/${n} (> ${MAX_FP_RATE})`);
     }
     for (const e of [...(fx.realNeg ?? []), ...(fx.realPos ?? [])]) need(!HELDOUT_REPOS.some((n) => (e.from ?? "").startsWith(n + "@")), `real-code fixture taken from the held-out corpus ${JSON.stringify(e.from)}`);
     for (const e of fx.realNeg ?? []) { need(PROVENANCE.test(e.from ?? ""), `realNeg needs provenance owner/repo@sha path:line, got ${JSON.stringify(e.from)}`); need(!reported(e.line), `reports real-code negative ${JSON.stringify(e.line.slice(0, 80))}`); }
@@ -128,7 +178,7 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDO
     if (clears.length) {
       need(fx.clearPos?.length && fx.clearNeg?.length, "a clearing clause needs clearPos and clearNeg fixtures");
       for (const s of fx.clearPos ?? []) need(anyClear(s), `clearPos line not matched by a clearing pattern ${JSON.stringify(s)}`);
-      if (clears.some((c) => c.scope === "line")) need((fx.clearPos ?? []).some((s) => re.test(s) && !reported(s)), "no clearPos line shows a hit being cleared (it must match the pattern and a line-scope clearing pattern)");
+      if (clears.some((c) => c.scope === "line" || c.scope === "tag")) need((fx.clearPos ?? []).some((s) => re.test(s) && !reported(s)), "no clearPos line shows a hit being cleared (it must match the pattern and a line- or tag-scope clearing pattern)");
       for (const s of fx.clearNeg ?? []) need(re.test(s) && !anyClear(s) && reported(s), `clearNeg line should match the pattern, escape the clearing patterns and be reported ${JSON.stringify(s)}`);
     } else need(!fx.clearPos && !fx.clearNeg, "clearPos/clearNeg given but the Check has no clearing clause");
     if (gate) {
@@ -153,9 +203,12 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, heldout = HELDO
     const r = byId[c.rule];
     if (!r || !isGrep(r.method)) { fails.push(`scope case "${c.name}": ${c.rule} is not a grep rule`); continue; }
     let got;
-    try { got = scanProject([r], Object.entries(c.files).map(([f, t]) => ({ f, lines: t.split("\n") }))).filter((h) => !h.cleared).length; } catch (e) { fails.push(`scope case "${c.name}": ${e.message}`); continue; }
+    try { got = scanProject([r], Object.entries(c.files).map(([f, t]) => ({ f, lines: t.split("\n") })), scanOpts).filter((h) => !h.cleared).length; } catch (e) { fails.push(`scope case "${c.name}": ${e.message}`); continue; }
     if (got !== c.reported) fails.push(`${c.rule}: scope case "${c.name}" reported ${got} (want ${c.reported})`);
   }
+  // vendored/generated detection on its fixtures (a /*! banner alone must not hide authored CSS)
+  for (const c of generated.cases ?? []) { const got = isGen(c.path, c.text); if (got !== c.generated) fails.push(`generated-fixtures "${c.name}": isGenerated says ${got} (want ${c.generated})`); }
+  for (const c of generated.testFiles ?? []) { const got = isTestFile(c.path); if (got !== c.test) fails.push(`generated-fixtures test path ${c.path}: isTestFile says ${got} (want ${c.test})`); }
   for (const r of rs.filter((x) => isGrep(x.method) && (clearsOf(x.check).some((c) => c.scope !== "line") || gateOf(x.check)))) {
     const cs = (scope.cases ?? []).filter((c) => c.rule === r.id);
     if (!cs.some((c) => c.reported > 0) || !cs.some((c) => c.reported === 0)) fails.push(`${r.id}: file/project clear or gate needs end-to-end scope cases that report and that clear`);
@@ -174,7 +227,9 @@ function selfTest(taste, fixtures, meta) {
   const gGate = rs.find((r) => isGrep(r.method) && gateOf(r.check));
   const gFile = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "file"));
   const gProj = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "project"));
-  const cand = rs.find((r) => r.method === "grep-candidate" && !HELDOUT.rules?.[r.id]?.sample);
+  const H = "verify/heldout-labels.json", R5 = "verify/review5-labels.json";
+  const labelled = new Set(Object.values(LABELS).flatMap((d) => labelRecords(d).filter((h) => h.label).map((h) => h.rule)));
+  const cand = rs.find((r) => r.method === "grep-candidate" && !labelled.has(r.id));
   const finding = rs.find((r) => r.method === "grep-finding");
   const m = rs.find((r) => r.method === "measure"), j = rs.find((r) => r.method === "judge");
   const swapId = (t, from, to) => t.replace(`| ${from} |`, `| ${to} |`);
@@ -183,6 +238,13 @@ function selfTest(taste, fixtures, meta) {
   const metaWith = (id, patch) => ({ ...meta, [id]: { ...meta[id], ...patch } });
   const ban = rs.find((r) => r.never);
   const sevOf = (r) => { const to = r.sev === "P2" ? "P3" : "P2"; return rep(taste, r.line, r.line.replace(` | ${r.sev} | `, ` | ${to} | `)); };
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  // withLabels(file, edit, repin, editR5): a copy of the label files with one edited; repin recomputes that file's pinned hash
+  const withLabels = (file, edit, repin, editR5) => { const labels = clone(LABELS); edit(labels[file]); if (editR5) editR5(labels[R5]); const pins = { ...LABEL_SHA256 };
+    if (repin) for (const f of Object.keys(labels)) pins[f] = labelDigest(labels[f]); return { labels, pins, readLine: () => undefined }; };
+  const m1 = rs.find((r) => r.id === "R-017"), m2 = rs.find((r) => r.id === "R-002"), m3 = rs.find((r) => r.id === "R-004");
+  const TUNING_REPO = CORPUS.sets.tuning[0].name;
+  const gTag = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "tag"));
   const mutations = {
     "duplicate ID": [swapId(taste, "R-002", "R-001"), fixtures, meta],
     "gap in sequence": [swapId(taste, rs.at(-1).id, "R-099"), fixtures, meta],
@@ -209,8 +271,23 @@ function selfTest(taste, fixtures, meta) {
     "gate with its \\b boundaries removed": [rep(taste, gGate.line, gGate.line.replace(gGate.check, gGate.check.replaceAll("\\b", ""))), fixtures, meta],
     "a doc comment expected to open a gate": [taste, fxWith(gGate.id, { gatePos: [...fixtures[gGate.id].gatePos, "/// " + fixtures[gGate.id].gatePos[0]] }), meta],
     "candidate promoted to finding without held-out labels": [rep(taste, cand.line, cand.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta],
-    "finding whose held-out false-positive share is above the bar": [taste, fixtures, meta, { heldout: { ...HELDOUT, rules: { ...HELDOUT.rules, [finding.id]: { ...HELDOUT.rules[finding.id], fp: HELDOUT.rules[finding.id].sample } } } }],
-    "finding labelled on a different pattern": [taste, fixtures, meta, { heldout: { ...HELDOUT, rules: { ...HELDOUT.rules, [finding.id]: { ...HELDOUT.rules[finding.id], pattern: "x", patternChange: undefined } } } }],
+    // tier evidence (REVIEW-5 §4 exploits M1-M3 and their neighbours); repin() recomputes the hash so the other check is isolated
+    "finding whose labelled lines are flipped to FP (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits.forEach((h) => { if (h.label) h.label = "FP"; }); }, true)],
+    "finding whose labels no longer match the current pattern (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { for (const d2 of [d]) d2.rules[finding.id].hits.forEach((h) => { h.text = "zzqq " + h.text.replace(/lorem|ipsum|dolor|amet|href|javascript/gi, "x"); }); }, true, (d) => { d.rules[finding.id]?.forEach((h) => { h.text = "zzqq " + h.text.replace(/lorem|ipsum|dolor|amet|href|javascript/gi, "x"); }); })],
+    "REVIEW-5 M1: candidate promoted, aggregate rewritten to 9/0, stored pattern changed, 60-char patternChange": [rep(taste, m1.line, m1.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { Object.assign(d.rules[m1.id], { sample: 9, fp: 0, pattern: "something-else", patternChange: "x".repeat(60) }); }, true)],
+    "REVIEW-5 M2: candidate promoted, minSample 0 and maxFpRate 1 written into the label file": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.minSample = 0; d.maxFpRate = 1; }, true)],
+    "REVIEW-5 M3: candidate promoted, its fp rewritten to 0": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].fp = 0; }, true)],
+    "REVIEW-5 M3 per hit: candidate promoted, its per-hit FP labels flipped to TP (hash not re-pinned)": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].hits.forEach((h) => { h.label = "TP"; }); }, false)],
+    "M3 on a rule with per-hit FP labels: promoted, fp rewritten to 0 (aggregate ignored)": [rep(taste, m3.line, m3.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m3.id].fp = 0; }, true)],
+    "label from a labeller that is not a listed review (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].by = "executor"; }, true)],
+    "label at a commit other than the pinned one (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].sha = "0".repeat(40); }, true)],
+    "label from a tuning-set repo (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].repo = TUNING_REPO; d.rules[finding.id].hits[0].sha = pinOf[TUNING_REPO].commit; }, true)],
+    "label whose file:line no longer holds its text": [taste, fixtures, meta, { readLine: () => "something else entirely" }],
+    "labels required from the corpus but the corpus is absent": [taste, fixtures, meta, { requireCorpus: true, readLine: () => undefined }],
+    "a /*! banner alone treated as generated (REVIEW-5 §5)": [taste, fixtures, meta, { isGen: (p, t) => isGenerated(p, t) || /\/\*!/.test(t.slice(0, 400)) }],
+    "test and spec files scanned as shipped UI": [taste, fixtures, meta, { scanOpts: { skipTests: false } }],
+    "line-based comment test before gating (REVIEW-5 §6)": [taste, fixtures, meta, { scanOpts: { stripComments: false } }],
+    "tag-scope clear read as same-line (end to end)": [rep(taste, gTag.line, gTag.line.replace("cleared in the same tag by", "cleared on the same line by")), fixtures, meta],
     "real-code fixture from the held-out corpus": [taste, fxWith(g.id, { realNeg: [{ line: fixtures[g.id].neg[0], from: `${HELDOUT_REPOS[0]}@abcdef1 x.vue:1` }] }), meta],
     "file-scope clear treated as line scope (end to end)": [rep(taste, gFile.line, gFile.line.replace("cleared in the same file by", "cleared on the same line by")), fixtures, meta],
     "project-scope clear treated as file scope (end to end)": [rep(taste, gProj.line, gProj.line.replace("cleared anywhere in the project by", "cleared in the same file by")), fixtures, meta],
@@ -219,8 +296,8 @@ function selfTest(taste, fixtures, meta) {
   let ok = evaluate(taste, fixtures, meta).length === 0;
   console.log(`self-test baseline: ${ok ? "passes (ok)" : "FAILS (unexpected)"}`);
   for (const [name, [t, f, mt, extra]] of Object.entries(mutations)) {
-    const bad = evaluate(t, f, mt, { useRg: false, ...(extra ?? {}) }).length > 0; ok &&= bad;
-    console.log(`self-test mutation "${name}": ${bad ? "rejected (ok)" : "ACCEPTED (wrong)"}`);
+    const why = evaluate(t, f, mt, { useRg: false, ...(extra ?? {}) }); const bad = why.length > 0; ok &&= bad;
+    console.log(`self-test mutation "${name}": ${bad ? "rejected (ok)" : "ACCEPTED (wrong)"}${bad ? ` · ${why[0].slice(0, 150)}` : ""}`);
   }
   console.log(`${Object.keys(mutations).length} mutations`);
   return ok ? 0 : 1;
@@ -230,9 +307,17 @@ const taste = readFileSync(join(root, "taste.md"), "utf8");
 const fixtures = JSON.parse(readFileSync(join(root, "verify", "rule-fixtures.json"), "utf8"));
 const meta = JSON.parse(readFileSync(join(root, "verify", "rule-meta.json"), "utf8"));
 if (process.argv.includes("--self-test")) process.exit(selfTest(taste, fixtures, meta));
+if (process.argv.includes("--print-label-pins")) { for (const [f, d] of Object.entries(LABELS)) console.log(`${labelDigest(d)}  ${f}`); process.exit(0); }
 if (process.argv.includes("--require-rg") && !hasRg) { console.log("FAIL: --require-rg given but ripgrep is not on PATH"); process.exit(1); }
-const fails = evaluate(taste, fixtures, meta);
+let read = 0, absent = 0;
+const counting = (...a) => { const v = corpusLine(...a); if (v === undefined) absent++; else read++; return v; };
+const fails = evaluate(taste, fixtures, meta, { requireCorpus: process.argv.includes("--require-corpus"), readLine: counting });
 console.log(summary(taste));
+console.log(`tier bar (fixed in code): n >= ${MIN_SAMPLE}, FP <= ${MAX_FP_RATE * 100}% · labelled lines read at their pinned commit: ${read}, corpus absent: ${absent}${absent ? " (run corpus-sweep --fetch --set all to verify them)" : ""}`);
+for (const r of rows(taste).filter((x) => x.method === "grep-finding")) {
+  const re = compile(patternOf(r.check)); const ev = Object.values(LABELS).flatMap(labelRecords).filter((h) => h.rule === r.id && h.label && re.test(h.text ?? ""));
+  const fp = ev.filter((h) => h.label === "FP").length; console.log(`  ${r.id} grep-finding: ${ev.length} labelled held-out lines on the current pattern, ${fp} FP (${ev.length ? Math.round((100 * fp) / ev.length) : 0}%) · by ${[...new Set(ev.map((h) => h.by))].join(", ")}`);
+}
 console.log(`patterns checked with: JS RegExp (iu)${hasRg ? " and ripgrep -i" : "; ripgrep not installed, skipped"}`);
 fails.forEach((f) => console.log(`  FAIL ${f}`));
 console.log(fails.length ? `FAIL: ${fails.length} problem(s) in §8` : "PASS: §8 IDs sequential, methods fit their checks, severity matches impact, grep tiers backed by held-out labels, every grep pattern works on its fixtures and scope cases");
