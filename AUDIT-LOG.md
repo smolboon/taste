@@ -404,3 +404,4 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - No release, no tag, nothing merged, no repository setting changed.
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
 
+- CI: draft PR #10 head `1c94a84`, pull_request run 48999532593: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. The run for the commit that records this line is not recorded here.
