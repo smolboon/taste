@@ -390,4 +390,4 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Needs the owner or the parent: a fresh blind re-run on the fixed taste.md (and new pages); a second reader of the labels and adjudication.
 - No release, no tag, nothing merged, no repository setting changed.
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
-- CI: pending at the time of writing (run ids appended below after push).
+- CI: PR #9 head `b3a5a0d`, pull_request run 48987562239: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. Earlier heads: `836b898` run 48986019295, `0773a06` run 48986976992, both success. The run for this CI-id commit follows and is not recorded here.
