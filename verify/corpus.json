@@ -1,5 +1,5 @@
 {
- "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the §8 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017). 'review5' holds the three new sources REVIEW-5 labelled blind at b40f65f; it is held out in the same way.",
+ "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the §8 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017). 'review5' holds the three new sources REVIEW-5 labelled blind at b40f65f; it is held out in the same way. 'review6' holds the fifteen sources REVIEW-6 labelled blind at 6bdc51e; each is cloned sparse, limited to the directories that hold labelled lines.",
  "extensions": [
   "tsx",
   "jsx",
@@ -153,6 +153,163 @@
     "commit": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
     "paths": [
      "."
+    ],
+    "exclude": []
+   }
+  ],
+  "review6": [
+   {
+    "name": "Akveo/ngx-admin",
+    "url": "https://github.com/Akveo/ngx-admin",
+    "commit": "dc6a442704bfef34b776b5eb15faf852d9e2f75c",
+    "paths": [
+     "src/app"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "ArabicHTML/Arabic-Onepage",
+    "url": "https://github.com/ArabicHTML/Arabic-Onepage",
+    "commit": "7fe2174c17a971cb78bfdbb831f17ba5b3d6f7d0",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "PanJiaChen/vue-element-admin",
+    "url": "https://github.com/PanJiaChen/vue-element-admin",
+    "commit": "6858a9ad67483025f6a9432a926beb9327037be3",
+    "paths": [
+     "src/components",
+     "src/views"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "TypeCellOS/BlockNote",
+    "url": "https://github.com/TypeCellOS/BlockNote",
+    "commit": "ec51aaa70ceb42ecfa6a76369cfaa62fe6f1f272",
+    "paths": [
+     "examples/03-ui-components",
+     "examples/05-interoperability",
+     "examples/07-collaboration",
+     "packages/xl-pdf-exporter"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "colorlibhq/AdminLTE",
+    "url": "https://github.com/colorlibhq/AdminLTE",
+    "commit": "3bd60e3e60d574f7fa1f9eac419931921230d0b0",
+    "paths": [
+     "src/html"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "colorlibhq/gentelella",
+    "url": "https://github.com/colorlibhq/gentelella",
+    "commit": "3f9d772dfb21c7a4cd886222db7e1bd018a5a2f0",
+    "paths": [
+     "production",
+     "src/v4"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "coreui/coreui-free-react-admin-template",
+    "url": "https://github.com/coreui/coreui-free-react-admin-template",
+    "commit": "2609f5995035973e00c16ec723165a5fff87cceb",
+    "paths": [
+     "src/components",
+     "src/views"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "creativetimofficial/argon-dashboard-react",
+    "url": "https://github.com/creativetimofficial/argon-dashboard-react",
+    "commit": "04b58c36799220d0af4bb8f6e4b1f4a563f17994",
+    "paths": [
+     "Documentation"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "gatsbyjs/gatsby",
+    "url": "https://github.com/gatsbyjs/gatsby",
+    "commit": "0ac6c88a72c4dfd4d541e3ac43c664343e8e15b6",
+    "paths": [
+     "e2e-tests/development-runtime",
+     "e2e-tests/production-runtime",
+     "examples/using-gatsby-image",
+     "integration-tests/artifacts",
+     "integration-tests/structured-logging",
+     "packages/gatsby-source-contentful"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "mui/material-ui",
+    "url": "https://github.com/mui/material-ui",
+    "commit": "80a244c2b8961d996240b64d9c846ac48b2a3839",
+    "paths": [
+     "docs/data",
+     "packages/mui-codemod",
+     "packages/mui-material"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "shadcn-ui/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+    "paths": [
+     "apps/v4"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "tabler/tabler",
+    "url": "https://github.com/tabler/tabler",
+    "commit": "93c3766db125c1ddd6505ff9e6c5e2282bfa1c27",
+    "paths": [
+     "preview/pages",
+     "screenshots/pages",
+     "shared/components",
+     "shared/layouts",
+     "shared/lib",
+     "shared/ui"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "themesberg/flowbite-admin-dashboard",
+    "url": "https://github.com/themesberg/flowbite-admin-dashboard",
+    "commit": "229df7ff25808ab2bbda65f03f2397a05f7b4288",
+    "paths": [
+     "content",
+     "layouts/partials"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "themesberg/volt-bootstrap-5-dashboard",
+    "url": "https://github.com/themesberg/volt-bootstrap-5-dashboard",
+    "commit": "733061d47060d761254df349b17e2abd02de6c74",
+    "paths": [
+     "src/pages",
+     "src/partials"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "ueberdosis/tiptap",
+    "url": "https://github.com/ueberdosis/tiptap",
+    "commit": "0eab31ce00841f86451d017bc07864c307a4e6ad",
+    "paths": [
+     "demos/src"
     ],
     "exclude": []
    }

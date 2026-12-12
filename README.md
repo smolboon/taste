@@ -20,16 +20,18 @@ node scripts/check-size.mjs --self-test # proves a large file still passes
 node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn rule IDs
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 node scripts/check-rules.mjs --require-rg  # §8 rules: sequential IDs, methods fit checks, severity matches impact, every grep pattern passes its fixtures (JS and ripgrep)
-node scripts/check-rules.mjs --self-test   # 31 mutations that must be rejected
-node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo (tuning, held-out and review5 sets); --fetch re-clones a broken checkout and fails on 0 files
+node scripts/check-rules.mjs --self-test   # 52 mutations that must be rejected
+node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo (tuning, held-out, review5 and review6 sets); --fetch re-clones a broken checkout and fails on 0 files
 node scripts/rule-quality.mjs           # report only: per-rule precision (tuning vs held-out) and seeded recall
-scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
+scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored); REQUIRED before check-overlap and check-paraphrase-gate, which compare taste.md against those clones; without them both exit 1 with "Run scripts/fetch-upstream.sh"
 node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; license blocks in §11 must equal licenses/*
 node scripts/check-paraphrase-gate.mjs  # sentence-level close-paraphrase gate (Tier A) + ratchet + section structure (D-012) + short-unit (5-7 words) count ratchet (D-015)
 node scripts/check-paraphrase-gate.mjs --self-test         # planted fixture: >= 5/16 caught, 0/14 false positives
 node scripts/check-paraphrase-gate.mjs --negative-control  # planted paraphrases in a copy must fail
 python3 scripts/paraphrase-embed.py --top 20               # Tier B embedding report (needs `pip install fastembed==0.9.1 numpy==2.5.5`; non-blocking)
 ```
+
+Note: `check-overlap`, `check-paraphrase-gate` (and the Tier B embedding report) read the upstream files in `.upstream/`. A fresh clone does not have them, so run `scripts/fetch-upstream.sh` first. `check-rules --require-corpus` and `corpus-sweep` likewise need `node scripts/corpus-sweep.mjs --fetch --set all` (pinned clones in `.corpus/`, gitignored).
 
 ## Status
 Owner decisions (2026-12-10): the brief decides when sources disagree; MIT; no Figma/iOS/Android; keep the optional `npx impeccable detect` hint; one stacked draft PR per phase. See `docs/decisions/` and `docs/PLAN.md`.

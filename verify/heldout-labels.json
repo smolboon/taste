@@ -1,5 +1,5 @@
 {
- "_note": "Blind labels from REVIEW-4 (independent reviewer, held-out sources pinned in verify/corpus.json set 'heldout'). 'sample'/'fp' are the reviewer's own counts (REVIEW-4 §1). Per-hit labels are recorded only where the reviewer's count fixes them (fp 0 or fp = sample); otherwise label is null and only the aggregate is known. 'pattern' is the rule's pattern at e83d445, the commit the reviewer labelled. The executor did not relabel any held-out hit. R-009's per-hit labels (2026-12-12) are derived from REVIEW-4's count (1 FP of 8) and its named cause; see each clause. Each hit carries by (the labeller) and sha (the pinned commit of its repo in verify/corpus.json). The tier bar (n >= 5, FP <= 20%) is fixed in scripts/check-rules.mjs, not here; sample, fp, pattern and patternChange are the reviewer's aggregate notes and the checker ignores them. Edits change the pinned hash in scripts/check-rules.mjs.",
+ "_note": "Blind labels from REVIEW-4 (independent reviewer, held-out sources pinned in verify/corpus.json set 'heldout'). 'sample'/'fp' are the reviewer's own counts (REVIEW-4 §1). Per-hit labels are recorded only where the reviewer's count fixes them (fp 0 or fp = sample); otherwise label is null and only the aggregate is known. 'pattern' is the rule's pattern at e83d445, the commit the reviewer labelled. The executor did not relabel any held-out hit. Every per-hit label here says in `by` how it arose: counts-derived from REVIEW-4's aggregate, or (4 R-001 lines) REVIEW-6's own correction of its predecessor's labels (REVIEW-6 §Ask 2). `ph` is the hash of the rule's pattern at e83d445 (the pattern REVIEW-4 labelled); a label counts only for a rule whose current pattern hashes to its ph. R-009's per-hit labels (2026-12-12) are derived from REVIEW-4's count (1 FP of 8) and its named cause; see each clause. Each hit carries by (the labeller) and sha (the pinned commit of its repo in verify/corpus.json). The tier bar (n >= 5, FP <= 20%) is fixed in scripts/check-rules.mjs, not here; sample, fp, pattern and patternChange are the reviewer's aggregate notes and the checker ignores them. Edits change the pinned hash in scripts/check-rules.mjs.",
  "source": "REVIEW-4 at e83d445",
  "rules": {
   "R-001": {
@@ -15,44 +15,49 @@
      "text": "Don't have an account? <ULink to=\"#\" class=\"text-primary font-medium\">Sign up</ULink>.",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "nuxt/ui",
      "at": "playgrounds/nuxt/app/pages/components/button.vue:30",
      "text": "<UButton label=\"Disabled link\" to=\"#\" disabled v-bind=\"props\" />",
-     "label": "TP",
-     "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "label": "FP",
+     "clause": "REVIEW-6 relabel: REVIEW-4 called this TP, REVIEW-6 says it is wrong. `to=\"#\" disabled` is a visibly disabled link, which is the fix R-001 itself asks for, so it is not a dead link.",
+     "by": "REVIEW-6 (correction of REVIEW-4)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "hperrin/svelte-material-ui",
      "at": "packages/site/src/routes/demo/drawer/_Dismissible.svelte:10",
      "text": "href=\"javascript:void(0)\"",
-     "label": "TP",
-     "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "label": "FP",
+     "clause": "REVIEW-6 relabel: REVIEW-4 called this TP, REVIEW-6 says it is wrong. An `onclick` handler makes this `javascript:void(0)` item a control, so it is not a dead link.",
+     "by": "REVIEW-6 (correction of REVIEW-4)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "hperrin/svelte-material-ui",
      "at": "packages/site/src/routes/demo/drawer/_Permanent.svelte:6",
      "text": "href=\"javascript:void(0)\"",
-     "label": "TP",
-     "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "label": "FP",
+     "clause": "REVIEW-6 relabel: REVIEW-4 called this TP, REVIEW-6 says it is wrong. An `onclick` handler makes this `javascript:void(0)` item a control, so it is not a dead link.",
+     "by": "REVIEW-6 (correction of REVIEW-4)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "hperrin/svelte-material-ui",
      "at": "packages/site/src/routes/demo/drawer/_Modal.svelte:12",
      "text": "href=\"javascript:void(0)\"",
-     "label": "TP",
-     "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "label": "FP",
+     "clause": "REVIEW-6 relabel: REVIEW-4 called this TP, REVIEW-6 says it is wrong. An `onclick` handler makes this `javascript:void(0)` item a control, so it is not a dead link.",
+     "by": "REVIEW-6 (correction of REVIEW-4)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "jgthms/bulma",
@@ -60,8 +65,9 @@
      "text": "Some information is missing from your <a href=\"#\">profile</a> details.",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "jgthms/bulma",
@@ -69,8 +75,9 @@
      "text": "I agree to the <a href=\"#\">terms and conditions</a>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "97b9620209340ae6"
     },
     {
      "repo": "jgthms/bulma",
@@ -78,8 +85,9 @@
      "text": "iaculis mauris. <a>@bulmaio</a>. <a href=\"#\">#css</a>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "97b9620209340ae6"
     }
    ],
    "patternChange": "Since e83d445 the pattern also matches href=\"\" and href=\"javascript:;\". REVIEW-4 §2 names href=\"\" lines in the held-out Bulma debug page as real misses (dead links) and seeds javascript:; as a positive, so the added lines are of a kind the reviewer labelled true."
@@ -97,8 +105,9 @@
      "text": "class=\"outline-hidden\"",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "nuxt/ui",
@@ -106,8 +115,9 @@
      "text": ":class=\"prefix('focus:outline-none peer')\"",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "nuxt/ui",
@@ -115,8 +125,9 @@
      "text": ":class=\"prefix('focus:outline-none absolute inset-0')\"",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -124,8 +135,9 @@
      "text": "outline: none;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -133,8 +145,9 @@
      "text": "outline: none;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -142,8 +155,9 @@
      "text": "outline: none;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "jgthms/bulma",
@@ -151,8 +165,9 @@
      "text": "outline: none !important;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "jgthms/bulma",
@@ -160,8 +175,9 @@
      "text": "outline: none;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "1d6cc0c1ee653f6a"
     },
     {
      "repo": "jgthms/bulma",
@@ -169,8 +185,9 @@
      "text": "outline: none;",
      "label": null,
      "clause": "aggregate only: 8 of 9 FP; causes: replacement lives in another rule, file or theme; outline-hidden on an element that cannot take focus; clearing is same-line only",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "1d6cc0c1ee653f6a"
     }
    ]
   },
@@ -187,8 +204,9 @@
      "text": "{{ content }}",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "adfeaf8eb65496cd"
     }
    ]
   },
@@ -205,8 +223,9 @@
      "text": "@keyframes rotate-gradient {",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -214,8 +233,9 @@
      "text": "animation-name: anim-timer;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -223,8 +243,9 @@
      "text": "animation-name: $name;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -232,8 +253,9 @@
      "text": "animation-name: bdBestCarousel;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -241,8 +263,9 @@
      "text": "animation-name: anim-slow-intro;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -250,8 +273,9 @@
      "text": "animation-name: anim-bounce-jelly;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -259,8 +283,9 @@
      "text": "@keyframes anim-rise-up {",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -268,8 +293,9 @@
      "text": "animation-name: moveIndeterminate;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -277,8 +303,9 @@
      "text": "animation: spinAround 500ms infinite linear;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     },
     {
      "repo": "jgthms/bulma",
@@ -286,8 +313,9 @@
      "text": "animation: spinAround 500ms infinite linear;",
      "label": "FP",
      "clause": "project handles reduced motion in a .js file the sweep did not scan (project level)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "67a549ffd7995274"
     }
    ]
   },
@@ -304,8 +332,9 @@
      "text": "<video autoplay loop muted>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "a48f778936349d95"
     }
    ]
   },
@@ -322,8 +351,9 @@
      "text": "alert(`Sending to ${value}!`);",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "0c4ee384c910b910"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -331,8 +361,9 @@
      "text": "alert('Selected ' + valueTypeFiles.length + ' file(s).');",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "0c4ee384c910b910"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -340,8 +371,9 @@
      "text": "alert('Search for ' + value);",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "0c4ee384c910b910"
     }
    ]
   },
@@ -358,8 +390,9 @@
      "text": "<Label>Yes</Label>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ff12c004ec3501cc"
     },
     {
      "repo": "jgthms/bulma",
@@ -367,8 +400,9 @@
      "text": "<button class=\"button\">Yes</button>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "ff12c004ec3501cc"
     }
    ]
   },
@@ -385,8 +419,9 @@
      "text": "<Label>Submit</Label>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "41d5f2783a58efd6"
     },
     {
      "repo": "jgthms/bulma",
@@ -394,8 +429,9 @@
      "text": "><button class=\"button is-text is-skeleton\">Learn more</button>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "41d5f2783a58efd6"
     },
     {
      "repo": "jgthms/bulma",
@@ -403,8 +439,9 @@
      "text": "<a href=\"https://github.com/jgthms/bulma/issues/276\">Learn more</a>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "41d5f2783a58efd6"
     },
     {
      "repo": "jgthms/bulma",
@@ -412,8 +449,9 @@
      "text": "<button class=\"button is-link\">Submit</button>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "41d5f2783a58efd6"
     },
     {
      "repo": "jgthms/bulma",
@@ -421,8 +459,9 @@
      "text": "<a class=\"button is-info is-skeleton\">Submit</a>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "41d5f2783a58efd6"
     },
     {
      "repo": "jgthms/bulma",
@@ -430,8 +469,9 @@
      "text": "<a class=\"button is-info\">Submit</a>",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: skeleton-loader placeholders",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "41d5f2783a58efd6"
     }
    ]
   },
@@ -448,8 +488,9 @@
      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Morbi accumsan cursus enim, sed",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "nuxt/ui",
@@ -457,8 +498,9 @@
      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Morbi accumsan cursus enim, sed",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "nuxt/ui",
@@ -466,8 +508,9 @@
      "text": "content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque ",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -475,8 +518,9 @@
      "text": "<Label>Fill Lorem Ipsum</Label>",
      "label": "FP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause, a 'Fill Lorem Ipsum' button label; this is the only such line",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -484,8 +528,9 @@
      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "jgthms/bulma",
@@ -493,8 +538,9 @@
      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor.",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "jgthms/bulma",
@@ -502,8 +548,9 @@
      "text": "This text is within a <strong>second block</strong>. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean efficitur sit amet massa fringilla egestas. Nullam condimentum luctus turpis.",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "4b5ce1397fda3776"
     },
     {
      "repo": "jgthms/bulma",
@@ -511,8 +558,9 @@
      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec",
      "label": "TP",
      "clause": "derived: REVIEW-4 counted 1 FP of 8 and named its cause; this line is not it",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "4b5ce1397fda3776"
     }
    ]
   },
@@ -529,8 +577,9 @@
      "text": "container: 'transition-[height]',",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "nuxt/ui",
@@ -538,8 +587,9 @@
      "text": "<UCarousel v-slot=\"{ item }\" v-bind=\"bind\" :items=\"items\" :ui=\"{ container: 'transition-[height] duration-200' }\" class=\"w-full max-w-md mx-auto\">",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "nuxt/ui",
@@ -547,8 +597,9 @@
      "text": "const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : props.mode === 'slideover' ? { side: 'left' } : {}) as DashboardSidebarMenu<T>)",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -556,8 +607,9 @@
      "text": "transition: width 250ms animation-variables.$standard-curve-timing-function;",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -565,8 +617,9 @@
      "text": "transition: width 200ms",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -574,8 +627,9 @@
      "text": "transition: height $_enter-duration ease;",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "jgthms/bulma",
@@ -583,8 +637,9 @@
      "text": "transition-property: padding-left;",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "4780631b0d36153c"
     },
     {
      "repo": "jgthms/bulma",
@@ -592,8 +647,9 @@
      "text": "transition-property: max-height;",
      "label": null,
      "clause": "aggregate only: 1 of 8 FP; causes: `transition: false` in a JS object",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "4780631b0d36153c"
     }
    ]
   },
@@ -610,8 +666,9 @@
      "text": "onscroll={() => scrollTarget == null && handleTargetScroll()}",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "65428b483973c3dd"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -619,8 +676,9 @@
      "text": "<svelte:window onscroll={handleTargetScroll} onresize={handleWindowResize} />",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "65428b483973c3dd"
     }
    ]
   },
@@ -637,8 +695,9 @@
      "text": "font-family: string.unquote('\"Cormorant Garamond\", serif'),",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "5ba684231aa7af89"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -646,8 +705,9 @@
      "text": "font-family: string.unquote('\"Cormorant Garamond\", serif'),",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "5ba684231aa7af89"
     }
    ]
   },
@@ -664,8 +724,9 @@
      "text": "<span v-if=\"person.location\" class=\"flex items-center gap-1.5 text-[13px] text-muted whitespace-nowrap min-w-0\">",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -673,8 +734,9 @@
      "text": "class=\"font-mono text-dimmed tracking-wide text-[13px]\"",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -682,8 +744,9 @@
      "text": "class=\"font-mono text-dimmed tracking-wide text-[13px]\"",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -691,8 +754,9 @@
      "text": "<span class=\"text-[13px] italic text-muted\">+8 active now</span>",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -700,8 +764,9 @@
      "text": "<h1 v-if=\"title\" class=\"text-[44px] font-medium text-slate-900 mb-0\">",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -709,8 +774,9 @@
      "text": "<h1 v-if=\"title\" class=\"text-[56px] font-medium text-slate-900 mt-6 mb-0\">",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -718,8 +784,9 @@
      "text": "<p v-if=\"description\" class=\"w-[430px] text-[23px] leading-[34px] mt-7 mb-0\" :style=\"{ color: c.muted, lineClamp: 3, textOverflow: 'ellipsis' }\">",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -727,8 +794,9 @@
      "text": "<span v-if=\"getSlotRenderLocation(slotName) === 'portal'\" class=\"text-[10px] text-muted\">(in portal)</span>",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -736,8 +804,9 @@
      "text": "title: 'text-[15px] font-medium',",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     },
     {
      "repo": "nuxt/ui",
@@ -745,8 +814,9 @@
      "text": "label: 'text-[10px]/3'",
      "label": null,
      "clause": "aggregate only: 3 of 10 FP; causes: OG-image templates with fixed-size text",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "b868a4587184e193"
     }
    ]
   },
@@ -763,8 +833,9 @@
      "text": "base: 'font-black uppercase'",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "89f3b70742b22d12"
     },
     {
      "repo": "jgthms/bulma",
@@ -772,8 +843,9 @@
      "text": "font-weight: 800;",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "89f3b70742b22d12"
     }
    ]
   },
@@ -790,8 +862,9 @@
      "text": "**[Get started with Nuxt UI v3 →](https://ui3.nuxt.com/getting-started/installation/nuxt)**",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "nuxt/ui",
@@ -799,8 +872,9 @@
      "text": "// Sync external messages (e.g. from search→chat flow) into the chat instance.",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "nuxt/ui",
@@ -808,8 +882,9 @@
      "text": "// shade → pin lightness: `has` answers \"pinned?\", the badge reads L for contrast",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -817,8 +892,9 @@
      "text": "// The icon CSS class overrides styles defined in the .material-icons CSS",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -826,8 +902,9 @@
      "text": "<Icon class=\"material-icons\">favorite</Icon>",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -835,8 +912,9 @@
      "text": "<Icon class=\"material-icons\">close</Icon>",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "jgthms/bulma",
@@ -844,8 +922,9 @@
      "text": "<th>Flag →</th>",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "jgthms/bulma",
@@ -853,8 +932,9 @@
      "text": "<th colspan=\"8\">Classes ↓</th>",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "70b1e2c66b22497d"
     },
     {
      "repo": "jgthms/bulma",
@@ -862,8 +942,9 @@
      "text": "<i>←</i>",
      "label": null,
      "clause": "aggregate only: 5 of 9 FP; causes: the library's own Material Icons; arrows in comments, markdown and table headers",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "70b1e2c66b22497d"
     }
    ]
   },
@@ -880,8 +961,9 @@
      "text": "margin-left: auto;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -889,8 +971,9 @@
      "text": "padding-right: $right;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -898,8 +981,9 @@
      "text": "$leading-icon-padding-left: 16px !default;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -907,8 +991,9 @@
      "text": "style=\"color: inherit; {miniWindow ? 'padding-left: 0;' : ''}\"",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -916,8 +1001,9 @@
      "text": "margin-right: 0;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "fadyehabamer/RTL-simple-CV",
@@ -925,8 +1011,9 @@
      "text": "<div class=\"cv-header-box mr-5 \" >",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "dab6bf42b735968444b9304cf231205c99a6d302"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+     "ph": "ea318fcb2d24340e"
     },
     {
      "repo": "fadyehabamer/RTL-simple-CV",
@@ -934,8 +1021,9 @@
      "text": "margin-left: 60px;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: gate opened through a doc comment on a non-RTL product",
-     "by": "REVIEW-4",
-     "sha": "dab6bf42b735968444b9304cf231205c99a6d302"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+     "ph": "ea318fcb2d24340e"
     }
    ]
   },
@@ -952,8 +1040,9 @@
      "text": "<span class=\"landing-shimmer bg-clip-text text-transparent\">Understand more.</span>",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "10d51c95d56e15c6"
     }
    ]
   },
@@ -970,8 +1059,9 @@
      "text": "<UIcon :name=\"appConfig.ui.icons.arrowDown\" class=\"size-12 text-dimmed animate-bounce\" />",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "nuxt/ui",
@@ -979,8 +1069,9 @@
      "text": "animation: landing-enter 0.6s ease backwards;",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -988,8 +1079,9 @@
      "text": "transition: box-shadow 200ms linear;",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -997,8 +1089,9 @@
      "text": "animation-timing-function: linear;",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "jgthms/bulma",
@@ -1006,8 +1099,9 @@
      "text": "<div class=\"bd-dot-bounce is-1\">",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "jgthms/bulma",
@@ -1015,8 +1109,9 @@
      "text": "@mixin anim-bounce-jelly {",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "fc10bb93d8a3a60f"
     },
     {
      "repo": "AliOsm/alirator",
@@ -1024,8 +1119,9 @@
      "text": "transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: class and mixin names containing bounce; ripple/spinner linear",
-     "by": "REVIEW-4",
-     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+     "ph": "fc10bb93d8a3a60f"
     }
    ]
   },
@@ -1042,8 +1138,9 @@
      "text": "class=\"aspect-video w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300\"",
      "label": "FP",
      "clause": "group-hover on a child, which §6.7 allows",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "96b2c58f59fcf137"
     },
     {
      "repo": "nuxt/ui",
@@ -1051,8 +1148,9 @@
      "text": "class=\"group-hover:scale-105 transition-transform size-full\"",
      "label": "FP",
      "clause": "group-hover on a child, which §6.7 allows",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "96b2c58f59fcf137"
     },
     {
      "repo": "nuxt/ui",
@@ -1060,8 +1158,9 @@
      "text": "<div class=\"flex -mr-1.5 -my-0.5 translate-x-full group-hover:translate-x-0 has-data-[state=open]:translate-x-0 transition-transform\">",
      "label": "FP",
      "clause": "group-hover on a child, which §6.7 allows",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "96b2c58f59fcf137"
     },
     {
      "repo": "nuxt/ui",
@@ -1069,8 +1168,9 @@
      "text": "class=\"size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100\"",
      "label": "FP",
      "clause": "group-hover on a child, which §6.7 allows",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "96b2c58f59fcf137"
     },
     {
      "repo": "nuxt/ui",
@@ -1078,8 +1178,9 @@
      "text": "linkTrailing: 'translate-x-full group-hover:translate-x-0 group-has-data-[state=open]:translate-x-0 transition-transform ms-0 absolute inset-e-px'",
      "label": "FP",
      "clause": "group-hover on a child, which §6.7 allows",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "96b2c58f59fcf137"
     }
    ]
   },
@@ -1096,8 +1197,9 @@
      "text": "<span class=\"text-[13px] italic text-muted\">+8 active now</span>",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "nuxt/ui",
@@ -1105,8 +1207,9 @@
      "text": "mark: 'italic',",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -1114,8 +1217,9 @@
      "text": "{ name: 'Italic', icon: mdiFormatItalic },",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -1123,8 +1227,9 @@
      "text": "font-style: italic;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "jgthms/bulma",
@@ -1132,8 +1237,9 @@
      "text": "<td><code>is-italic</code></td>",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "jgthms/bulma",
@@ -1141,8 +1247,9 @@
      "text": "font-style: italic;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "a0b9241674644d54"
     },
     {
      "repo": "AliOsm/alirator",
@@ -1150,8 +1257,9 @@
      "text": "font-style: italic;",
      "label": null,
      "clause": "aggregate only: 5 of 7 FP; causes: editor toolbar config, helper-class docs, code-highlight classes, blockquote",
-     "by": "REVIEW-4",
-     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+     "ph": "a0b9241674644d54"
     }
    ]
   },
@@ -1168,8 +1276,9 @@
      "text": "title: 'sm:text-6xl lg:text-7xl xl:text-[80px] tracking-tighter leading-[1.05]',",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "a13afc44e026d76d"
     }
    ]
   },
@@ -1186,8 +1295,9 @@
      "text": "class=\"-mb-[6px] font-semibold rounded-xl truncate\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "7c8811b1a3a709df"
     },
     {
      "repo": "nuxt/ui",
@@ -1195,8 +1305,9 @@
      "text": "<div class=\"mx-20 mt-[176px] h-[300px] flex flex-col justify-center\">",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "7c8811b1a3a709df"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -1204,8 +1315,9 @@
      "text": "$title-left-padding: 20px !default;",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "7c8811b1a3a709df"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -1213,8 +1325,9 @@
      "text": "style=\"background-color: var(--mdc-theme-secondary); color: var(--mdc-theme-on-secondary); padding: 10px;\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "7c8811b1a3a709df"
     },
     {
      "repo": "fadyehabamer/RTL-simple-CV",
@@ -1222,8 +1335,9 @@
      "text": "padding: 10px;",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "dab6bf42b735968444b9304cf231205c99a6d302"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+     "ph": "7c8811b1a3a709df"
     },
     {
      "repo": "AliOsm/alirator",
@@ -1231,8 +1345,9 @@
      "text": "padding: 6px 10px;",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: Sass default token; OG-image spacing",
-     "by": "REVIEW-4",
-     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+     "ph": "7c8811b1a3a709df"
     }
    ]
   },
@@ -1249,8 +1364,9 @@
      "text": "$content-blockquote-border-left: 5px solid #{cv.getVar(\"border\")} !default;",
      "label": "FP",
      "clause": "blockquote default border variable",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "c71ca12fee5cc27e"
     }
    ]
   },
@@ -1267,8 +1383,9 @@
      "text": ":ui=\"{ root: 'my-0', base: 'h-74 whitespace-pre text-xs/5 bg-default/50 border-0 rounded-lg shadow-sm backdrop-blur-xs' }\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "990386cd2a2220b7"
     },
     {
      "repo": "nuxt/ui",
@@ -1276,8 +1393,9 @@
      "text": "class=\"z-10 flex items-center px-6 py-3 border-y border-default bg-elevated/50 backdrop-blur\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "990386cd2a2220b7"
     },
     {
      "repo": "nuxt/ui",
@@ -1285,8 +1403,9 @@
      "text": "class=\"rounded-full px-3 py-1.5 gap-1.5 bg-inverted/5 backdrop-blur\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "990386cd2a2220b7"
     },
     {
      "repo": "nuxt/ui",
@@ -1294,8 +1413,9 @@
      "text": "class=\"pointer-events-auto bg-muted/80 backdrop-blur-sm rounded-full px-2 sm:px-4 border border-muted/50 shadow-lg shadow-neutral-950/5\"",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "990386cd2a2220b7"
     },
     {
      "repo": "nuxt/ui",
@@ -1303,8 +1423,9 @@
      "text": "<UDashboardNavbar :ui=\"{ root: 'absolute top-0 inset-x-0 rounded-t-lg border-b-0 z-10 backdrop-blur-sm sm:px-4' }\">",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "990386cd2a2220b7"
     },
     {
      "repo": "AliOsm/alirator",
@@ -1312,8 +1433,9 @@
      "text": "backdrop-filter: blur(12px);",
      "label": null,
      "clause": "aggregate only: 2 of 6 FP; causes: sticky floating nav (allowed)",
-     "by": "REVIEW-4",
-     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+     "ph": "990386cd2a2220b7"
     }
    ]
   },
@@ -1330,8 +1452,9 @@
      "text": "<div class=\"relative overflow-hidden rounded-2xl border border-default bg-linear-to-b from-default to-(--ui-bg-elevated)/60 px-8 py-10 sm:px-13 sm:py-12 flex flex-col lg:flex-row lg:items-center gap-8",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "nuxt/ui",
@@ -1339,8 +1462,9 @@
      "text": ":style=\"{ background: `radial-gradient(ellipse at ${index % 2 === 0 ? '30% 20%' : '70% 80%'}, color-mix(in srgb, var(--ui-primary) ${12 + (index % 3) * 6}%, transparent), transparent 70%)` }\"",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "nuxt/ui",
@@ -1348,8 +1472,9 @@
      "text": "class=\"bg-linear-to-tl from-error/10 from-5% to-default\"",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "hperrin/svelte-material-ui",
@@ -1357,8 +1482,9 @@
      "text": "background: radial-gradient(",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "jgthms/bulma",
@@ -1366,8 +1492,9 @@
      "text": "--grad-red: linear-gradient(",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "jgthms/bulma",
@@ -1375,8 +1502,9 @@
      "text": "background-image: linear-gradient(",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "de3daaf43a9dd2bd"
     },
     {
      "repo": "jgthms/bulma",
@@ -1384,8 +1512,9 @@
      "text": "background: linear-gradient(0deg, var(--hl-background), transparent);",
      "label": null,
      "clause": "aggregate only: 3 of 7 FP; causes: FAB cut-out radial gradient, hue slider, code-block fade",
-     "by": "REVIEW-4",
-     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6"
+     "by": "REVIEW-4 (aggregate only)",
+     "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+     "ph": "de3daaf43a9dd2bd"
     }
    ]
   },
@@ -1402,8 +1531,9 @@
      "text": "box-shadow: 0 0 20px color-mix(in oklch, var(--ui-primary) 25%, transparent);",
      "label": "TP",
      "clause": "matches the rule's Look-for (REVIEW-4)",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "379bb868b54f7c7b"
     }
    ]
   },
@@ -1418,19 +1548,21 @@
      "repo": "nuxt/ui",
      "at": "docs/app/components/playground/PlaygroundSavingsTargets.vue:21",
      "text": "<span class=\"text-xs uppercase tracking-wide text-muted\">{{ target.label }}</span>",
-     "label": "FP",
-     "clause": "section heading itself; label above a progress bar",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "label": null,
+     "clause": "section heading itself; label above a progress bar [REVIEW-6 dedupe: the same line carries the same FP label in review5-labels.json; it is counted there, once]",
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "3213e21a2ca1b234"
     },
     {
      "repo": "nuxt/ui",
      "at": "docs/app/components/page/PageSectionHeading.vue:19",
      "text": "<h2 v-if=\"title\" class=\"text-xs text-muted whitespace-nowrap tracking-widest font-medium uppercase truncate\">",
-     "label": "FP",
-     "clause": "section heading itself; label above a progress bar",
-     "by": "REVIEW-4",
-     "sha": "df2612e46945d65506b07721d36f841af78ab5d1"
+     "label": null,
+     "clause": "section heading itself; label above a progress bar [REVIEW-6 dedupe: the same line carries the same FP label in review5-labels.json; it is counted there, once]",
+     "by": "REVIEW-4 (derived from counts)",
+     "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+     "ph": "3213e21a2ca1b234"
     }
    ]
   },

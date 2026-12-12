@@ -70,8 +70,8 @@ jobs:
           node-version: 24
       - name: Install ripgrep
         run: command -v rg || (sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep)
-      - name: Fetch the held-out corpora (heldout, review5) at their pinned SHAs
-        run: node scripts/corpus-sweep.mjs --fetch --set heldout && node scripts/corpus-sweep.mjs --fetch --set review5
+      - name: Fetch the held-out corpora (heldout, review5, review6) at their pinned SHAs
+        run: node scripts/corpus-sweep.mjs --fetch --set heldout && node scripts/corpus-sweep.mjs --fetch --set review5 && node scripts/corpus-sweep.mjs --fetch --set review6
       - name: Tier labels verified against the pinned corpus
         run: node scripts/check-rules.mjs --require-rg --require-corpus
   corpus-sweep:
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Fetch the pinned tuning, held-out and review5 corpora (shallow, read-only, not committed)
+      - name: Fetch the pinned tuning, held-out, review5 and review6 corpora (shallow, read-only, not committed)
         run: node scripts/corpus-sweep.mjs --fetch --set all
       - name: Hits per rule per repo, tuning set
         run: node scripts/corpus-sweep.mjs --set tuning --md | tee -a "$GITHUB_STEP_SUMMARY"
@@ -91,5 +91,7 @@ jobs:
         run: node scripts/corpus-sweep.mjs --set heldout --md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Hits per rule per repo, review5 set (REVIEW-5's new sources)
         run: node scripts/corpus-sweep.mjs --set review5 --md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Hits per rule per repo, review6 set (REVIEW-6's new sources)
+        run: node scripts/corpus-sweep.mjs --set review6 --md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Precision and recall per rule (labels and seeds in verify/)
         run: node scripts/rule-quality.mjs --md | tee -a "$GITHUB_STEP_SUMMARY"
