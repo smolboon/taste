@@ -1,5 +1,5 @@
 {
- "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the \u00a78 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017).",
+ "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the §8 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017). 'review5' holds the three new sources REVIEW-5 labelled blind at b40f65f; it is held out in the same way.",
  "extensions": [
   "tsx",
   "jsx",
@@ -27,7 +27,7 @@
   "vendor",
   "coverage"
  ],
- "generated": "files named *.min.*, *.map or bootstrap*.css|js, and files whose first 400 characters carry a /*! build banner, are skipped as vendored or generated (scripts/rules-lib.mjs isGenerated)",
+ "generated": "files named *.min.* or *.map, bootstrap*.css|js, files whose opening /*! banner names a third-party library, files with a line over 1000 characters after a /*! banner, and bundles that embed a CSS framework's /*! banner (Bootstrap, Tailwind, Bulma, Foundation) are skipped as vendored or generated (scripts/rules-lib.mjs isGenerated). A /*! banner alone is not enough: authored theme stylesheets carry one. Test and spec files are scanned but their hits are marked cleared (why: test).",
  "sets": {
   "tuning": [
    {
@@ -106,7 +106,7 @@
      "css/",
      "docs/assets/css/"
     ],
-    "excludeWhy": "generated Bulma builds (REVIEW-4 \u00a70)"
+    "excludeWhy": "generated Bulma builds (REVIEW-4 §0)"
    },
    {
     "name": "fadyehabamer/RTL-simple-CV",
@@ -122,6 +122,35 @@
     "name": "AliOsm/alirator",
     "url": "https://github.com/AliOsm/alirator",
     "commit": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   }
+  ],
+  "review5": [
+   {
+    "name": "Abdelrahman968/Portfolio-Route",
+    "url": "https://github.com/Abdelrahman968/Portfolio-Route",
+    "commit": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "angular/components",
+    "url": "https://github.com/angular/components",
+    "commit": "9c701cd796655e64093acb8510acf01068de2600",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "StartBootstrap/startbootstrap-sb-admin-2",
+    "url": "https://github.com/StartBootstrap/startbootstrap-sb-admin-2",
+    "commit": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
     "paths": [
      "."
     ],
