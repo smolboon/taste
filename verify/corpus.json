@@ -1,5 +1,5 @@
 {
- "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the §8 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017). 'review5' holds the three new sources REVIEW-5 labelled blind at b40f65f; it is held out in the same way. 'review6' holds the fifteen sources REVIEW-6 labelled blind at 6bdc51e; each is cloned sparse, limited to the directories that hold labelled lines.",
+ "note": "Two sets of public frontend sources, shallow-cloned at pinned commits into .corpus/ (git-ignored). 'tuning' is the set the §8 patterns were adjusted against. 'heldout' is the set an independent reviewer labelled blind (REVIEW-4); patterns must not be tuned on it, real-code fixtures may not come from it, and the grep-finding tier is decided only from its labels (D-017). 'review5' holds the three new sources REVIEW-5 labelled blind at b40f65f; it is held out in the same way. 'review6' holds the fifteen sources REVIEW-6 labelled blind at 6bdc51e; each is cloned sparse, limited to the directories that hold labelled lines. Set 'eval' (Phase 5, D-020): 9 pages for the agent eval; never used for tuning, fixtures or labels of the grep tiers.",
  "extensions": [
   "tsx",
   "jsx",
@@ -310,6 +310,97 @@
     "commit": "0eab31ce00841f86451d017bc07864c307a4e6ad",
     "paths": [
      "demos/src"
+    ],
+    "exclude": []
+   }
+  ],
+  "eval": [
+   {
+    "name": "tailwindtoolbox/Landing-Page",
+    "url": "https://github.com/tailwindtoolbox/Landing-Page",
+    "commit": "545f89eb26e0997d7cdd15fe77dda35df73e575a",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "StartBootstrap/startbootstrap-agency",
+    "url": "https://github.com/StartBootstrap/startbootstrap-agency",
+    "commit": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+    "paths": [
+     "dist",
+     "src"
+    ],
+    "exclude": [
+     "dist/css",
+     "dist/assets"
+    ]
+   },
+   {
+    "name": "hexnav/ghadamno-shoe-store",
+    "url": "https://github.com/hexnav/ghadamno-shoe-store",
+    "commit": "f32e67f89cd6fd2132b32b48006b1e8c816c5873",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "armin-panahi/personal-resume-template",
+    "url": "https://github.com/armin-panahi/personal-resume-template",
+    "commit": "8b23ce6c890585e3020a6f441eb331356b839b51",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "codewithsadee/vcard-personal-portfolio",
+    "url": "https://github.com/codewithsadee/vcard-personal-portfolio",
+    "commit": "927f09a6ef894a24cc8aef7a2e51f8e93ac306f7",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "ixartz/Next-JS-Landing-Page-Starter-Template",
+    "url": "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template",
+    "commit": "cd6694e6c69efad1128c1ed732188389182789df",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "realworld-apps/angular-realworld-example-app",
+    "url": "https://github.com/realworld-apps/angular-realworld-example-app",
+    "commit": "a7a19c511b0b25aab1d929a4c0fe6ba55aaeff5c",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "steven-tey/precedent",
+    "url": "https://github.com/steven-tey/precedent",
+    "commit": "3be40205d7cdf56082cd284f07f12251b9208f79",
+    "paths": [
+     "app",
+     "components",
+     "lib"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "alphagov/govuk-design-system",
+    "url": "https://github.com/alphagov/govuk-design-system",
+    "commit": "658d4a32cfd1d53e18435d81f87616d95f390976",
+    "paths": [
+     "src/javascripts",
+     "src/stylesheets",
+     "views"
     ],
     "exclude": []
    }
