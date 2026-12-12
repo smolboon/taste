@@ -405,3 +405,12 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
 
 - CI: draft PR #10 head `1c94a84`, pull_request run 48999532593: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. The run for the commit that records this line is not recorded here.
+
+## 2026-12-12 (PR #10 follow-up: CI gaps for eval round 2, on `taste/eval-round2-prep`)
+
+- Cause: owner asked to close the CI gaps of PR #10: wire the new self-tests into CI, have label-provenance fetch and verify `eval2` and the round-2 labels, and add a mutation self-test for tampered round-2 labels or hits. Still no agent run and no second-reader labels; `taste.md` untouched.
+- Found: round 1 had no automated label check (its labels hash is recorded only in `changes/T-018.md`), so the round-2 check follows the tier-label pattern in `scripts/check-rules.mjs`.
+- Built: `verify/eval/round2/check-labels.mjs` (hash pins, pinned counts, page pins and no-overlap, cross-file consistency, and with the corpus: pinned commits, licence hashes, rebuilt packs, regenerated sweep hits, hit texts, every hit labelled once, anchors inside the packs) and its `--self-test` (28 mutations, all caught, including re-pinned edits). `.github/workflows/checks.yml`: `docs` runs the `score.mjs` self-tests (both rounds), `agreement.mjs --self-test`, `validate-output.mjs --self-test`; `label-provenance` fetches `eval2`, runs the label check and its self-test, and rebuilds and checks the agent folders.
+- Local gates: all exit 0 (list in `changes/T-020.md`, follow-up section). taste.md size, report only: 122,969 B (unchanged).
+- No release, no tag, nothing merged, no repository setting changed.
+

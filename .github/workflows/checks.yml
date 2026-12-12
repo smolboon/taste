@@ -39,6 +39,14 @@ jobs:
         run: node scripts/check-paraphrase-gate.mjs --negative-control
       - name: Paraphrase gate (Tier A sentence LCS, ratchet verify/ratchet.json, section structure)
         run: node scripts/check-paraphrase-gate.mjs --top 20
+      - name: Eval scorer self-test, round 1 (perfect, empty, all-FP and off-by-one synthetic outputs)
+        run: node verify/eval/score.mjs --self-test
+      - name: Eval scorer self-test, round 2 (adds the alt-rule and unsure-label cases)
+        run: node verify/eval/score.mjs --dir verify/eval/round2 --self-test
+      - name: Second-reader agreement self-test (kappa on a known table, identical and opposite readers, refusals, truth sets)
+        run: node verify/eval/round2/agreement.mjs --self-test
+      - name: Agent-output validator self-test
+        run: node verify/eval/round2/validate-output.mjs --self-test
   paraphrase-embedding-report:
     # Tier B: MiniLM embedding similarity. Report only (needs a model download), never blocks.
     runs-on: ubuntu-latest
@@ -70,10 +78,16 @@ jobs:
           node-version: 24
       - name: Install ripgrep
         run: command -v rg || (sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep)
-      - name: Fetch the held-out corpora (heldout, review5, review6) at their pinned SHAs
-        run: node scripts/corpus-sweep.mjs --fetch --set heldout && node scripts/corpus-sweep.mjs --fetch --set review5 && node scripts/corpus-sweep.mjs --fetch --set review6
+      - name: Fetch the held-out corpora (heldout, review5, review6, eval2) at their pinned SHAs
+        run: node scripts/corpus-sweep.mjs --fetch --set heldout && node scripts/corpus-sweep.mjs --fetch --set review5 && node scripts/corpus-sweep.mjs --fetch --set review6 && node scripts/corpus-sweep.mjs --fetch --set eval2
       - name: Tier labels verified against the pinned corpus
         run: node scripts/check-rules.mjs --require-rg --require-corpus
+      - name: Round-2 labels, hits, pages and inputs hash-pinned and verified against the pinned eval2 sources
+        run: node verify/eval/round2/check-labels.mjs --require-corpus
+      - name: Round-2 label check negative controls (tampered label, hits, pages, inputs, taste.md and corpus files must fail)
+        run: node verify/eval/round2/check-labels.mjs --self-test --require-corpus
+      - name: Round-2 agent folders rebuilt from the pinned sources and checked against inputs.json
+        run: node verify/eval/build-packs.mjs --dir verify/eval/round2 && node verify/eval/round2/build-packets.mjs --agents "$RUNNER_TEMP/round2-agents" && node verify/eval/round2/build-packets.mjs --agents "$RUNNER_TEMP/round2-agents" --check
   corpus-sweep:
     # Sweeps the §8 grep rules over the pinned open-source frontends and prints hits per rule per repo. Report only, never blocks.
     runs-on: ubuntu-latest

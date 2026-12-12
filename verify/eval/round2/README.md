@@ -13,6 +13,7 @@
 | `agreement.mjs` | per-hit, per-item and page-by-rule agreement with Cohen's kappa, the disagreement list, the adjudicator's sheet, consensus and union truth sets (`--self-test`) |
 | `build-packets.mjs` | builds the reader packet and the nine agent folders from the pinned checkouts and checks them against `inputs.json` |
 | `detector/` | impeccable output, see its README |
+| `check-labels.mjs` | hash pins and provenance check for the round-2 labels, hits, pages and inputs, run in CI (`--require-corpus`); `--self-test` tampers with copies and expects each tamper to be caught |
 | `runs/` | empty on purpose: raw agent outputs go here after the owner approves the run |
 
 Score a run with `node verify/eval/score.mjs --dir verify/eval/round2` (self-test: add `--self-test`).
