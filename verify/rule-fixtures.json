@@ -5,12 +5,14 @@
    "<a href='javascript:void(0)'>",
    "<Link to=\"#\">Pricing</Link>",
    "<a href=\"\">Empty</a>",
-   "<a href=\"javascript:;\">x</a>"
+   "<a href=\"javascript:;\">x</a>",
+   "<a href=\"#!\">Terms</a>"
   ],
   "neg": [
    "<a href=\"/pricing\">Pricing</a>",
    "<a href=\"#faq\">FAQ</a>",
-   "<a href=\"/\">Home</a>"
+   "<a href=\"/\">Home</a>",
+   "<a href=\"#!/docs\">Docs</a>"
   ],
   "clearPos": [
    "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\">",
@@ -44,7 +46,8 @@
   "pos": [
    "button:focus { outline: none; }",
    "<button class=\"focus:outline-none\">",
-   "<a class=\"outline-hidden\">"
+   "<a class=\"outline-hidden\">",
+   "<button class=\"focus:outline-none focus:shadow-outline\">"
   ],
   "neg": [
    "button:focus-visible { outline: 2px solid #fff; }"
@@ -52,7 +55,8 @@
   "clearPos": [
    "<input class=\"focus:outline-none focus:ring-2 focus:ring-ring\">",
    "<a class=\"focus-visible:outline-none focus-visible:ring-2\">",
-   "\"focus:outline-none data-[focus]:outline-2 data-[focus]:outline-blue-500\""
+   "\"focus:outline-none data-[focus]:outline-2 data-[focus]:outline-blue-500\"",
+   "<button class=\"focus:outline-none focus:shadow-md\">"
   ],
   "clearNeg": [
    "<button class=\"focus:outline-none\">",
@@ -235,10 +239,12 @@
   "pos": [
    "window.addEventListener('scroll', update)",
    "window.onscroll = update",
-   "<div onScroll={handle}>"
+   "<div onScroll={handle}>",
+   "    'scroll',"
   ],
   "neg": [
-   "el.addEventListener('click', go)"
+   "el.addEventListener('click', go)",
+   "    'click',"
   ]
  },
  "R-013": {

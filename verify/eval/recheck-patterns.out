@@ -1,0 +1,6 @@
+TP labels with a rule ID: 91
+covered by the search alone: before 49 (836b898), after 54
+newly covered: L069 R-002 P1, L080 R-001 P2, L081 R-001 P2, L082 R-001 P2, L098 R-012 P4
+no longer covered: none
+reported (uncleared) hits on the 9 pages, before 289, after 318
+rules whose reported-hit count changed: R-001 43->61, R-012 5->6, R-002 6->16

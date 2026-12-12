@@ -377,3 +377,17 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
 - CI: pending at the time of writing (run ids appended below after push).
 - CI (appended): PR #8 head `6157aa9`, pull_request run 48984502581: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. The run for this CI-id commit follows and is not recorded here.
+
+## 2026-12-12 (Phase 5 eval on `taste/phase5-eval`, PR #9, stacked on `taste/review6-fixes`)
+
+- Cause: owner asked for Phase 5 after REVIEW-6 cleared it: test taste.md by an LLM agent given only taste.md plus the page source. Decision D-020; tasks T-018 (eval) and T-019 (gap fixes); proof in `changes/T-018.md`, `changes/T-019.md`.
+- Order of events (CET, Europe/Amsterdam): design and pages pre-registered (`1d19a98`); labels, detector output and scorer frozen before any agent output (`836b898`, labels sha256 `3a47ae56…6947e76`); nine fresh subagents ran 15:36–15:39 on the frozen taste.md (sha256 `d14cd9e4…782f57c`); outputs committed unedited (`0773a06`); then adjudication, taste.md edits, docs.
+- Results (frozen taste.md): recall 75/91 = 82.4% strict (bar 80% met; grep-sourced 48/49, reading-only 23/37 = 62.2%, detector-backed 9/10); strict precision 295/418 = 70.6%, adjudicated 408/418 = 97.6% (label author, after the run, 6 arguable counted wrong); candidate items on FP labels 4/231; R-001 wrong items 0/46; negative control 0 items.
+- Gaps fixed in taste.md (in-sample, not re-run blind): R-001 `#!` and home-path links; R-002 `focus:shadow-outline`; R-012 wrapped call; R-008, R-009, R-031, R-033 reading steps; R-018 decorative shapes; R-022 plain-CSS reading. R-008 pattern widening was tried and reverted (10 to 82 hits on the held-out set). Mechanical recheck without an agent: labelled TP lines found by the search alone 49 to 54 of 91.
+- Gate commands on the edited tree, exit codes: `check-size` (+self-test) 0; `check-outline` (+self-test) 0; `check-rules --require-rg --require-corpus` 0 (57 rules, 1 grep-finding, 30 candidate, 7 measure, 19 judge); `check-rules --self-test` 0 (52 mutations); `check-overlap` (+self-test) 0 (longest shared run 7 words); `check-paraphrase-gate` `--self-test`, `--negative-control`, `--top 20` 0 (Tier A 0 ≤ 0, short 4 ≤ 4, 5/16 caught, 0/14 FP); `paraphrase-embed.py` (Tier B, report only) ran, 23 of 318 units ≥ 0.7, none of the edited sentences in the top 20; `verify/eval/score.mjs --self-test` 0.
+- taste.md size, report only: 122,969 B (120,860 B on `fd82e36`).
+- Overall before to after: 5.5 (24 QA) to 6.0 (24 QA, tied with 11 Capabilities), builder claim, unverified. The +0.5 is for measuring; the fixes earn nothing until a blind re-run.
+- Needs the owner or the parent: a fresh blind re-run on the fixed taste.md (and new pages); a second reader of the labels and adjudication.
+- No release, no tag, nothing merged, no repository setting changed.
+- Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
+- CI: pending at the time of writing (run ids appended below after push).
