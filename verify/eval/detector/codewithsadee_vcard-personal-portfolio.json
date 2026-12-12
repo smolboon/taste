@@ -1,0 +1,43 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "codewithsadee_vcard-personal-portfolio/index.html",
+    "line": 968,
+    "snippet": "4.4:1 (need 4.5:1) — text #a9a9a9 on #404040 (and 11 more)",
+    "advisory": true
+  },
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "codewithsadee_vcard-personal-portfolio/index.html",
+    "line": 0,
+    "snippet": "Card inside card (div) (and 3 more)"
+  },
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "codewithsadee_vcard-personal-portfolio/index.html",
+    "line": 0,
+    "snippet": "Card inside card (ul)"
+  },
+  {
+    "antipattern": "skipped-heading",
+    "name": "Skipped heading level",
+    "description": "Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "codewithsadee_vcard-personal-portfolio/index.html",
+    "line": 0,
+    "snippet": "<h3> \"My skills\" followed by <h5> \"Web design\" (missing h4)"
+  }
+]
