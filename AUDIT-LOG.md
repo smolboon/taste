@@ -305,3 +305,45 @@ CI: `main` `523630e`, push run 48839604904 (started 18:44 CET): `docs`, `paraphr
 - SHA: `b40f65f` (phase 4 head); now on `main` at `523630e`.
 - Measured on: 2026-12-11, `main` `523630e`, box, Linux x86_64, Node v24.22.1.
 - Post-merge overall on `main`: 5.0 (24 QA and 25 Merge readiness, tied).
+
+## 2026-12-12
+
+Audit run: builder re-score, 14:00–14:45 CET · branch `taste/review5-fixes` (stacked on PR #6 `9e57d2b`, which sits on `main` `523630e`) · Auditor: Taste executor (builder, self-scored) · Verifier: none yet
+Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored): 5.0 (25 Merge readiness), Δ 0.0 · Unscored: 9 · At target: 0/15
+
+### Domain deltas (changed only)
+| # | Domain | Before | After (verified) | Builder claimed | Δ | Cause (PR / task) | Evidence |
+|---|---|---|---|---|---|---|---|
+| 4 | Soundness | 6.5 | – | 7.0 | +0.5 | T-010, T-007 | changes/T-010 (before/after table), changes/T-007 |
+| 7 | Skills / tools | 6.0 | – | 7.0 | +1.0 | T-008, T-009, T-011 | 45 self-test mutations incl. REVIEW-5 M1–M3; generated-file fixtures; fetch recovery proof |
+| 23 | Verifiability | 6.0 | – | 7.0 | +1.0 | T-008 | bar in code, pinned label hashes, 430 labelled lines read at pinned commits, CI job `label-provenance` |
+| 24 | QA / output quality | 5.0 | – | 5.5 | +0.5 | T-007 | R-001 demoted (30% FP on 328 reviewer-labelled lines); exemption in text and matcher |
+
+### Proof of work: T-007 to T-011 (REVIEW-5 fixes, D-018)
+- Tasks: T-007 R-001 exemption and tier, T-008 tier bar and provenance, T-009 `/*!` skip, T-010 comment- and template-aware gates, T-011 fetch recovery. Commits `ff52500` (T-011), `2f6619e` (T-007 to T-010 code and data), then this docs commit.
+- Commands → exit code (local, box, on `2f6619e` plus docs):
+
+| Command | Exit |
+|---|---|
+| `node scripts/check-size.mjs` | 0 (118,411 B; was 117,253 B on `523630e`; report only, no cap) |
+| `node scripts/check-size.mjs --self-test` | 0 |
+| `node scripts/check-outline.mjs` and `--self-test` | 0 / 0 |
+| `node scripts/corpus-sweep.mjs --fetch --set all` | 0 (13 repos verified at their pins, incl. review5) |
+| `node scripts/check-rules.mjs --require-rg --require-corpus` | 0 (57 rules · grep-finding 1, grep-candidate 30, measure 7, judge 19 · R-009 24 labelled lines, 4 FP, 17% · 430 labelled lines read at pinned commits) |
+| `node scripts/check-rules.mjs --self-test` | 0 (45 mutations, all rejected) |
+| `node scripts/check-overlap.mjs --self-test` / `node scripts/check-overlap.mjs` | 0 / 0 |
+| `node scripts/check-paraphrase-gate.mjs --self-test` | 0 (5/16 caught, 0/14 FP) |
+| `node scripts/check-paraphrase-gate.mjs --negative-control` | 0 |
+| `node scripts/check-paraphrase-gate.mjs --top 20` | 0 (Tier A 0 ≤ 0, short 4 ≤ 4, no mirrored section) |
+| `python3 scripts/paraphrase-embed.py --self-test` (fastembed 0.9.1, numpy 2.5.5) | 0 (Tier B 8/16, 0/14 FP; report only) |
+| `python3 scripts/paraphrase-embed.py --top 20` | 0 (23 of 306 units ≥ 0.70; report only) |
+| `node scripts/derive-review5-labels.mjs` | 0 (14 count checks equal REVIEW-5's) |
+| `node scripts/rule-quality.mjs --md` | 0 |
+
+- R-001 re-measure:
+  - On REVIEW-5's labels the R-001 pattern gives 320 lines with 98 FP (31%) on the REVIEW-5 sources. Adding REVIEW-4's 8 lines gives 328 lines with 98 FP (30%) on the current pattern.
+  - After the exemption, 222 of the REVIEW-5 lines are still reported, with 0 FP. The exemption also clears 3 of REVIEW-4's 8 TP lines.
+  - The exemption was built from those same labels, so the post-exemption figure is in-sample. R-001 is therefore `grep-candidate`.
+- Overall before → after: 5.0 (24 QA and 25 Merge readiness, tied) → 5.0 (25 Merge readiness), builder claim.
+- Measured on: 2026-12-12 CET, box, Linux x86_64, Node v24.22.1, ripgrep on PATH; corpus at the pins in `verify/corpus.json`.
+- CI: pending at the time of writing (run ids appended below after push).
