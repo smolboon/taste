@@ -391,3 +391,16 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - No release, no tag, nothing merged, no repository setting changed.
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
 - CI: PR #9 head `b3a5a0d`, pull_request run 48987562239: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. Earlier heads: `836b898` run 48986019295, `0773a06` run 48986976992, both success. The run for this CI-id commit follows and is not recorded here.
+
+## 2026-12-12 (blind eval round 2, prepared not run, on `taste/eval-round2-prep`, draft PR stacked on #9)
+
+- Cause: owner asked to prepare a second blind eval, prep only, no agents. Decision D-021; task T-020; proof in `changes/T-020.md`.
+- Built: nine new pinned MIT pages in `verify/corpus.json` set `eval2` (three negative controls, two RTL, plain CSS, Bootstrap, Tailwind/Astro, React/Gatsby, Svelte, Vue); 159 frozen labels against the unchanged `taste.md` (sha256 `c5191f2c…fa466`; labels sha256 `adfc1084…f59a7`; 125 TP, 28 FP, 6 unsure); second-reader protocol, `agreement.mjs`, reader packet (no labels in it), blind-agent runbook, packet builder with an input hash check, output validator. `score.mjs` takes `--dir` and `--labels`; round 1 is scored as before (output equals `results-pre-fix.txt`).
+- Not done: no agent run, no second-reader labels, no adjudication. The labels are the executor's, not blind to `taste.md`, and the controls are only partly read (stated in `changes/T-020.md`).
+- Gate commands on the tree, exit codes: `check-size` (+self-test) 0; `check-outline` (+self-test) 0; `check-rules --require-rg --require-corpus` 0 and `--self-test` 0 (52 mutations); `check-overlap` (+self-test) 0; `check-paraphrase-gate` plain, `--self-test`, `--negative-control`, `--top 20` 0; `score.mjs --self-test` 0 for both rounds; `agreement.mjs`, `validate-output.mjs` self-tests 0.
+- taste.md size, report only: 122,969 B (unchanged).
+- Scores: no domain score changes; round 2 has no agent result. AUDIT item 24-11 (one reader, one control) stays open; what changed is that the second-reader protocol and three controls now exist.
+- Needs the owner: approve the round-2 agent run; collect reader B's labels from `/workspace/taste-eval-round2/reader-packet/`; name an adjudicator.
+- No release, no tag, nothing merged, no repository setting changed.
+- Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
+

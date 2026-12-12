@@ -126,3 +126,12 @@ Owner instruction: after REVIEW-6 cleared Phase 5 (its issues 1 and 2 fixed in #
 - **Gap fixes (T-019)** are in-sample. The after-fix agent score is not measured; a blind re-run is required before claiming improvement.
 - Size is reported only: taste.md 122,969 B (120,860 B before).
 
+## D-021 Phase 5, round 2: prepare a second blind eval, do not run it (2026-12-12)
+
+Owner instruction: prepare blind eval round 2 on `taste/eval-round2-prep` (draft PR, base `taste/phase5-eval`), prep only, no blind agents until the owner approves.
+- **Pages (T-020):** nine new MIT-licensed public pages in corpus set `eval2` (plain CSS and Bootstrap, Tailwind/Astro, React/Gatsby, Svelte, Vue, two RTL, three design-system or docs-theme negative controls); licence files hashed and pinned by commit.
+- **Labels** frozen against the current `taste.md` (T-019 fixes included), hash-pinned, with a new `unsure` verdict and an `alt` list for ambiguous rule choices; reported beside, never instead of, the strict numbers.
+- **Second reader:** protocol, agreement script (per-hit and per-item agreement, Cohen's kappa on hits and on the page-by-rule grid), blinded adjudicator sheet, consensus and union truth sets. Reliability bar fixed in advance: kappa >= 0.6 (hits and grid) and positive agreement >= 70%. The owner collects reader B's labels.
+- **Runbook:** a context-free agent gets `taste.md` and one pack only; the owner or parent launches, after approval.
+- Size is reported only: taste.md 122,969 B (unchanged; this task does not edit it).
+

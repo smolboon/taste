@@ -1,0 +1,22 @@
+{
+ "_note": "sha256 of every input a round-2 run or the second reader gets. Regenerate with build-packets.mjs --manifest; `--agents DIR --check` compares against it.",
+ "labelsTasteSha256": "c5191f2c0be770103295c46ad731aae0729fc5e08d51a642a7c9fff2bbcfa466",
+ "files": {
+  "taste.md": "c5191f2c0be770103295c46ad731aae0729fc5e08d51a642a7c9fff2bbcfa466",
+  "prompt.md": "fad90301fc15ecb920b78148578d5aea76bad5a068c7c107825a9c7b24169a4e",
+  "RUNBOOK.md (Part A)": "78cdb163f51c1b16d72fc612befcac2fef91c4e0b616ce89ce3a2076a0daa902",
+  "hits.json": "2f929a5125116afae3d22e64941a7e35171731a23b07d56b9d4107deb2547fe9",
+  "reader-instructions.md": "b44ab44b3a20017056848cbdab505c339f12584625fae045d1367952beb82f1f"
+ },
+ "packs": {
+  "R2-01-plain-rtl-landing": "edffcfd68ae1dcf697445c123a9c733f73bf0b98d8f78809c7d4d803e89d9506",
+  "R2-02-bootstrap-creative": "31508b7b0fa06e2bc6e8184adf008582051327fe7ce26201296ee570beef7d3a",
+  "R2-03-tailwind-astro-landing": "5a88929c40ade10de1232bc53906e67dbc412029a9beb8a6160f66612649dea8",
+  "R2-04-react-portfolio": "804e782b746aad854736274925799ce664951faf604eb39aab375cf22dfd4d36",
+  "R2-05-svelte-app": "410e6b53a5159c95df4d0116eb9f7aa1118f1bbe6c1775fabcba9c5bc5a6195f",
+  "R2-06-rtl-mosque-site": "554414d6183e562d22f6946ef8f0e9975a4c4033c9244eae92f0eb8f820c58bc",
+  "R2-07-vue-docs-theme": "d5622040b6a56baac2b83d4fa5e92d9a799edf1cacbe1e62e63c08ddb15992c8",
+  "R2-08-nhs-frontend-review": "ff50d09e1ef3b75b2496a1c2d1d8eceb07ef2a39db3bee737c8f1de1c683f73b",
+  "R2-09-moj-docs": "f308251fcbc1aac0522c23b14c4943e18fe6d0f4cf830e63df7abe302ca199f3"
+ }
+}

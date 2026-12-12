@@ -1,0 +1,22 @@
+[
+  {
+    "antipattern": "gray-on-color",
+    "name": "Gray text on colored background",
+    "description": "Gray text looks washed out on colored backgrounds. Use a darker shade of the background color instead, or white/near-white for contrast.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "onwidget_astrowind/src/components/widgets/Content.astro",
+    "line": 86,
+    "snippet": "text-gray-50 on bg-green-600"
+  },
+  {
+    "antipattern": "broken-image",
+    "name": "Broken or placeholder image",
+    "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "onwidget_astrowind/src/components/widgets/Gallery.astro",
+    "line": 107,
+    "snippet": "<img data-aw-gallery-img class=\"max-h-[85vh] w-auto rounded-lg object-contain\" alt=\"\" />"
+  }
+]

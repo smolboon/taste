@@ -50,7 +50,7 @@ The content is written in phases (one draft PR each):
 - `taste.md`: the deliverable
 - `CREDITS.md`, `licenses/`: attribution and upstream license texts
 - `scripts/`: size report, outline, overlap and paraphrase checks (Node, no dependencies; the optional Tier B report needs Python + fastembed)
-- `verify/`: paraphrase-gate ratchet, fact-line exemptions, planted-paraphrase fixture; `verify/eval/` holds the Phase 5 blind-agent eval (pages, labels, unedited agent outputs, scorer: `node verify/eval/score.mjs`)
+- `verify/`: paraphrase-gate ratchet, fact-line exemptions, planted-paraphrase fixture; `verify/eval/` holds the Phase 5 blind-agent eval (pages, labels, unedited agent outputs, scorer: `node verify/eval/score.mjs`); `verify/eval/round2/` is round 2, prepared and frozen but not run (nine new pages, frozen labels, second-reader protocol, agent runbook)
 - `CHANGELOG.md`: version history (kept out of `taste.md`)
 - `docs/`: condensed plan and owner decision records
 - Loop docs (smort, template 2026-11-20.v2): `AGENTS.md`, `PROGRAM.md`, `PRD.md`, `PROJECT-MAP.md`, `ARCHITECTURE-TDD.md`, `TASKS.md`, `AUDIT.md`, `AUDIT-LOG.md`, `DEVELOPMENT-WORKFLOW.md`
