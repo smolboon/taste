@@ -376,3 +376,4 @@ Domains audited: 4, 7, 8, 11, 13, 17, 18, 23, 24, 25 · Overall (lowest scored):
 - Needs the owner: make `label-provenance` a required status check and protect `main`. Not done; no repository setting was changed.
 - Measured on: 2026-12-12 CET, box, corpus at the pins in `verify/corpus.json`.
 - CI: pending at the time of writing (run ids appended below after push).
+- CI (appended): PR #8 head `6157aa9`, pull_request run 48984502581: `docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep` all success. The run for this CI-id commit follows and is not recorded here.

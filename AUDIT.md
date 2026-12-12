@@ -16,7 +16,7 @@ Audit date: 2026-12-12 (builder re-score of the REVIEW-6 fix branch `taste/revie
 | Previous audit | REVIEW-6 of `6bdc51e` (PR #7): 5.5 (24 QA). REVIEW-5 of `b40f65f`: 5.0 |
 | Scored domains at target (≥ 9.5) | 0/15 |
 | Merge blocked by a drop ≥ 0.3? | no drop. REVIEW-6's two P1 and three P2 items and its P3 items are addressed on this branch (D-019, changes/T-012 to T-017), not yet re-reviewed. Making `label-provenance` a required check needs the owner (repo setting, not changed) |
-| CI | see AUDIT-LOG.md: run ids for this branch are appended there after push. Local gate on `ff2edb4`: every blocking command exit 0, including `check-rules --require-rg --require-corpus` (2139 labelled lines read at pinned commits) and `--self-test` (52 mutations) |
+| CI | PR #8 head `6157aa9`, pull_request run 48984502581: all four jobs (`docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep`) success. Local gate on `ff2edb4`: every blocking command exit 0, including `check-rules --require-rg --require-corpus` (2139 labelled lines read at pinned commits) and `--self-test` (52 mutations) |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
