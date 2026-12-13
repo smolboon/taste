@@ -1,0 +1,14 @@
+{
+ "_note": "Phase 5 eval pages (D-020). Each is a pinned repo in verify/corpus.json set 'eval'; `files` are globs (relative to the checkout) for the source the agent is given. Pre-registered before any agent run.",
+ "pages": [
+  { "id": "P1-tailwind-landing", "repo": "tailwindtoolbox/Landing-Page", "kind": "Tailwind landing page (one HTML file, Tailwind CDN)", "files": ["index.html"] },
+  { "id": "P2-bootstrap-agency", "repo": "StartBootstrap/startbootstrap-agency", "kind": "Bootstrap 5 one-page site with JS toggles (navbar collapse, modals)", "files": ["dist/index.html", "dist/js/scripts.js", "src/scss/**/*.scss"] },
+  { "id": "P3-rtl-shoe-store", "repo": "hexnav/ghadamno-shoe-store", "kind": "RTL (Persian) plain HTML/CSS shop page", "files": ["index.html", "style.css"] },
+  { "id": "P4-rtl-resume", "repo": "armin-panahi/personal-resume-template", "kind": "RTL (Persian) resume, Tailwind and vanilla JS rendering", "files": ["index.html", "src/main.js", "src/sections/render.js", "src/data/content.js", "src/style.css", "tailwind.config.js"] },
+  { "id": "P5-plain-portfolio", "repo": "codewithsadee/vcard-personal-portfolio", "kind": "plain HTML/CSS/JS portfolio with JS toggles (sidebar, filters, modal)", "files": ["index.html", "assets/css/style.css", "assets/js/script.js"] },
+  { "id": "P6-react-landing", "repo": "ixartz/Next-JS-Landing-Page-Starter-Template", "kind": "React (Next.js) landing page, Tailwind", "files": ["src/**/*.tsx", "src/styles/global.css", "tailwind.config.js"] },
+  { "id": "P7-angular-app", "repo": "realworld-apps/angular-realworld-example-app", "kind": "Angular app (RealWorld 'Conduit'), templates inline and in .html", "files": ["src/index.html", "src/app/**/*.component.html", "src/app/**/*.component.ts"] },
+  { "id": "P8-tailwind-react-starter", "repo": "steven-tey/precedent", "kind": "Next.js + Tailwind starter landing page", "files": ["app/layout.tsx", "app/page.tsx", "app/globals.css", "components/home/*.tsx", "components/layout/*.tsx", "components/shared/*.tsx", "tailwind.config.js"] },
+  { "id": "P9-negative-control", "repo": "alphagov/govuk-design-system", "kind": "NEGATIVE CONTROL: GOV.UK Design System home page (deliberately well-designed, accessibility-led)", "negativeControl": true, "files": ["src/index.njk", "views/layouts/layout.njk", "views/layouts/_generic.njk", "views/partials/_header.njk", "views/partials/_footer.njk", "views/partials/_masthead.njk", "views/partials/_navigation.njk", "views/partials/_banner.njk", "src/stylesheets/main.scss", "src/stylesheets/components/_masthead.scss", "src/stylesheets/components/_header.scss", "src/stylesheets/components/_footer.scss", "src/stylesheets/components/_image-card.scss"] }
+ ]
+}

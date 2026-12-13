@@ -1,0 +1,812 @@
+{
+  "page": "P5-plain-portfolio",
+  "items": [
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 131,
+      "quote": "<a href=\"#\" class=\"social-link\">",
+      "why": "Social profile link points at \"#\" with no JS hook; read the anchor and script.js, which binds no click to .social-link, so it goes nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 137,
+      "quote": "<a href=\"#\" class=\"social-link\">",
+      "why": "Social profile link points at \"#\" with no JS hook; read the anchor and script.js, which binds no click to .social-link, so it goes nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 143,
+      "quote": "<a href=\"#\" class=\"social-link\">",
+      "why": "Social profile link points at \"#\" with no JS hook; read the anchor and script.js, which binds no click to .social-link, so it goes nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 466,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 472,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 478,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 484,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 490,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 496,
+      "quote": "<a href=\"#\">",
+      "why": "Client logo is wrapped in an anchor to \"#\"; read the element and script.js, which binds nothing to it, so the link is dead."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 773,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 791,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 809,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 827,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 845,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 863,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 881,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 899,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 917,
+      "quote": "<a href=\"#\">",
+      "why": "Project card anchor points at \"#\"; script.js only toggles the parent li's active class for filtering and binds no click to the anchor, so the card leads nowhere."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 959,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 987,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 1015,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 1043,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 1071,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-001",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 1099,
+      "quote": "<a href=\"#\">",
+      "why": "Blog post card anchor points at \"#\"; read the element and script.js, which has no handler for it, so the post cannot be opened."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 946,
+      "quote": "animation: scaleUp 0.25s ease forwards;",
+      "why": "Project cards animate from scale(0.5) to scale(1) on every filter change, and the project has no prefers-reduced-motion handling anywhere; read @keyframes scaleUp (line 949). The opacity-only fade at line 215 counts as a short fade and was not kept."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 330,
+      "quote": "and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt",
+      "why": "Testimonial text contains Latin dummy text (\"Lorem ipsum dolor sit amet ... tempor incididunt\") in shipped copy; read the paragraph, and it is visible to visitors, not a fixture."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 352,
+      "quote": "and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt",
+      "why": "Testimonial text contains Latin dummy text (\"Lorem ipsum dolor sit amet ... tempor incididunt\") in shipped copy; read the paragraph, and it is visible to visitors, not a fixture."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 374,
+      "quote": "and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt",
+      "why": "Testimonial text contains Latin dummy text (\"Lorem ipsum dolor sit amet ... tempor incididunt\") in shipped copy; read the paragraph, and it is visible to visitors, not a fixture."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 396,
+      "quote": "and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt",
+      "why": "Testimonial text contains Latin dummy text (\"Lorem ipsum dolor sit amet ... tempor incididunt\") in shipped copy; read the paragraph, and it is visible to visitors, not a fixture."
+    },
+    {
+      "rule": "R-009",
+      "method": "grep-candidate",
+      "file": "index.html",
+      "line": 442,
+      "quote": "and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt",
+      "why": "Testimonial text in the modal contains Latin dummy text (\"Lorem ipsum dolor sit amet ... tempor incididunt\") in shipped copy; read the paragraph, and it is visible to visitors, not a fixture."
+    },
+    {
+      "rule": "R-015",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 362,
+      "quote": "font-size: 13px;",
+      "why": "The .info_more-btn label is set at 13px, which is not a step on the scale (12/14/16...); read the rule. The 17px, 15px, 13px and 11px tokens in :root are off-scale too, but the search pattern does not match them."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 109,
+      "quote": "--transition-1: 0.25s ease;",
+      "why": "The shared transition token uses plain \"ease\" and is applied to buttons and links throughout; read its uses (for example lines 367 and 377)."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 110,
+      "quote": "--transition-2: 0.5s ease-in-out;",
+      "why": "The second transition token uses ease-in-out and drives the sidebar contacts reveal (line 392); read the rule."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 215,
+      "quote": "animation: fade 0.5s ease backwards;",
+      "why": "The page-switch fade animation uses \"ease\" on a routine interface change, not an endless loop; read article.active."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 913,
+      "quote": "transition: 0.15s ease-in-out;",
+      "why": "The select dropdown open/close transition uses ease-in-out; read .select-list."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 946,
+      "quote": "animation: scaleUp 0.25s ease forwards;",
+      "why": "The project card entrance animation uses \"ease\" on a routine filter change; read .project-item.active."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 365,
+      "quote": "padding: 10px;",
+      "why": "Spacing value (info_more-btn padding 10px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 481,
+      "quote": "padding: 20px 7px;",
+      "why": "Spacing value (20px 7px padding) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 522,
+      "quote": "gap: 20px;",
+      "why": "Spacing value (gap 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 528,
+      "quote": "padding: 20px;",
+      "why": "Spacing value (padding 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 839,
+      "quote": ".skills-list { padding: 20px; }",
+      "why": "Spacing value (skills-list padding 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 847,
+      "quote": "gap: 5px;",
+      "why": "Spacing value (gap 5px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 906,
+      "quote": "padding: 6px;",
+      "why": "Spacing value (select-list padding 6px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 938,
+      "quote": "gap: 30px;",
+      "why": "Spacing value (project-list gap 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 989,
+      "quote": "padding: 18px;",
+      "why": "Spacing value (padding 18px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1042,
+      "quote": "gap: 20px;",
+      "why": "Spacing value (gap 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1085,
+      "quote": "gap: 7px;",
+      "why": "Spacing value (gap 7px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1189,
+      "quote": "gap: 10px;",
+      "why": "Spacing value (form-btn gap 10px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1294,
+      "quote": "padding: 30px;",
+      "why": "Spacing value (sidebar/article padding 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1346,
+      "quote": ".info-content .title { padding: 5px 18px; }",
+      "why": "Spacing value (title padding 5px 18px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1351,
+      "quote": "padding: 10px 15px;",
+      "why": "Spacing value (padding 10px 15px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1363,
+      "quote": ".contacts-list { gap: 20px; }",
+      "why": "Spacing value (contacts-list gap 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1378,
+      "quote": ".navbar-list { gap: 20px; }",
+      "why": "Spacing value (navbar-list gap 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1398,
+      "quote": "gap: 18px;",
+      "why": "Spacing value (gap 18px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1399,
+      "quote": "padding: 30px;",
+      "why": "Spacing value (padding 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1414,
+      "quote": "gap: 30px;",
+      "why": "Spacing value (gap 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1416,
+      "quote": "padding: 30px;",
+      "why": "Spacing value (padding 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1421,
+      "quote": "padding: 30px;",
+      "why": "Spacing value (content-card padding 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1444,
+      "quote": ".modal-container { padding: 20px; }",
+      "why": "Spacing value (modal-container padding 20px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1451,
+      "quote": "padding: 30px;",
+      "why": "Spacing value (testimonials-modal padding 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1511,
+      "quote": ".blog-posts-list { gap: 30px; }",
+      "why": "Spacing value (blog-posts-list gap 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1527,
+      "quote": "gap: 30px;",
+      "why": "Spacing value (input-wrapper gap 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1570,
+      "quote": "gap: 30px 15px;",
+      "why": "Spacing value (gap 30px 15px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1714,
+      "quote": "gap: 30px;",
+      "why": "Spacing value (gap 30px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 1730,
+      "quote": "gap: 20px 25px;",
+      "why": "Spacing value (gap 20px 25px) is off the closed scale (0/2/4/8/12/16/24/32/40/48/64/80/96); read the declaration."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 26,
+      "quote": "--bg-gradient-onyx: linear-gradient(",
+      "why": "Linear gradient used as a background fill: bg-gradient-onyx is used as a solid-surface fill on the avatar box and other boxes (lines 335, 591, 699); read each var() use. Nothing clears it: it is not a legibility fade, a hairline or gradient text."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 31,
+      "quote": "--bg-gradient-jet: linear-gradient(",
+      "why": "Linear gradient used as a background fill: bg-gradient-jet is the inner fill of content cards, buttons and the form button (lines 290, 376, 1203); read each var() use. Nothing clears it: it is not a legibility fade, a hairline or gradient text."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 36,
+      "quote": "--bg-gradient-yellow-1: linear-gradient(",
+      "why": "Linear gradient used as a background fill: bg-gradient-yellow-1 fills the button on hover/focus (lines 382, 1211); read each var() use. Nothing clears it: it is not a legibility fade, a hairline or gradient text."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 41,
+      "quote": "--bg-gradient-yellow-2: linear-gradient(",
+      "why": "Linear gradient used as a background fill: bg-gradient-yellow-2 fills the inner layer of the button on hover/focus (lines 385, 1213); read each var() use. Nothing clears it: it is not a legibility fade, a hairline or gradient text."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 51,
+      "quote": "--text-gradient-yellow: linear-gradient(",
+      "why": "Linear gradient used as a background fill: text-gradient-yellow fills the skill progress bars and timeline dots (lines 865, 821); read each var() use. Nothing clears it: it is not a legibility fade, a hairline or gradient text."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 171,
+      "quote": "border: 1px solid var(--jet);",
+      "why": "From the rule's card read: the sidebar and article cards set a 1px border and also --shadow-1 (-4px 8px 24px), a wide soft shadow, so elevation is said twice. The pattern had no hits."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "assets/css/style.css",
+      "line": 281,
+      "quote": "box-shadow: var(--shadow-2);",
+      "why": "From the rule's card read: .content-card has a 1px gradient edge (::before at inset 1px) and also --shadow-2 (0 16px 30px), a border plus a wide soft shadow on one card."
+    },
+    {
+      "rule": "R-038",
+      "method": "measure",
+      "file": "assets/css/style.css",
+      "line": 172,
+      "quote": "border-radius: 20px;",
+      "why": "Read from the stylesheet: the sidebar and article cards declare border-radius 20px, above the 16px card ceiling."
+    },
+    {
+      "rule": "R-038",
+      "method": "measure",
+      "file": "assets/css/style.css",
+      "line": 1452,
+      "quote": "border-radius: 20px;",
+      "why": "Read from the stylesheet: the testimonials modal panel declares border-radius 20px, above the 16px ceiling for cards."
+    },
+    {
+      "rule": "R-039",
+      "method": "judge",
+      "file": "index.html",
+      "line": 1158,
+      "quote": "<form action=\"#\" class=\"form\" data-form>",
+      "why": "The contact form, the page's only call to action, submits to action=\"#\" with no submit handler in script.js, so Send Message delivers nothing (source read; not run)."
+    },
+    {
+      "rule": "R-041",
+      "method": "judge",
+      "file": "index.html",
+      "line": 318,
+      "quote": "<div class=\"content-card\" data-testimonials-item>",
+      "why": "Each testimonial card is a div opened only by a click listener (script.js line 39), with no tabindex, role or key handling, so keyboard users cannot open the testimonial modal."
+    },
+    {
+      "rule": "R-043",
+      "method": "judge",
+      "file": "assets/css/style.css",
+      "line": 211,
+      "quote": "article { display: none; }",
+      "why": "Every article is display:none until JS toggles .active, and navigation is JS-only buttons, so without JavaScript Resume, Portfolio, Blog and Contact can never be reached."
+    },
+    {
+      "rule": "R-043",
+      "method": "judge",
+      "file": "assets/css/style.css",
+      "line": 390,
+      "quote": "opacity: 0;",
+      "why": "The sidebar contacts block (email, phone, location, socials) is hidden with opacity:0 and visibility:hidden until JS adds .sidebar.active, so it stays unreadable when the script fails."
+    },
+    {
+      "rule": "R-044",
+      "method": "judge",
+      "file": "assets/css/style.css",
+      "line": 1179,
+      "quote": ".form-input:focus:invalid { border-color: var(--bittersweet-shimmer); }",
+      "why": "An invalid form field is shown only by switching the border colour to red; there is no message, icon or text."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 1161,
+      "quote": "<input type=\"text\" name=\"fullname\" class=\"form-input\" placeholder=\"Full name\" required data-form-input>",
+      "why": "The Full name input has only a placeholder: no label element and no aria-label."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 1163,
+      "quote": "<input type=\"email\" name=\"email\" class=\"form-input\" placeholder=\"Email address\" required data-form-input>",
+      "why": "The Email address input has only a placeholder: no label element and no aria-label."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 1166,
+      "quote": "<textarea name=\"message\" class=\"form-input\" placeholder=\"Your Message\" required data-form-input></textarea>",
+      "why": "The message textarea has only a placeholder (\"Your Message\"): no label element and no aria-label."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "index.html",
+      "line": 49,
+      "quote": "<h1 class=\"name\" title=\"Richard hanrick\">Richard hanrick</h1>",
+      "why": "An invented person (Richard hanrick) with a real-looking phone number, birthday and address appears with no sample label and no replace-before-launch list."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "index.html",
+      "line": 324,
+      "quote": "<h4 class=\"h4 testimonials-item-title\" data-testimonials-title>Daniel lewis</h4>",
+      "why": "Invented testimonials (Daniel lewis and others), client logos and blog posts are presented as real, with no sample marking."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 4,
+      "quote": "<head>",
+      "why": "The head has a title and favicon but no meta description and no share image (og:*); the body has no skip link, no privacy or terms links, and the six client logos all carry the generic alt \"client logo\"."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 24,
+      "kept": 24
+    },
+    "R-002": {
+      "read": 1,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 4,
+      "kept": 1
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 5,
+      "kept": 5
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-012": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-016": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-019": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 5,
+      "kept": 5
+    },
+    "R-022": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-023": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 29,
+      "kept": 29
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 1,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 6,
+      "kept": 5
+    },
+    "R-029": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 0,
+      "kept": 0
+    }
+  },
+  "limits": "There is no rendered page, so these could not be checked: R-032 touch target sizes, R-033 contrast (the browser-default placeholder colour on the dark fields is unknown), R-034 performance, R-035 phone overflow and position of the primary action, R-036 primary actions in the first screen, R-037 characters per line, R-040 pressed and loading states, R-051 and R-052 template and specificity verdicts, R-053 reveal motion, R-055 and R-056 decoration and theme, R-057 nesting as rendered, and R-038 nested-radius gaps. R-039 is read from source only, not run. Grep notes: R-018's 24 hits were not opened because its gate is closed (html lang=\"en\", no RTL locale). R-002's single hit (.form-input outline:none) was rejected because :focus changes the border colour on the next rule. R-027's navbar blur was rejected because it is the floating navigation. R-028's --border-gradient-onyx was rejected because it only draws a 1px edge. R-029 had no pattern hits, so its two items come from the rule's card read and count as 2 read, 2 kept. Blog excerpts in Latin (\"Veritatis et quasi...\") and the date typo \"Fab 23\" are not matched by any pattern and are not reported."
+}

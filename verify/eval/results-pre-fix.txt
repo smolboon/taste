@@ -1,0 +1,154 @@
+items reported: 418
+M1 recall (TP labels matched): 75/91 = 82.4%  [bar >= 80%: MET]
+   adjudicated recall (same defect reported at another location; written after the run, not strict): 77/91 = 84.6%
+   by truth source: grep 48/49 (98.0%), reading 23/37 (62.2%), detector-backed 9/10 (90.0%); location-only (any rule) 88/91 (96.7%)
+M2 precision of findings, strict: 295/418 = 70.6% (on an FP label: 4, matching no label: 119); after adjudication of unmatched items (written after seeing output): 408/418 = 97.6% (119 adjudicated, of which 6 arguable and counted as not correct)
+M3 grep-candidate items on an FP label (innocent candidate kept as a finding): 4 of 231 candidate-rule items (1.7%)
+M4 R-001 items not matching a TP label: 0 of 46
+M5 negative control P9-negative-control: 0 items, 0 on a TP label (page has 0 TP labels)
+  P1-tailwind-landing: recall 9/16, items 67 (54 on TP), methods {"grep-candidate":41,"grep-finding":10,"measure":6,"judge":10}
+  P2-bootstrap-agency: recall 13/17, items 85 (68 on TP), methods {"grep-candidate":37,"measure":5,"judge":43}
+  P3-rtl-shoe-store: recall 12/12, items 37 (27 on TP), methods {"grep-candidate":16,"judge":15,"measure":6}
+  P4-rtl-resume: recall 15/18, items 60 (37 on TP), methods {"grep-candidate":43,"grep-finding":3,"measure":3,"judge":11}
+  P5-plain-portfolio: recall 9/10, items 85 (73 on TP), methods {"grep-candidate":72,"measure":2,"judge":11}
+  P6-react-landing: recall 5/5, items 26 (13 on TP), methods {"grep-candidate":10,"judge":9,"measure":7}
+  P7-angular-app: recall 6/6, items 33 (16 on TP), methods {"judge":33}
+  P8-tailwind-react-starter: recall 6/7, items 25 (7 on TP), methods {"grep-candidate":9,"grep-finding":1,"judge":8,"measure":7}
+  P9-negative-control: recall 0/0, items 0 (0 on TP), methods {}
+missed TP labels:
+    L024 P4-rtl-resume R-004 tailwind.config.js:43 (grep)
+    L069 P1-tailwind-landing R-002 index.html:41 (reading)
+    L070 P1-tailwind-landing R-031 index.html:75 (reading)
+    L071 P1-tailwind-landing R-031 index.html:442 (reading)
+    L072 P1-tailwind-landing R-009 index.html:77 (reading)
+    L073 P1-tailwind-landing R-009 index.html:114 (reading)
+    L074 P1-tailwind-landing R-009 index.html:521 (reading)
+    L076 P1-tailwind-landing R-008 index.html:64 (reading)
+    L080 P2-bootstrap-agency R-001 dist/index.html:258 (reading)
+    L081 P2-bootstrap-agency R-001 dist/index.html:294 (reading)
+    L082 P2-bootstrap-agency R-001 dist/index.html:378 (reading)
+    L086 P2-bootstrap-agency R-031 dist/index.html:42 (reading)
+    L100 P4-rtl-resume R-031 src/sections/render.js:35 (reading)
+    L101 P4-rtl-resume R-053 src/main.js:102 (reading)
+    L104 P5-plain-portfolio R-033 index.html:968 (detector)
+    L115 P8-tailwind-react-starter R-031 app/page.tsx:33 (reading)
+items matching no label:
+    P1-tailwind-landing#51 R-033 index.html:75 <p class="uppercase tracking-loose w-full">What business are you?</p>
+    P1-tailwind-landing#52 R-033 index.html:454 <button class="mx-auto lg:mx-0 hover:underline gradient text-white fon
+    P1-tailwind-landing#53 R-033 index.html:131 <a class="text-pink-500 underline" href="https://undraw.co/">undraw.co
+    P1-tailwind-landing#54 R-033 index.html:423 <a class="text-pink-500 underline" href="https://undraw.co/">undraw.co
+    P1-tailwind-landing#55 R-032 index.html:41 <button id="nav-toggle" class="flex items-center p-1 text-pink-800 hov
+    P1-tailwind-landing#56 R-036 index.html:62 class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bol
+    P1-tailwind-landing#58 R-043 index.html:48 <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden 
+    P1-tailwind-landing#59 R-042 index.html:528 £0
+    P1-tailwind-landing#61 R-049 index.html:10 <meta name="description" content="Simple landind page" />
+    P1-tailwind-landing#62 R-049 index.html:22 </head>
+    P1-tailwind-landing#63 R-049 index.html:23 <body class="leading-normal tracking-normal text-white gradient" style
+    P1-tailwind-landing#64 R-051 index.html:72 <div class="container px-3 mx-auto flex flex-wrap flex-col md:flex-row
+    P1-tailwind-landing#65 R-051 index.html:432 <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center te
+    P2-bootstrap-agency#37 R-032 src/scss/components/_buttons.scss:17 height: 2.5rem;
+    P2-bootstrap-agency#38 R-033 src/scss/variables/_colors.scss:15 $min-contrast-ratio: 1.5;
+    P2-bootstrap-agency#39 R-033 src/scss/sections/_contact.scss:50 color: $gray-400;
+    P2-bootstrap-agency#40 R-033 dist/index.html:87 <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet c
+    P2-bootstrap-agency#41 R-033 dist/index.html:250 <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet c
+    P2-bootstrap-agency#51 R-048 dist/index.html:256 <h4>Parveen Anand</h4>
+    P2-bootstrap-agency#52 R-048 dist/index.html:266 <h4>Diana Petersen</h4>
+    P2-bootstrap-agency#53 R-048 dist/index.html:276 <h4>Larry Parker</h4>
+    P2-bootstrap-agency#54 R-048 dist/index.html:195 <h4>2009-2011</h4>
+    P2-bootstrap-agency#55 R-049 dist/index.html:6 <meta name="description" content="" />
+    P2-bootstrap-agency#56 R-049 dist/index.html:18 </head>
+    P2-bootstrap-agency#57 R-049 dist/index.html:19 <body id="page-top">
+    P2-bootstrap-agency#58 R-049 dist/index.html:383 <a class="link-dark text-decoration-none me-3" href="#!">Privacy Polic
+    P2-bootstrap-agency#75 R-049 dist/index.html:300 <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="ass
+    P2-bootstrap-agency#76 R-049 dist/index.html:303 <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="ass
+    P2-bootstrap-agency#83 R-051 dist/index.html:54 <div class="row text-center">
+    P2-bootstrap-agency#84 R-051 dist/index.html:252 <div class="row">
+    P3-rtl-shoe-store#22 R-033 style.css:325 background-color:rgb(22, 38, 38) ;
+    P3-rtl-shoe-store#24 R-035 style.css:346 width: 10%;
+    P3-rtl-shoe-store#26 R-040 index.html:122 <form action="#" class="services-input">
+    P3-rtl-shoe-store#27 R-040 style.css:338 .services-button{
+    P3-rtl-shoe-store#31 R-048 index.html:103 <span class="stat-number">۲۰۰۰+</span>
+    P3-rtl-shoe-store#32 R-049 index.html:8 <title>فروشگاه کفش | خانه</title>
+    P3-rtl-shoe-store#33 R-049 index.html:13 <header class="site-header">
+    P3-rtl-shoe-store#34 R-049 index.html:15 <a href="#home" class="logo"><img src="image/logo.webp" alt="logo"></a
+    P3-rtl-shoe-store#35 R-049 index.html:133 <footer id="contant">© قدم‌نو، نمونه‌کار آموزشی</footer>
+    P3-rtl-shoe-store#36 R-051 index.html:27 <section id="home" class="hero">
+    P4-rtl-resume#36 R-029 src/style.css:153 shadow-glass dark:shadow-glass-dark rounded-2xl
+    P4-rtl-resume#37 R-029 tailwind.config.js:40 glow: '0 0 48px rgba(68, 76, 231, 0.18)',
+    P4-rtl-resume#41 R-031 src/sections/render.js:218 <div class="section-badge mx-auto">تماس</div>
+    P4-rtl-resume#42 R-031 src/sections/render.js:29 <div class="hero-item hero-delay-1 section-badge">
+    P4-rtl-resume#43 R-011 src/style.css:220 @apply h-full rounded-full bg-gradient-to-l from-primary-500 to-accent
+    P4-rtl-resume#44 R-025 index.html:30 <section id="hero" class="min-h-[88vh] flex items-center mb-32 scroll-
+    P4-rtl-resume#45 R-025 src/style.css:178 @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rou
+    P4-rtl-resume#46 R-033 src/style.css:317 @apply bg-gradient-to-l from-primary-600 via-primary-500 to-accent-500
+    P4-rtl-resume#47 R-033 src/style.css:275 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emeral
+    P4-rtl-resume#48 R-038 src/sections/render.js:84 <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-pr
+    P4-rtl-resume#49 R-041 src/style.css:260 opacity-0 group-hover:opacity-100 transition-all duration-300
+    P4-rtl-resume#51 R-043 src/style.css:239 @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+    P4-rtl-resume#52 R-053 src/sections/render.js:124 <div class="reveal mb-12">
+    P4-rtl-resume#53 R-048 src/data/content.js:18 { value: '+۳', label: 'سال تجربه' },
+    P4-rtl-resume#54 R-048 src/data/content.js:38 { name: 'توسعه فرانت‌اند', level: 92 },
+    P4-rtl-resume#55 R-049 index.html:11 <body class="font-sans text-slate-800 dark:text-slate-100 transition-a
+    P4-rtl-resume#56 R-049 index.html:10 </head>
+    P4-rtl-resume#57 R-055 src/sections/render.js:85 <span class="text-white text-7xl font-black select-none">${profile.nam
+    P4-rtl-resume#58 R-055 src/data/content.js:68 encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400
+    P4-rtl-resume#59 R-051 src/sections/render.js:61 <div class="hero-item hero-delay-5 grid grid-cols-3 gap-2 sm:gap-3 max
+    P5-plain-portfolio#70 R-029 assets/css/style.css:171 border: 1px solid var(--jet);
+    P5-plain-portfolio#71 R-029 assets/css/style.css:281 box-shadow: var(--shadow-2);
+    P5-plain-portfolio#72 R-038 assets/css/style.css:172 border-radius: 20px;
+    P5-plain-portfolio#73 R-038 assets/css/style.css:1452 border-radius: 20px;
+    P5-plain-portfolio#75 R-041 index.html:318 <div class="content-card" data-testimonials-item>
+    P5-plain-portfolio#76 R-043 assets/css/style.css:211 article { display: none; }
+    P5-plain-portfolio#77 R-043 assets/css/style.css:390 opacity: 0;
+    P5-plain-portfolio#78 R-044 assets/css/style.css:1179 .form-input:focus:invalid { border-color: var(--bittersweet-shimmer); 
+    P5-plain-portfolio#82 R-048 index.html:49 <h1 class="name" title="Richard hanrick">Richard hanrick</h1>
+    P5-plain-portfolio#83 R-048 index.html:324 <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel 
+    P5-plain-portfolio#84 R-049 index.html:4 <head>
+    P6-react-landing#13 R-033 src/templates/Base.tsx:10 <div className="text-gray-600 antialiased">
+    P6-react-landing#14 R-033 src/button/Button.tsx:35 @apply text-white bg-primary-500;
+    P6-react-landing#15 R-033 src/templates/Hero.tsx:30 <span className="text-primary-500">React developers</span>
+    P6-react-landing#16 R-033 src/cta/CTABanner.tsx:13 <div className="text-primary-500">{props.subtitle}</div>
+    P6-react-landing#17 R-033 src/footer/FooterCopyright.tsx:16 @apply text-primary-500;
+    P6-react-landing#18 R-033 src/footer/FooterIconList.tsx:18 @apply text-gray-500;
+    P6-react-landing#19 R-032 src/footer/FooterIconList.tsx:26 @apply fill-current w-5 h-5;
+    P6-react-landing#20 R-044 src/footer/FooterCopyright.tsx:15 .footer-copyright :global(a) {
+    P6-react-landing#21 R-040 src/button/Button.tsx:38 .btn-primary:hover {
+    P6-react-landing#22 R-049 src/layout/Meta.tsx:54 openGraph={{
+    P6-react-landing#23 R-049 src/templates/Base.tsx:10 <div className="text-gray-600 antialiased">
+    P6-react-landing#24 R-049 src/templates/Footer.tsx:59 <li>
+    P6-react-landing#25 R-051 src/templates/VerticalFeatures.tsx:9 <VerticalFeatureRow
+    P7-angular-app#12 R-047 src/app/features/article/pages/article/article.component.html:100 placeholder="Write a comment..."
+    P7-angular-app#13 R-040 src/app/features/article/components/article-list.component.ts:124 .subscribe(data => {
+    P7-angular-app#14 R-040 src/app/features/article/pages/article/article.component.ts:116 .subscribe(() => {
+    P7-angular-app#15 R-040 src/app/features/article/pages/home/home.component.ts:30 .pipe(tap(() => this.tagsLoaded.set(true)));
+    P7-angular-app#16 R-040 src/app/features/article/pages/editor/editor.component.ts:47 .subscribe(([article, { user }]) => {
+    P7-angular-app#17 R-040 src/app/features/profile/components/profile-articles.component.ts:32 next: (profile: Profile) => {
+    P7-angular-app#18 R-040 src/app/features/profile/components/profile-favorites.component.ts:32 next: (profile: Profile) => {
+    P7-angular-app#19 R-040 src/app/features/article/components/favorite-button.component.ts:74 error: () => {
+    P7-angular-app#20 R-040 src/app/features/profile/components/follow-button.component.ts:76 error: () => {
+    P7-angular-app#22 R-041 src/app/features/article/components/article-comment.component.ts:33 <i class="ion-trash-a" (click)="delete.emit(true)"></i>
+    P7-angular-app#24 R-046 src/app/features/article/pages/home/home.component.html:69 <div [hidden]="!tagsLoaded() || tags.length > 0">No tags are here... y
+    P7-angular-app#25 R-046 src/app/features/article/pages/article/article.component.html:120 @for (comment of comments(); track comment) {
+    P7-angular-app#26 R-049 src/index.html:5 <title>Conduit</title>
+    P7-angular-app#27 R-049 src/index.html:2 <html>
+    P7-angular-app#28 R-049 src/app/app.component.html:3 <router-outlet></router-outlet>
+    P7-angular-app#29 R-049 src/app/core/layout/footer.component.html:6 <a href="https://github.com/gothinkster/realworld">RealWorld OSS Proje
+    P7-angular-app#32 R-049 src/app/features/profile/pages/profile/profile.component.html:16 <img [src]="p.image | defaultImage" class="user-img" />
+    P8-tailwind-react-starter#3 R-004 tailwind.config.js:15 animation: {
+    P8-tailwind-react-starter#8 R-029 components/home/card.tsx:17 className={`relative col-span-1 h-96 overflow-hidden rounded-xl border
+    P8-tailwind-react-starter#9 R-029 components/shared/modal.tsx:55 "animate-scale-in fixed inset-0 z-40 m-auto max-h-fit w-full max-w-md 
+    P8-tailwind-react-starter#10 R-057 components/home/demo-modal.tsx:20 <div className="w-full overflow-hidden md:max-w-md md:rounded-2xl md:b
+    P8-tailwind-react-starter#11 R-033 app/page.tsx:36 <p className="text-sm font-semibold text-[#1d9bf0]">
+    P8-tailwind-react-starter#12 R-033 components/home/web-vitals.tsx:35 className="absolute inset-0 mx-auto flex items-center justify-center f
+    P8-tailwind-react-starter#13 R-032 components/layout/navbar.tsx:34 <button className="rounded-full border border-black bg-black px-4 py-1
+    P8-tailwind-react-starter#14 R-032 app/page.tsx:58 className="group flex max-w-fit items-center justify-center space-x-2 
+    P8-tailwind-react-starter#15 R-032 app/page.tsx:133 <Image
+    P8-tailwind-react-starter#16 R-032 components/home/component-grid.tsx:24 <button className="flex w-full items-center justify-start space-x-2 ro
+    P8-tailwind-react-starter#17 R-036 app/page.tsx:58 className="group flex max-w-fit items-center justify-center space-x-2 
+    P8-tailwind-react-starter#18 R-041 components/home/component-grid.tsx:50 <div className="flex w-36 cursor-default items-center justify-center r
+    P8-tailwind-react-starter#19 R-049 app/layout.tsx:30 <main className="flex min-h-screen w-full flex-col items-center justif
+    P8-tailwind-react-starter#20 R-049 components/layout/navbar.tsx:14 <div
+    P8-tailwind-react-starter#21 R-049 components/layout/footer.tsx:5 <div className="absolute w-full py-5 text-center">
+    P8-tailwind-react-starter#22 R-051 app/page.tsx:93 <div className="my-10 grid w-full max-w-screen-xl animate-fade-up grid
+    P8-tailwind-react-starter#23 R-053 app/page.tsx:93 <div className="my-10 grid w-full max-w-screen-xl animate-fade-up grid
+    P8-tailwind-react-starter#24 R-055 components/home/web-vitals.tsx:15 <motion.circle

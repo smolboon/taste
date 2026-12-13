@@ -1,0 +1,1 @@
+harness: Grok Bot knowledgeWork subagent; model: Grok Bot; date: 2026-12-12T15:38:47+01:00; inputs read: prompt.md, taste.md, pack.txt only

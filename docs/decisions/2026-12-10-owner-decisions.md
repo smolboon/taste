@@ -115,3 +115,14 @@ REVIEW-6 (blind, at `6bdc51e`) scored #7 at 5.5 overall (QA lowest) and judged #
 - **R-022 (T-016).** Promoted to `grep-finding` after T-013, on 25 labelled lines bound to the current pattern, 0 FP. §8 says it is Tailwind-only. REVIEW-6's "41 hits, 0 FP" is a count with no lines and is not used as evidence.
 - **P3 (T-017).** The REVIEW-4 labels REVIEW-6 disputes are relabelled and attributed to REVIEW-6; derived labels say "derived from …" in `by`; README says the overlap and paraphrase gates need `.upstream/`.
 - Tier counts: 1 `grep-finding` (R-022), 30 `grep-candidate`.
+
+## D-020 Phase 5: test taste.md with blind agents on real pages (2026-12-12)
+
+Owner instruction: after REVIEW-6 cleared Phase 5 (its issues 1 and 2 fixed in #8), test taste.md the way it will be used, by an agent given only taste.md and a page's source. Draft PR #9, stacked on #8; no release, no tag.
+- **Design pre-registered (T-018)** before labels or agents: 9 pinned pages in a new corpus set `eval` (Tailwind landing, Bootstrap with JS toggles, two RTL sites, plain-HTML portfolio, React/Tailwind landing, Angular app, a Tailwind/React starter, and the GOV.UK Design System as the negative control), none in any earlier set. `check-rules` treats `eval` as held-out, so real-code fixtures cannot come from it.
+- **Ground truth:** `npx impeccable detect` (Apache-2.0, offline, free, no account) where it reads the source (static HTML/CSS; it found nothing on React, Angular or Nunjucks), plus the executor's own per-issue labels written and hashed before any agent output existed.
+- **Agent run:** nine fresh subagents with only `prompt.md`, `taste.md` and one numbered source pack. The executor cannot start a blind agent and had written the labels, so the parent launched them.
+- **Results are reported separately, strict and adjudicated, never mixed.** Recall bar (≥ 80%) met strictly, 82.4%; reading-only recall 62.2%. Adjudication was done by the label author after the run and is marked as such.
+- **Gap fixes (T-019)** are in-sample. The after-fix agent score is not measured; a blind re-run is required before claiming improvement.
+- Size is reported only: taste.md 122,969 B (120,860 B before).
+

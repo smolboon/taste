@@ -1,0 +1,232 @@
+{
+  "page": "P8-tailwind-react-starter",
+  "items": [
+    {
+      "rule": "R-002",
+      "method": "grep-candidate",
+      "file": "components/home/component-grid.tsx",
+      "line": 17,
+      "quote": "className=\"flex w-36 items-center justify-center rounded-md border border-gray-300 px-3 py-2 transition-all duration-75 ",
+      "why": "The Modal demo <button> sets focus:outline-none with no focus ring, border, background or underline in its place (hover:border and active:bg are not focus styles); I read the whole button element and nothing restores a visible focus indicator."
+    },
+    {
+      "rule": "R-002",
+      "method": "grep-candidate",
+      "file": "components/home/component-grid.tsx",
+      "line": 40,
+      "quote": "className=\"flex w-36 items-center justify-between rounded-md border border-gray-300 px-4 py-2 transition-all duration-75",
+      "why": "The Popover trigger <button> removes its outline with focus:outline-none and declares no focus replacement; I read the button through line 47 and only hover and active states are styled."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "components/home/web-vitals.tsx",
+      "line": 3,
+      "quote": "import { motion } from \"framer-motion\";",
+      "why": "framer-motion drives a 2s ring-drawing animation and the project has no prefers-reduced-motion, motion-reduce/motion-safe or useReducedMotion handling anywhere in the pack; I read the motion.circle (lines 15-30) and confirmed it animates unconditionally."
+    },
+    {
+      "rule": "R-004",
+      "method": "grep-candidate",
+      "file": "tailwind.config.js",
+      "line": 15,
+      "quote": "animation: {",
+      "why": "The Tailwind animation config defines fade-up/fade-down travel (translateY 10px) and slide fades used on the hero, card grid, popover and tooltip, with no reduced-motion variant anywhere in the project; I read the keyframes (lines 23-60) and the animate-fade-up uses in app/page.tsx."
+    },
+    {
+      "rule": "R-019",
+      "method": "grep-candidate",
+      "file": "app/page.tsx",
+      "line": 41,
+      "quote": "className=\"animate-fade-up bg-gradient-to-br from-black to-stone-500 bg-clip-text text-center font-display text-4xl font",
+      "why": "The hero h1 is painted with bg-gradient-to-br from-black to-stone-500 through bg-clip-text and text-transparent; I read the h1 element (lines 40-45) and there is no brief asking for a hero fade."
+    },
+    {
+      "rule": "R-019",
+      "method": "grep-candidate",
+      "file": "components/home/card.tsx",
+      "line": 23,
+      "quote": "<h2 className=\"bg-gradient-to-br from-black to-stone-500 bg-clip-text font-display text-xl font-bold text-transparent [t",
+      "why": "Every feature card title (h2) is gradient text via bg-clip-text and text-transparent; I read the h2 and it applies to all cards, not a one-off hero moment."
+    },
+    {
+      "rule": "R-022",
+      "method": "grep-finding",
+      "file": "components/layout/footer.tsx",
+      "line": 21,
+      "quote": "className=\"mx-auto mt-2 flex max-w-fit items-center justify-center space-x-2 rounded-lg border border-gray-200 bg-white ",
+      "why": "The Buy me a coffee link scales itself with hover:scale-105, moving the hovered box rather than changing colour or moving a child."
+    },
+    {
+      "rule": "R-028",
+      "method": "grep-candidate",
+      "file": "app/layout.tsx",
+      "line": 26,
+      "quote": "<div className=\"fixed h-screen w-full bg-gradient-to-br from-indigo-50 via-white to-cyan-100\" />",
+      "why": "A fixed full-screen div fills the page background with bg-gradient-to-br from-indigo-50 via-white to-cyan-100; I read the element and it is a decorative fill, not a legibility fade over a photo or a hairline."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "components/home/card.tsx",
+      "line": 17,
+      "quote": "className={`relative col-span-1 h-96 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md ${",
+      "why": "Each feature card has both a 1px border (border-gray-200) and a soft shadow-md, saying elevation twice; I read the card wrapper while checking every card for a border plus a wide shadow."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "components/shared/modal.tsx",
+      "line": 55,
+      "quote": "\"animate-scale-in fixed inset-0 z-40 m-auto max-h-fit w-full max-w-md overflow-hidden border border-gray-200 bg-white p-",
+      "why": "The desktop dialog panel carries border border-gray-200 together with a wide shadow-xl, so elevation is stated twice on one card; I read the Dialog.Content className."
+    },
+    {
+      "rule": "R-057",
+      "method": "judge",
+      "file": "components/home/demo-modal.tsx",
+      "line": 20,
+      "quote": "<div className=\"w-full overflow-hidden md:max-w-md md:rounded-2xl md:border md:border-gray-100 md:shadow-xl\">",
+      "why": "The demo modal content adds its own md:border, md:shadow-xl and md:rounded-2xl box inside Dialog.Content, which already has a border, shadow-xl and rounded-2xl (modal.tsx line 55), so on desktop a bordered, shadowed card sits inside another."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "app/page.tsx",
+      "line": 36,
+      "quote": "<p className=\"text-sm font-semibold text-[#1d9bf0]\">",
+      "why": "The 'Introducing Precedent' label is text-sm #1d9bf0 on bg-blue-100 (#dbeafe), about 2.46:1 (2.11:1 on the hover bg-blue-200), below the 4.5:1 needed for small text; computed from the class colours."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "components/home/web-vitals.tsx",
+      "line": 35,
+      "quote": "className=\"absolute inset-0 mx-auto flex items-center justify-center font-display text-5xl text-green-500\"",
+      "why": "The large '100' figure is text-green-500 (#22c55e) on the ring's #DCFCE7 fill, about 2.07:1, below even the 3:1 large-text threshold; computed from the class and fill colours."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "components/layout/navbar.tsx",
+      "line": 34,
+      "quote": "<button className=\"rounded-full border border-black bg-black px-4 py-1.5 text-sm text-white transition-colors hover:bg-w",
+      "why": "The Sign In button is py-1.5 with text-sm (20px line height) plus a 1px border, about 34px tall, under the 44px target; computed from the utility classes."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "app/page.tsx",
+      "line": 58,
+      "quote": "className=\"group flex max-w-fit items-center justify-center space-x-2 rounded-full border border-black bg-black px-5 py-",
+      "why": "The Deploy to Vercel pill is py-2 with text-sm plus a border, about 38px tall, under 44px; the Star on GitHub pill at line 80 uses the same sizing."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "app/page.tsx",
+      "line": 133,
+      "quote": "<Image",
+      "why": "The One-click Deploy card's only link is a 120x30 image, giving a 30px-tall tap target, under 44px."
+    },
+    {
+      "rule": "R-032",
+      "method": "measure",
+      "file": "components/home/component-grid.tsx",
+      "line": 24,
+      "quote": "<button className=\"flex w-full items-center justify-start space-x-2 rounded-md p-2 text-left text-sm transition-all dura",
+      "why": "The popover menu items are p-2 with text-sm, about 36px tall, under 44px; Item 2 and Item 3 (lines 27 and 30) match."
+    },
+    {
+      "rule": "R-036",
+      "method": "measure",
+      "file": "app/page.tsx",
+      "line": 58,
+      "quote": "className=\"group flex max-w-fit items-center justify-center space-x-2 rounded-full border border-black bg-black px-5 py-",
+      "why": "The black filled Deploy to Vercel pill uses the same primary styling as the black filled Sign In button in the fixed navbar (navbar.tsx line 34), which signed-out visitors see, so two equally loud primary buttons share the first screen."
+    },
+    {
+      "rule": "R-041",
+      "method": "judge",
+      "file": "components/home/component-grid.tsx",
+      "line": 50,
+      "quote": "<div className=\"flex w-36 cursor-default items-center justify-center rounded-md border border-gray-300 px-3 py-2 transit",
+      "why": "On desktop the Tooltip demo opens only on hover: the Radix trigger is asChild on a plain div with no tabIndex or role, so keyboard users cannot focus it to reveal the content."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "app/layout.tsx",
+      "line": 30,
+      "quote": "<main className=\"flex min-h-screen w-full flex-col items-center justify-center py-32\">",
+      "why": "The layout renders <main> with no skip link in front of the fixed navbar, and the pack contains no skip link anywhere."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "components/layout/navbar.tsx",
+      "line": 14,
+      "quote": "<div",
+      "why": "The site header and navigation are a plain <div>, with no <header> or <nav> landmark."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "components/layout/footer.tsx",
+      "line": 5,
+      "quote": "<div className=\"absolute w-full py-5 text-center\">",
+      "why": "The footer is a plain <div> rather than a <footer> landmark."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "app/page.tsx",
+      "line": 93,
+      "quote": "<div className=\"my-10 grid w-full max-w-screen-xl animate-fade-up grid-cols-1 gap-5 px-5 md:grid-cols-3 xl:px-0\">",
+      "why": "The page is a centred headline, subhead and two buttons over a grid of near-equal tiles (demo, title, two lines) that carries the page's whole argument; read from the JSX structure in app/page.tsx and card.tsx."
+    },
+    {
+      "rule": "R-053",
+      "method": "judge",
+      "file": "app/page.tsx",
+      "line": 93,
+      "quote": "<div className=\"my-10 grid w-full max-w-screen-xl animate-fade-up grid-cols-1 gap-5 px-5 md:grid-cols-3 xl:px-0\">",
+      "why": "Every block on the page enters with the same animate-fade-up (badge at line 33, h1 at 41, subhead at 47, buttons at 54, card grid at 93), so there is no single authored moment."
+    },
+    {
+      "rule": "R-055",
+      "method": "judge",
+      "file": "components/home/web-vitals.tsx",
+      "line": 15,
+      "quote": "<motion.circle",
+      "why": "The Performance first card shows a decorative ring gauge and a hard-coded counter to 100 (value={100}) that is not tied to any measured data, filler where a real metric belongs."
+    }
+  ],
+  "candidates": {
+    "R-002": {
+      "read": 3,
+      "kept": 2
+    },
+    "R-004": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-019": {
+      "read": 2,
+      "kept": 2
+    },
+    "R-027": {
+      "read": 1,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-029": {
+      "read": 6,
+      "kept": 2
+    }
+  },
+  "limits": "No rendered page, so these were judged from source only: R-032, R-033 and R-036 sizes and colours come from Tailwind defaults, not a render. Contrast of text-gray-500 copy over the indigo/white/cyan gradient (about 4.3:1 on cyan-100) depends on where it renders and was not reported. R-034 (Core Web Vitals), R-035 (phone overflow), R-037 (characters per line) and R-038 (computed radii) need a render. R-039 (Deploy/Sign In end-to-end), R-043 (JS-disabled load), R-044, R-046, R-047 and R-050 need a running build or have no applicable UI in the pack. R-049 items such as privacy and terms links, a 404 page, favicon and share image cannot be checked because those files are not in the pack. R-042 and R-048: whether the 'Used in production on Dub.co' claim and the hard-coded 100 score were supplied by the owner cannot be traced without a brief. Candidate counts include only hits left after each rule's same-line clauses: R-027's four fixed inset-0 overlay scrims and R-028's two bg-clip-text lines were cleared by those clauses and are not counted. R-027 read 1: the navbar blur, rejected as the allowed floating navigation. R-002 rejected 1: the Tooltip div at line 50 is not focusable. R-029 rejected 4: the GitHub button, tooltip, popover and demo-modal box (the last is reported under R-057). No hits for R-001, R-003, R-005 to R-018, R-020, R-021, R-023 to R-026, R-030 or R-031 (R-018 gate closed: lang=en)."
+}

@@ -6,27 +6,27 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-12 (builder re-score of the REVIEW-6 fix branch `taste/review6-fixes`, stacked on PR #7 `taste/review5-fixes` `6bdc51e`) · Code commit: `ff2edb4` (docs on top) · Auditor: Taste executor (builder, self-scored, unverified) · Verifier: none yet; REVIEW-6 scored `6bdc51e` at 5.5
+Audit date: 2026-12-12 (builder re-score of the Phase 5 branch `taste/phase5-eval`, PR #9, stacked on PR #8 `taste/review6-fixes` `fd82e36`) · Code commit: see PR #9 head (docs on top) · Auditor: Taste executor (builder, self-scored, unverified) · Verifier: none yet; REVIEW-6 scored `6bdc51e` at 5.5
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | **5.5** (24 QA / output quality) · unscored 9 (10 Lightweightedness unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
-| Previous audit | REVIEW-6 of `6bdc51e` (PR #7): 5.5 (24 QA). REVIEW-5 of `b40f65f`: 5.0 |
+| Overall (lowest scored domain) | **6.0** (24 QA / output quality, tied with 11 Capabilities) · unscored 9 (10 Lightweightedness unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
+| Previous audit | builder re-score of PR #8 (`fd82e36`): 5.5 (24 QA). REVIEW-6 of `6bdc51e` (PR #7): 5.5 (24 QA). REVIEW-5 of `b40f65f`: 5.0 |
 | Scored domains at target (≥ 9.5) | 0/15 |
-| Merge blocked by a drop ≥ 0.3? | no drop. REVIEW-6's two P1 and three P2 items and its P3 items are addressed on this branch (D-019, changes/T-012 to T-017), not yet re-reviewed. Making `label-provenance` a required check needs the owner (repo setting, not changed) |
+| Merge blocked by a drop ≥ 0.3? | no drop. Phase 5 evidence is the builder's own, not independently reviewed. REVIEW-6's two P1 and three P2 items and its P3 items are addressed on this branch (D-019, changes/T-012 to T-017), not yet re-reviewed. Making `label-provenance` a required check needs the owner (repo setting, not changed) |
 | CI | PR #8 head `6157aa9`, pull_request run 48984502581: all four jobs (`docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep`) success. Local gate on `ff2edb4`: every blocking command exit 0, including `check-rules --require-rg --require-corpus` (2139 labelled lines read at pinned commits) and `--self-test` (52 mutations) |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
-| 1 | §8 rules have only been checked mechanically (IDs, patterns vs fixtures); no agent has swept a real page with them, so false-positive rates and judge-rule clarity are unknown | 24, 11 | M × M | T-005 |
+| 1 | Nine blind agent runs exist (Phase 5), but the labels are the executor's and incomplete (strict precision 70.6% is a label-coverage floor), reading-only recall is 62.2%, and the gap fixes (T-019) were never re-run blind; judge-rule clarity is partly measured, not proven | 24, 11 | M × M | blind re-run on the fixed taste.md and on new pages |
 | 2 | Paraphrase gates are lexical (Tier A) and embedding-based (Tier B, report only); heavy paraphrase passes both (about 6/16 planted cases). The restored material was written right after reading upstream and the first draft tripped Tier A on 46 of 110 units, so the gate shaped the final wording | 24 | M × M | re-review by a second reader (T-005) |
-| 3 | No agent has yet been run with taste.md; no fixture evals | 24, 14-16 | certain × M | T-005 |
+| 3 | One blind pass on 9 pages with one agent type and one adjudicator who also wrote the labels; no second reviewer; one clean negative control | 24, 14-16 | likely × M | independent review of `verify/eval/` |
 
 ## 2. Scorecard
 
-Builder re-score of `taste/review6-fixes` (REVIEW-6 fixes, D-019). "Previous" is REVIEW-5's score of `b40f65f`. "REVIEW-6" is the independent review of `6bdc51e`. "Now" is the builder's claim for this branch, unverified until a re-review. Δ is Now minus REVIEW-6.
+Builder re-score of `taste/phase5-eval` (Phase 5, D-020). "Previous" is the builder's score of PR #8. "REVIEW-6" is the independent review of `6bdc51e` (the last independent score). "Now" is the builder's claim for this branch, unverified until a re-review. Δ is Now minus REVIEW-6.
 
 | # | Domain | State | Previous | REVIEW-6 | Now | Δ | Evidence |
 |---|---|---|---|---|---|---|---|
@@ -48,12 +48,14 @@ Builder re-score of `taste/review6-fixes` (REVIEW-6 fixes, D-019). "Previous" is
 | 19 | Hygiene | scored | 7.0 | 7.0 | 7.5 | +0.5 | `by` strings say derived or hand; disputed REVIEW-4 labels corrected and attributed; README `.upstream/` note |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
 | 23 | Verifiability | scored | 6.0 | 6.5 | 7.0 | +0.5 | pattern hash binds labels; 2,139 labelled lines read at pinned commits; REVIEW-6's R-001 labels (1,504) and R-009 labels (207, derived with count checks) are in the repo. R-022 evidence is REVIEW-5's only |
-| 24 | QA / output quality | scored | 5.0 | 5.5 | 5.5 | 0.0 | no fresh blind sample after the fixes, so no gain is claimed. R-009 candidate (about one hit in five not filler); R-001 1.9% is in-sample; R-018 (62–75% FP) and R-031 (mostly FP) unchanged |
+| 24 | QA / output quality | scored | 5.0 | 5.5 | 6.0 | +0.5 | first blind-agent evidence: 9 fresh agents, 418 items; recall 82.4% strict (bar 80% met; grep-sourced 98%, reading-only 62.2%), strict precision 70.6% (floor, labels incomplete), adjudicated 97.6% by the label author (upper estimate), candidates kept on FP labels 4/231, R-001 0/46 wrong, negative control 0 items. The gain is for measuring, not for the T-019 fixes, which are in-sample and not re-run blind; the after-fix agent score is not measured |
 | 25 | Merge readiness | scored | 5.0 | 6.5 | 6.5 | 0.0 | new draft PR is stacked on #7 (and so on #6); not re-reviewed |
 
-Overall = lowest scored domain: **5.5** (24 QA). Not at target. Before this branch: 5.5 (REVIEW-6, same domain).
+Overall = lowest scored domain: **6.0** (24 QA; 11 Capabilities is also 6.0). Not at target. Before this branch: 5.5 (24 QA).
 
-REVIEW-6 items, status on this branch (D-019):
+Phase 5 (D-020, PR #9): `verify/eval/` holds the pre-registered design (`changes/T-018.md`), labels, 9 unedited agent runs, the scorer and the post-run adjudication; gap fixes are `changes/T-019.md`. A fresh blind re-run on the fixed taste.md is required before any claim of improvement.
+
+REVIEW-6 items, status on this branch's base (D-019, PR #8):
 1. (P1) R-009: exempted placeholder hints and fixture paths; 49/226 (21.7%) pooled on unchanged-pattern labels, so demoted to `grep-candidate` (changes/T-012).
 2. (P1) Tier check: pattern hash bound to labels, per-rule counts pinned, labels deduped, G1/G2/G3/G6 rejected in the self-test. Residual limit documented; the required-check and branch-protection part needs the owner (changes/T-013).
 3. (P2) R-001 exemption: over-clears removed, missing forms added; in-sample 1.9% FP, 0 true dead links cleared on labelled lines (changes/T-014).
@@ -87,6 +89,8 @@ REVIEW-6 items, status on this branch (D-019):
 | 7-03 | P2 | REVIEW-5: `/*!` banner exclusion hides authored and RTL CSS | REVIEW-5 §5 | skip only with a minified/bundled signal or a vendor allow-list; never skip `*-rtl.css` unchecked | T-009 | fixed on `taste/review5-fixes`; re-review pending |
 | 4-02 | P2 | REVIEW-5: multi-line comments and template literals open the RTL gate | REVIEW-5 §6 | track comment and string state across lines; add fixtures | T-010 | fixed on `taste/review5-fixes`; re-review pending |
 | 7-04 | P3 | `corpus-sweep.mjs --fetch` leaves a failed clone in place and later runs skip it; the sweep then exits 0 with that repo at 0 files | local run on `523630e`: first Bulma fetch failed (TLS), three retries reported `FAIL heldout jgthms/bulma @ HEAD`, held-out sweep exit 0 with `bulma 0 files` | refetch when the directory has no commit; fail the sweep when a pinned repo has 0 files | T-011 | fixed on `taste/review5-fixes` |
+| 24-10 | P1 | Phase 5 blind eval: reading-only recall 62.2% (R-031 eyebrows ×5, R-009 stand-ins ×3, R-001 `#!` ×3, R-002 `focus:shadow-outline`, R-008, R-033 token pairs); strict precision floor 70.6% because labels cover 91 of 408 correct items | `verify/eval/results-pre-fix.txt` | fix text and patterns; re-run blind | T-018, T-019 | fixed in-sample; re-run pending |
+| 24-11 | P2 | Phase 5 labels and adjudication are the executor's, with no second reader; negative control is one page | `changes/T-018.md` deviations 5–7 | independent review of `verify/eval/`; more control pages | T-018 | open |
 | 24-08 | P1 | REVIEW-6: R-009 is `grep-finding` but 22% FP on fresh sources (`placeholder=` hints, fixture and snapshot files) | REVIEW-6 §R-009 | exempt both; re-measure; demote if above the bar | T-012 | fixed: demoted to candidate (21.7% pooled) |
 | 7-05 | P1 | REVIEW-6: tier check gameable by narrowing or widening a pattern, flipping labels with a re-pin, or duplicating labels (G1, G2, G3, G6) | REVIEW-6 §Tier check | bind pattern hash to labels, pin counts, dedupe, add mutations | T-013 | fixed in code and self-test; residual limit (labels, hash and counts edited together) and required check need the owner |
 | 24-09 | P2 | REVIEW-6: R-001 exemption over-clears tooltip/popover toggles, `return false`, bare `role="button"`; under-clears AdminLTE, Livewire, htmx, AngularJS, Stimulus | REVIEW-6 §R-001 | tighten and extend; re-measure | T-014 | fixed; 1.9% FP in-sample; `[routerLink]`, delegated handlers not added |

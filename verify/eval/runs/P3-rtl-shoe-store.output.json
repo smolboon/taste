@@ -1,0 +1,424 @@
+{
+  "page": "P3-rtl-shoe-store",
+  "items": [
+    {
+      "rule": "R-011",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 92,
+      "quote": "transition: width 0.3s ease;",
+      "why": "The nav underline pseudo-element animates width, a layout property; read the .menu a::after rule (lines 83-93) and its hover width change at line 102 to confirm."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 129,
+      "quote": "font-weight: 900;",
+      "why": "The hero headline (.hero-title) is set at weight 900, heavier than bold; read the .hero-title rule to confirm."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 235,
+      "quote": "font-weight: 900;",
+      "why": "The card order button (.order-button) label uses weight 900; read the .order-button rule to confirm it styles visible button text."
+    },
+    {
+      "rule": "R-016",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 291,
+      "quote": "font-weight: 900;",
+      "why": "The about-section stat figures (.stat-number) use weight 900; read the .stat-number rule and the stat markup (index.html 103-111) to confirm."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 307,
+      "quote": "margin-right: 12%;",
+      "why": "On this lang=\"fa\" page the contact heading is indented with physical margin-right instead of margin-inline-start; read the .services-title rule to confirm."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 314,
+      "quote": "margin-right: 12%;",
+      "why": "The contact intro text uses physical margin-right on an RTL page; read the .services-text rule to confirm it is a side margin for layout."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 319,
+      "quote": "margin-right: 11.5%;",
+      "why": "All inputs and textareas get a physical margin-right indent on an RTL page; read the input, textarea rule to confirm."
+    },
+    {
+      "rule": "R-018",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 345,
+      "quote": "margin-right: 11.5%;",
+      "why": "The submit button is indented with physical margin-right on an RTL page; read the .services-button rule to confirm."
+    },
+    {
+      "rule": "R-021",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 92,
+      "quote": "transition: width 0.3s ease;",
+      "why": "The nav underline transition uses plain ease instead of the base curve; read the transition declaration to confirm it is a routine interface change, not a loop."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 76,
+      "quote": "padding: 10px var(--menu-pad);",
+      "why": "Nav link vertical padding is 10px, not one of the §6.2 values; read the .menu a rule to confirm."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 231,
+      "quote": "padding: 10px;",
+      "why": "Order button padding of 10px is outside the spacing scale; read the .order-button rule to confirm."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 302,
+      "quote": "padding: 20px 0px 20px 0px;",
+      "why": "The contact section uses 20px vertical padding, outside the spacing scale; read the .services rule to confirm."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 321,
+      "quote": "padding: 10px;",
+      "why": "Form field padding of 10px is outside the spacing scale; read the input, textarea rule to confirm."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 348,
+      "quote": "padding:10px;",
+      "why": "Submit button padding of 10px is outside the spacing scale; read the .services-button rule to confirm."
+    },
+    {
+      "rule": "R-025",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 363,
+      "quote": "padding: 14px 28px;",
+      "why": "Hero button padding of 14px 28px uses two off-scale values; read the .btn rule to confirm."
+    },
+    {
+      "rule": "R-029",
+      "method": "grep-candidate",
+      "file": "style.css",
+      "line": 188,
+      "quote": "box-shadow: 10px 10px 20px rgba(200, 255, 0, 0.18);",
+      "why": "Each product card has a 0.5px white border plus a wide 20px-blur lime-tinted shadow, so elevation is said twice; read the .card rule (lines 180-190) during the rule's card check."
+    },
+    {
+      "rule": "R-022",
+      "method": "judge",
+      "file": "style.css",
+      "line": 193,
+      "quote": "transform: scale(1.05);",
+      "why": "Hovering a product card scales the card itself (scale 1.05); the hover moves the hovered box, read by eye because R-022's search covers only Tailwind."
+    },
+    {
+      "rule": "R-022",
+      "method": "judge",
+      "file": "style.css",
+      "line": 245,
+      "quote": "transform: translateY(-5px);",
+      "why": "Hovering the order button moves the button itself 5px up; the box under the pointer should stay still and only change colour."
+    },
+    {
+      "rule": "R-022",
+      "method": "judge",
+      "file": "style.css",
+      "line": 374,
+      "quote": "transform: translateY(-2px);",
+      "why": "Hovering the hero button moves the button itself 2px up; the hovered box should stay still."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "style.css",
+      "line": 292,
+      "quote": "color: var(--color-bg);",
+      "why": "Stat figures are #2d68c4 on the about section's rgb(22,38,38) background, about 2.9:1, below 3:1 even for large text (computed from declared colours)."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "style.css",
+      "line": 377,
+      "quote": "color: whitesmoke;",
+      "why": "The hero button's hover state is whitesmoke on cornflowerblue, about 2.7:1, below 4.5:1 for its 1.1rem bold label (computed from declared colours)."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "style.css",
+      "line": 381,
+      "quote": "outline: 3px solid var(--color-accent);",
+      "why": "The hero button's focus ring (#38bdf8, offset 3px) sits on the #2d68c4 page background at about 2.5:1, below the 3:1 a focus indicator needs."
+    },
+    {
+      "rule": "R-033",
+      "method": "measure",
+      "file": "style.css",
+      "line": 325,
+      "quote": "background-color:rgb(22, 38, 38) ;",
+      "why": "Form fields are borderless rgb(22,38,38) fills on the #1f2937 contact section, about 1.07:1, so the control boundary is far below 3:1."
+    },
+    {
+      "rule": "R-038",
+      "method": "measure",
+      "file": "style.css",
+      "line": 187,
+      "quote": "border-radius: 20px;",
+      "why": "Product cards declare a 20px corner radius, above the 12-16px card range."
+    },
+    {
+      "rule": "R-035",
+      "method": "measure",
+      "file": "style.css",
+      "line": 346,
+      "quote": "width: 10%;",
+      "why": "The submit button is width:10%, about 39px at a 390px viewport, for a 20px bold two-word label, so the label will spill out of the button (arithmetic from declared styles, not a screenshot)."
+    },
+    {
+      "rule": "R-039",
+      "method": "judge",
+      "file": "index.html",
+      "line": 55,
+      "quote": "<button type=\"button\" class=\"order-button\">ثبت سفارش</button>",
+      "why": "The primary action \"ثبت سفارش\" (order) is a type=button with no handler and the pack has no script, so all four order buttons (lines 55, 64, 73, 83) do nothing."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "index.html",
+      "line": 122,
+      "quote": "<form action=\"#\" class=\"services-input\">",
+      "why": "The contact form posts to action=\"#\" with no handler, so it has no success or error state; sending fails silently."
+    },
+    {
+      "rule": "R-040",
+      "method": "judge",
+      "file": "style.css",
+      "line": 338,
+      "quote": ".services-button{",
+      "why": "The submit button has no hover, pressed or custom focus style, and no button on the page (.btn, .order-button, .services-button) defines an :active pressed state."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 124,
+      "quote": "<input type=\"text\" placeholder=\"نام شما\" required ><br>",
+      "why": "The name field is labelled only by its placeholder \"نام شما\"; it has no visible label or aria-label."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 125,
+      "quote": "<input type=\"email\" placeholder=\"ایمیل\"required><br>",
+      "why": "The email field is labelled only by its placeholder \"ایمیل\"; it has no visible label or accessible name."
+    },
+    {
+      "rule": "R-047",
+      "method": "judge",
+      "file": "index.html",
+      "line": 126,
+      "quote": "<textarea placeholder=\"پیام شما\" required></textarea><br>",
+      "why": "The message textarea is labelled only by its placeholder \"پیام شما\"; it has no visible label or accessible name."
+    },
+    {
+      "rule": "R-048",
+      "method": "judge",
+      "file": "index.html",
+      "line": 103,
+      "quote": "<span class=\"stat-number\">۲۰۰۰+</span>",
+      "why": "Invented figures (\"۲۰۰۰+\" happy customers, 48 models, 2-day delivery, prices) read as real; the only sample label is the footer note \"نمونه‌کار آموزشی\" at the bottom of the page."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 8,
+      "quote": "<title>فروشگاه کفش | خانه</title>",
+      "why": "The head has a title and description but no favicon, og:image or other share tags."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 13,
+      "quote": "<header class=\"site-header\">",
+      "why": "No skip link precedes the header navigation."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 15,
+      "quote": "<a href=\"#home\" class=\"logo\"><img src=\"image/logo.webp\" alt=\"logo\"></a>",
+      "why": "The logo link's only content is an image with alt=\"logo\", which does not name the brand or the destination."
+    },
+    {
+      "rule": "R-049",
+      "method": "judge",
+      "file": "index.html",
+      "line": 133,
+      "quote": "<footer id=\"contant\">© قدم‌نو، نمونه‌کار آموزشی</footer>",
+      "why": "The footer, the page's last row, has no privacy or terms links."
+    },
+    {
+      "rule": "R-051",
+      "method": "judge",
+      "file": "index.html",
+      "line": 27,
+      "quote": "<section id=\"home\" class=\"hero\">",
+      "why": "The first screen is the stock split hero (headline, line and button beside a product photo, mirrored for RTL) followed by a row of four equal product tiles; judged from markup and flex styles, not a screenshot."
+    }
+  ],
+  "candidates": {
+    "R-001": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-002": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-003": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-004": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-005": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-006": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-007": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-008": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-009": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-010": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-011": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-012": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-013": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-014": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-015": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-016": {
+      "read": 3,
+      "kept": 3
+    },
+    "R-017": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-018": {
+      "read": 6,
+      "kept": 4
+    },
+    "R-019": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-020": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-021": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-023": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-024": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-025": {
+      "read": 6,
+      "kept": 6
+    },
+    "R-026": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-027": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-028": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-029": {
+      "read": 1,
+      "kept": 1
+    },
+    "R-030": {
+      "read": 0,
+      "kept": 0
+    },
+    "R-031": {
+      "read": 0,
+      "kept": 0
+    }
+  },
+  "limits": "No rendered page, so these were not checked: touch-target sizes (R-032), Core Web Vitals (R-034), the full phone check (R-035) beyond the submit-button arithmetic, above-the-fold primary counts (R-036), characters per line (R-037), keyboard and tab order (R-041), JavaScript-off rendering (R-043), greyscale (R-044), and screenshot-only judgments (R-031 labels built other ways, R-052 specificity, R-053, R-055, R-056). Contrast was computed only from declared colour pairs; text on images and the actual inherited backgrounds were not measured. Whether the 'Vazirmatn' font, which is not loaded anywhere in the source, falls back as intended could not be seen. R-042 needs the brief, which was not supplied. R-018 rejected two hits: left:50% at line 87 (symmetric centring with translateX(-50%)) and the four-value padding at line 302, whose left and right values are equal. R-022's grep-finding pattern is Tailwind-only and had no hits; the plain-CSS hover moves were read by eye and reported as judge."
+}

@@ -1,0 +1,1599 @@
+{
+ "_note": "Phase 5 ground truth (T-018). Labeller: the executor, blind to agent output, not blind to taste.md. One record per issue; `at` lists every file:line where it shows. verdict TP/FP; 'unsure' and 'unlocated' are excluded from the metrics. rule 'none' = a real or claimed issue no §8 rule covers. Written before any agent run.",
+ "labels": [
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:28",
+    "index.html:51",
+    "index.html:54",
+    "index.html:57",
+    "index.html:440",
+    "index.html:462",
+    "index.html:484",
+    "index.html:628",
+    "index.html:644",
+    "index.html:647",
+    "index.html:650",
+    "index.html:658",
+    "index.html:661",
+    "index.html:669",
+    "index.html:672",
+    "index.html:675",
+    "index.html:683",
+    "index.html:686",
+    "index.html:689"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L001"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:122",
+    "index.html:125",
+    "index.html:415",
+    "index.html:418",
+    "index.html:445",
+    "index.html:448",
+    "index.html:467",
+    "index.html:470",
+    "index.html:489",
+    "index.html:492"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L002"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:708"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L003"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:41",
+    "index.html:62",
+    "index.html:82",
+    "index.html:454",
+    "index.html:476",
+    "index.html:498",
+    "index.html:532",
+    "index.html:555",
+    "index.html:578",
+    "index.html:619"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L004"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:41",
+    "index.html:62",
+    "index.html:82",
+    "index.html:454",
+    "index.html:476",
+    "index.html:498",
+    "index.html:532",
+    "index.html:555",
+    "index.html:578",
+    "index.html:619"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L005"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:19"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L006"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "dist/index.html:52",
+    "dist/index.html:61",
+    "dist/index.html:69",
+    "dist/index.html:77",
+    "dist/index.html:87",
+    "dist/index.html:188",
+    "dist/index.html:198",
+    "dist/index.html:208",
+    "dist/index.html:218",
+    "dist/index.html:228",
+    "dist/index.html:250",
+    "dist/index.html:285",
+    "dist/index.html:313",
+    "dist/index.html:401",
+    "dist/index.html:403",
+    "dist/index.html:436",
+    "dist/index.html:438",
+    "dist/index.html:471",
+    "dist/index.html:473",
+    "dist/index.html:506",
+    "dist/index.html:508",
+    "dist/index.html:541",
+    "dist/index.html:543",
+    "dist/index.html:576",
+    "dist/index.html:578"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L007"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-011",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/components/_navbar.scss:55",
+    "src/scss/components/_navbar.scss:64"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L008"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "dist/js/scripts.js:30"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L009"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_timeline.scss:147"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L010"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/components/_navbar.scss:55",
+    "src/scss/components/_navbar.scss:56",
+    "src/scss/components/_navbar.scss:60",
+    "src/scss/components/_navbar.scss:64"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L011"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_portfolio.scss:25"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L012"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-023",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/_global.scss:40"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L013"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-023",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_masthead.scss:18",
+    "src/scss/sections/_masthead.scss:40"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L014"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-023",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_portfolio.scss:53",
+    "src/scss/sections/_portfolio.scss:77"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L015"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-011",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "style.css:92"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L016"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "style.css:129",
+    "style.css:235",
+    "style.css:291"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L017"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "style.css:87"
+   ],
+   "note": "left:50% with translateX(-50%) centres; no reading side",
+   "id": "L018"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "style.css:302"
+   ],
+   "note": "symmetric four-value padding",
+   "id": "L019"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-018",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "style.css:307",
+    "style.css:314",
+    "style.css:319",
+    "style.css:345"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L020"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "style.css:92"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L021"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "style.css:76",
+    "style.css:231",
+    "style.css:302",
+    "style.css:321",
+    "style.css:348",
+    "style.css:363"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L022"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-004",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:91",
+    "src/style.css:97",
+    "src/style.css:103",
+    "src/style.css:270",
+    "src/style.css:280",
+    "src/style.css:284",
+    "src/style.css:292",
+    "src/style.css:295",
+    "src/style.css:300",
+    "src/style.css:307"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L023"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-004",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "tailwind.config.js:43"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L024"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/sections/render.js:38"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L025"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:204"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L026"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/sections/render.js:38",
+    "src/sections/render.js:85"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L027"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:40",
+    "src/style.css:169",
+    "src/style.css:200"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L028"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/main.js:82",
+    "src/main.js:116"
+   ],
+   "note": "IntersectionObserver rootMargin, not CSS",
+   "id": "L029"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-018",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/sections/render.js:148",
+    "src/sections/render.js:171"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L030"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/style.css:89"
+   ],
+   "note": "decorative background orb; no reading side",
+   "id": "L031"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/style.css:95",
+    "src/style.css:101"
+   ],
+   "note": "decorative background orb",
+   "id": "L032"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-018",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:229",
+    "src/style.css:233",
+    "src/style.css:274",
+    "src/style.css:291"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L033"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-019",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:317"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "detector": "gradient-text",
+   "id": "L034"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:182",
+    "src/style.css:192",
+    "src/style.css:212"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L035"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/style.css:110"
+   ],
+   "note": "navigation bar: R-027 keeps blur for the navigation bar",
+   "id": "L036"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/style.css:146"
+   ],
+   "note": "mobile navigation menu",
+   "id": "L037"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-027",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:152"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L038"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/sections/render.js:84",
+    "src/sections/render.js:216"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L039"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/style.css:68",
+    "src/style.css:69",
+    "src/style.css:76",
+    "src/style.css:77",
+    "src/style.css:90",
+    "src/style.css:96",
+    "src/style.css:102",
+    "src/style.css:220",
+    "src/style.css:65"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "detector": "codex-grid-background",
+   "id": "L040"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:131",
+    "index.html:137",
+    "index.html:143",
+    "index.html:466",
+    "index.html:472",
+    "index.html:478",
+    "index.html:484",
+    "index.html:490",
+    "index.html:496",
+    "index.html:773",
+    "index.html:791",
+    "index.html:809",
+    "index.html:827",
+    "index.html:845",
+    "index.html:863",
+    "index.html:881",
+    "index.html:899",
+    "index.html:917",
+    "index.html:959",
+    "index.html:987",
+    "index.html:1015",
+    "index.html:1043",
+    "index.html:1071",
+    "index.html:1099"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L041"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:1162"
+   ],
+   "note": ".form-input:focus sets a border colour four lines below (replacement exists)",
+   "id": "L042"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-004",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:215",
+    "assets/css/style.css:218",
+    "assets/css/style.css:946",
+    "assets/css/style.css:949"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L043"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:330",
+    "index.html:352",
+    "index.html:374",
+    "index.html:396",
+    "index.html:442"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L044"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:362"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L045"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:109",
+    "assets/css/style.css:110",
+    "assets/css/style.css:215",
+    "assets/css/style.css:913",
+    "assets/css/style.css:946"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L046"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:365",
+    "assets/css/style.css:481",
+    "assets/css/style.css:522",
+    "assets/css/style.css:528",
+    "assets/css/style.css:839",
+    "assets/css/style.css:847",
+    "assets/css/style.css:906",
+    "assets/css/style.css:938",
+    "assets/css/style.css:989",
+    "assets/css/style.css:1042",
+    "assets/css/style.css:1085",
+    "assets/css/style.css:1189",
+    "assets/css/style.css:1294",
+    "assets/css/style.css:1346",
+    "assets/css/style.css:1351",
+    "assets/css/style.css:1363",
+    "assets/css/style.css:1378",
+    "assets/css/style.css:1398",
+    "assets/css/style.css:1399",
+    "assets/css/style.css:1414",
+    "assets/css/style.css:1416",
+    "assets/css/style.css:1421",
+    "assets/css/style.css:1444",
+    "assets/css/style.css:1451",
+    "assets/css/style.css:1511",
+    "assets/css/style.css:1527",
+    "assets/css/style.css:1570",
+    "assets/css/style.css:1714",
+    "assets/css/style.css:1730"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L047"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:463"
+   ],
+   "note": "bottom navigation bar",
+   "id": "L048"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:26",
+    "assets/css/style.css:31",
+    "assets/css/style.css:36",
+    "assets/css/style.css:41",
+    "assets/css/style.css:46"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L049"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-028",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "assets/css/style.css:51"
+   ],
+   "note": "used only for a 3px title bar and 6px timeline dots (divider-size decoration)",
+   "id": "L050"
+  },
+  {
+   "page": "P6-react-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/templates/Banner.tsx:10"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L051"
+  },
+  {
+   "page": "P6-react-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/templates/VerticalFeatures.tsx:6",
+    "src/templates/VerticalFeatures.tsx:7",
+    "src/templates/VerticalFeatures.tsx:10",
+    "src/templates/VerticalFeatures.tsx:11",
+    "src/templates/VerticalFeatures.tsx:16",
+    "src/templates/VerticalFeatures.tsx:17",
+    "src/templates/VerticalFeatures.tsx:23",
+    "src/templates/VerticalFeatures.tsx:24"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L052"
+  },
+  {
+   "page": "P6-react-landing",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/button/Button.tsx:31"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L053"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/core/auth/auth.component.html:5",
+    "src/app/core/auth/auth.component.html:48"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L054"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/features/article/components/article-list.component.ts:48"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L055"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/features/article/components/article-preview.component.ts:25"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L056"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/features/article/pages/article/article.component.html:53"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L057"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/features/article/pages/editor/editor.component.html:52"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L058"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/features/article/pages/home/home.component.html:62"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L059"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-003",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/app/shared/components/list-errors.component.html:4"
+   ],
+   "note": "Angular interpolation, filled by the framework",
+   "id": "L060"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-002",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "components/home/component-grid.tsx:17",
+    "components/home/component-grid.tsx:40"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L061"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "components/home/component-grid.tsx:50"
+   ],
+   "note": "a non-focusable div (cursor-default); nothing to lose",
+   "id": "L062"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-004",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "components/home/web-vitals.tsx:3"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L063"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-019",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "app/page.tsx:41"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "detector": "gradient-text",
+   "id": "L064"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-019",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "components/home/card.tsx:23"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "detector": "gradient-text",
+   "id": "L065"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "components/layout/footer.tsx:21"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "id": "L066"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "components/layout/navbar.tsx:17"
+   ],
+   "note": "navigation bar",
+   "id": "L067"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "app/layout.tsx:26"
+   ],
+   "note": "reported §8.1 hit, read and confirmed",
+   "detector": "ai-color-palette",
+   "id": "L068"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-002",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:41",
+    "index.html:62",
+    "index.html:82",
+    "index.html:454",
+    "index.html:476",
+    "index.html:498",
+    "index.html:532",
+    "index.html:555",
+    "index.html:578",
+    "index.html:619"
+   ],
+   "note": "focus:outline-none with focus:shadow-outline, which Tailwind 2.2.19 (the CDN build loaded) does not define: no visible focus. The grep clear accepts it",
+   "id": "L069"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:75"
+   ],
+   "note": "small uppercase \"What business are you?\" parked above the h1",
+   "id": "L070"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:442",
+    "index.html:464",
+    "index.html:486"
+   ],
+   "note": "\"xGETTING STARTED\" kicker above each card title",
+   "id": "L071"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:77",
+    "index.html:80",
+    "index.html:617"
+   ],
+   "note": "\"Main Hero Message to sell yourself!\", \"Sub-hero message…\": template filler copy",
+   "id": "L072"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:114",
+    "index.html:433",
+    "index.html:611"
+   ],
+   "note": "section headings \"Title\" and \"Call to Action\": filler",
+   "id": "L073"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:521",
+    "index.html:522",
+    "index.html:523",
+    "index.html:543",
+    "index.html:544",
+    "index.html:545",
+    "index.html:546",
+    "index.html:551",
+    "index.html:567",
+    "index.html:568",
+    "index.html:569",
+    "index.html:574"
+   ],
+   "note": "pricing rows \"Thing\" and price \"£x.99\": filler",
+   "id": "L074"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:82",
+    "index.html:83"
+   ],
+   "note": "hero \"Subscribe\" button with no handler, form or link",
+   "id": "L075"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-008",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:64",
+    "index.html:455",
+    "index.html:477",
+    "index.html:499",
+    "index.html:620"
+   ],
+   "note": "buttons labelled \"Action\"/\"Action!\" name no action",
+   "id": "L076"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:88"
+   ],
+   "note": "hero image without alt",
+   "id": "L077"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "R-057",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "index.html:538",
+    "index.html:539"
+   ],
+   "note": "shadowed pricing card inside a shadowed column",
+   "detector": "nested-cards",
+   "id": "L078"
+  },
+  {
+   "page": "P1-tailwind-landing",
+   "rule": "none",
+   "verdict": "FP",
+   "source": "detector",
+   "at": [
+    "index.html:0"
+   ],
+   "note": "detector flat-type-hierarchy: static read misses the CDN Tailwind sizes (h1 is text-5xl)",
+   "detector": "flat-type-hierarchy",
+   "id": "L079"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:258",
+    "dist/index.html:259",
+    "dist/index.html:260",
+    "dist/index.html:268",
+    "dist/index.html:269",
+    "dist/index.html:270",
+    "dist/index.html:278",
+    "dist/index.html:279",
+    "dist/index.html:280"
+   ],
+   "note": "team social links href=\"#!\" go nowhere (the R-001 pattern does not match \"#!\")",
+   "id": "L080"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:294",
+    "dist/index.html:297",
+    "dist/index.html:300",
+    "dist/index.html:303"
+   ],
+   "note": "client-logo links href=\"#!\"",
+   "id": "L081"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:378",
+    "dist/index.html:379",
+    "dist/index.html:380",
+    "dist/index.html:383",
+    "dist/index.html:384"
+   ],
+   "note": "footer social, Privacy Policy and Terms links href=\"#!\"",
+   "id": "L082"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:23",
+    "dist/index.html:97",
+    "dist/index.html:112",
+    "dist/index.html:127",
+    "dist/index.html:142",
+    "dist/index.html:157",
+    "dist/index.html:172",
+    "dist/index.html:192",
+    "dist/index.html:202",
+    "dist/index.html:212",
+    "dist/index.html:222",
+    "dist/index.html:255",
+    "dist/index.html:265",
+    "dist/index.html:275",
+    "dist/index.html:294",
+    "dist/index.html:402",
+    "dist/index.html:437",
+    "dist/index.html:472",
+    "dist/index.html:507",
+    "dist/index.html:542",
+    "dist/index.html:577"
+   ],
+   "note": "alt=\"...\" is a placeholder, not alt text",
+   "id": "L083"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:327",
+    "dist/index.html:332",
+    "dist/index.html:338",
+    "dist/index.html:345"
+   ],
+   "note": "contact inputs labelled only by placeholder",
+   "id": "L084"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-042",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:294",
+    "dist/index.html:297",
+    "dist/index.html:300",
+    "dist/index.html:303"
+   ],
+   "note": "Microsoft, Google, Facebook, IBM logos as clients: claims nobody supplied",
+   "id": "L085"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:42"
+   ],
+   "note": "\"Welcome To Our Studio!\" small italic line above the masthead heading",
+   "id": "L086"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:322",
+    "dist/index.html:368"
+   ],
+   "note": "contact form needs an API token it does not have (data-sb-form-api-token=\"API_TOKEN\"); the send button is disabled",
+   "id": "L087"
+  },
+  {
+   "page": "P2-bootstrap-agency",
+   "rule": "none",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "src/scss/variables/_typography.scss:30"
+   ],
+   "note": "detector overused-font Montserrat: not on the §4.2 reflex list, so no §8 rule covers it",
+   "detector": "overused-font",
+   "id": "L088"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:124",
+    "index.html:125",
+    "index.html:126"
+   ],
+   "note": "contact inputs labelled only by placeholder",
+   "id": "L089"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:55",
+    "index.html:64",
+    "index.html:73",
+    "index.html:83",
+    "index.html:122",
+    "index.html:127"
+   ],
+   "note": "\"order\" buttons have no handler; the contact form posts to \"#\"",
+   "id": "L090"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "index.html:103",
+    "style.css:291"
+   ],
+   "note": "stat numbers #2d68c4 on #1f2937, about 2.9:1 for large text",
+   "detector": "low-contrast",
+   "id": "L091"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "index.html:33",
+    "style.css:375",
+    "style.css:378"
+   ],
+   "note": "button hover: whitesmoke on cornflowerblue, under 3:1",
+   "detector": "low-contrast",
+   "id": "L092"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-029",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "style.css:188",
+    "index.html:50",
+    "index.html:59",
+    "index.html:68",
+    "index.html:77"
+   ],
+   "note": "lime-tinted glow shadow on every product card",
+   "detector": "dark-glow",
+   "id": "L093"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "style.css:193",
+    "style.css:244",
+    "style.css:372"
+   ],
+   "note": "plain-CSS hover that scales or lifts the hovered card/button (pattern is Tailwind-only; §8 says read these by eye)",
+   "id": "L094"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "R-038",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "style.css:187"
+   ],
+   "note": "cards with 20px radius (above 16px)",
+   "id": "L095"
+  },
+  {
+   "page": "P3-rtl-shoe-store",
+   "rule": "none",
+   "verdict": "unsure",
+   "source": "detector",
+   "at": [
+    "index.html:119"
+   ],
+   "note": "detector cramped-padding on the contact section: not covered by a §8 rule",
+   "detector": "cramped-padding",
+   "id": "L096"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-043",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:30",
+    "index.html:31",
+    "index.html:32",
+    "index.html:33",
+    "index.html:34"
+   ],
+   "note": "every section is empty until main.js renders it",
+   "id": "L097"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/main.js:58",
+    "src/main.js:59"
+   ],
+   "note": "window scroll listener without a frame throttle (call split over lines, so the pattern misses it)",
+   "id": "L098"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/sections/render.js:125",
+    "src/sections/render.js:167",
+    "src/sections/render.js:204"
+   ],
+   "note": "section-badge label above each h2",
+   "id": "L099"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/sections/render.js:35"
+   ],
+   "note": "\"سلام، من\" small line above the h1",
+   "id": "L100"
+  },
+  {
+   "page": "P4-rtl-resume",
+   "rule": "R-053",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/main.js:102",
+    "src/main.js:120",
+    "src/style.css:307"
+   ],
+   "note": "one fade-up reveal on every block (.reveal)",
+   "id": "L101"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:1161",
+    "index.html:1163",
+    "index.html:1166"
+   ],
+   "note": "contact inputs labelled only by placeholder",
+   "id": "L102"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:1158"
+   ],
+   "note": "contact form action=\"#\": the main action goes nowhere",
+   "id": "L103"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "index.html:968",
+    "assets/css/style.css:69",
+    "assets/css/style.css:1090"
+   ],
+   "note": "light-gray-70 text on jet, 4.4:1 (body text needs 4.5)",
+   "detector": "low-contrast",
+   "id": "L104"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "R-057",
+   "verdict": "unlocated",
+   "source": "detector",
+   "at": [
+    "index.html:0"
+   ],
+   "note": "detector nested-cards (no line given)",
+   "detector": "nested-cards",
+   "id": "L105"
+  },
+  {
+   "page": "P5-plain-portfolio",
+   "rule": "none",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "index.html:0"
+   ],
+   "note": "detector skipped-heading h3 to h5: no §8 rule",
+   "detector": "skipped-heading",
+   "id": "L106"
+  },
+  {
+   "page": "P6-react-landing",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/templates/Hero.tsx:20"
+   ],
+   "note": "\"Sign in\" links to \"/\" (home): goes nowhere it names",
+   "id": "L107"
+  },
+  {
+   "page": "P6-react-landing",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/templates/Footer.tsx:15",
+    "src/templates/Footer.tsx:21",
+    "src/templates/Footer.tsx:27",
+    "src/templates/Footer.tsx:33",
+    "src/templates/Footer.tsx:39",
+    "src/templates/Footer.tsx:45",
+    "src/templates/Footer.tsx:51",
+    "src/templates/Footer.tsx:60",
+    "src/templates/Footer.tsx:63",
+    "src/templates/Footer.tsx:66"
+   ],
+   "note": "footer social icons and Home/About/Docs all link to \"/\"",
+   "id": "L108"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/core/auth/auth.component.html:23",
+    "src/app/core/auth/auth.component.html:33",
+    "src/app/core/auth/auth.component.html:42"
+   ],
+   "note": "sign-in inputs labelled only by placeholder",
+   "id": "L109"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/features/settings/settings.component.html:15",
+    "src/app/features/settings/settings.component.html:25",
+    "src/app/features/settings/settings.component.html:35",
+    "src/app/features/settings/settings.component.html:46",
+    "src/app/features/settings/settings.component.html:56"
+   ],
+   "note": "settings inputs labelled only by placeholder",
+   "id": "L110"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/features/article/pages/editor/editor.component.html:15",
+    "src/app/features/article/pages/editor/editor.component.html:25",
+    "src/app/features/article/pages/editor/editor.component.html:35",
+    "src/app/features/article/pages/editor/editor.component.html:44"
+   ],
+   "note": "editor inputs labelled only by placeholder",
+   "id": "L111"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/core/layout/header.component.html:47",
+    "src/app/features/article/pages/article/article.component.html:106",
+    "src/app/features/article/components/article-meta.component.ts:12",
+    "src/app/features/article/components/article-comment.component.ts:22"
+   ],
+   "note": "user images without alt",
+   "id": "L112"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-041",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/features/article/pages/editor/editor.component.html:51"
+   ],
+   "note": "tag remove is a click handler on an <i>: not reachable by keyboard",
+   "id": "L113"
+  },
+  {
+   "page": "P7-angular-app",
+   "rule": "R-046",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app/features/article/components/article-list.component.ts:38"
+   ],
+   "note": "bare \"No articles are here... yet.\" empty state",
+   "id": "L114"
+  },
+  {
+   "page": "P8-tailwind-react-starter",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "app/page.tsx:33",
+    "app/page.tsx:37"
+   ],
+   "note": "\"Introducing Precedent\" pill above the h1",
+   "id": "L115"
+  }
+ ]
+}
