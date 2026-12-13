@@ -1,0 +1,220 @@
+{
+ "_note": "Round 2 eval pages (D-021). Pinned in verify/corpus.json set 'eval2'; none appears in sets tuning, heldout, review5, review6 or eval (round 1, P1-P9). `files` are globs relative to the checkout. Pre-registered before labels and before any agent run.",
+ "set": "eval2",
+ "pages": [
+  {
+   "id": "R2-01-plain-rtl-landing",
+   "repo": "sonoa-agency/rtl-landing-template",
+   "url": "https://github.com/sonoa-agency/rtl-landing-template",
+   "commit": "7fb9e8468e08a794a666b04b3e2bb76998e9459f",
+   "commitDate": "2026-12-12T11:53:25+02:00",
+   "kind": "Plain HTML/CSS/JS Arabic RTL agency landing page",
+   "files": [
+    "index.html",
+    "css/style.css",
+    "js/main.js"
+   ],
+   "rtl": true,
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "ef50299f92acc797ca34d57b2cf8d51c4394addbbce88eb6aa8dcc6791c5ae0c"
+   }
+  },
+  {
+   "id": "R2-02-bootstrap-creative",
+   "repo": "StartBootstrap/startbootstrap-creative",
+   "url": "https://github.com/StartBootstrap/startbootstrap-creative",
+   "commit": "b1762d8c690a2379c078c776dc0830bdd81c6f55",
+   "commitDate": "2023-03-25T15:40:38-04:00",
+   "kind": "Bootstrap 5 one-page site (Creative theme) with JS toggles and portfolio lightbox",
+   "files": [
+    "dist/index.html",
+    "dist/js/scripts.js",
+    "src/scss/**/*.scss"
+   ],
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "e8b857747301fcd4c885b3216544b18bbf60328aec2c34da614787346cf40282"
+   }
+  },
+  {
+   "id": "R2-03-tailwind-astro-landing",
+   "repo": "onwidget/astrowind",
+   "url": "https://github.com/onwidget/astrowind",
+   "commit": "14e1a691f80548dcc36370847b1a02c0d0b12821",
+   "commitDate": "2026-09-12T03:29:56-04:00",
+   "kind": "Tailwind + Astro landing page (AstroWind home page and its widgets)",
+   "files": [
+    "src/pages/index.astro",
+    "src/layouts/Layout.astro",
+    "src/layouts/PageLayout.astro",
+    "src/components/widgets/Header.astro",
+    "src/components/widgets/Footer.astro",
+    "src/components/widgets/Hero.astro",
+    "src/components/widgets/Note.astro",
+    "src/components/widgets/Features.astro",
+    "src/components/widgets/Features2.astro",
+    "src/components/widgets/Steps.astro",
+    "src/components/widgets/Content.astro",
+    "src/components/widgets/FAQs.astro",
+    "src/components/widgets/Stats.astro",
+    "src/components/widgets/CallToAction.astro",
+    "src/components/ui/Button.astro",
+    "src/assets/styles/tailwind.css",
+    "src/components/widgets/QuickStart.astro",
+    "src/components/widgets/SocialProof.astro",
+    "src/components/widgets/Timeline.astro",
+    "src/components/ui/Headline.astro"
+   ],
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE.md",
+    "sha256": "6b7e2fe59d6b85c47fd2de8cad65db3c37b84e8bbf662f37a7c7cc7fd1cfea25"
+   }
+  },
+  {
+   "id": "R2-04-react-portfolio",
+   "repo": "bchiang7/v4",
+   "url": "https://github.com/bchiang7/v4",
+   "commit": "539cef0bf60cad438499a69d76dba2c27cc16c9a",
+   "commitDate": "2023-04-25T12:48:24-04:00",
+   "kind": "React (Gatsby, styled-components) developer portfolio home page",
+   "files": [
+    "src/pages/index.js",
+    "src/components/layout.js",
+    "src/components/nav.js",
+    "src/components/footer.js",
+    "src/components/side.js",
+    "src/components/social.js",
+    "src/components/email.js",
+    "src/components/sections/*.js",
+    "src/styles/GlobalStyle.js",
+    "src/styles/mixins.js",
+    "src/styles/theme.js",
+    "src/styles/variables.js"
+   ],
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "dd17eff70e915b0ea07aff2b525349eaf20370713063d1c4b101878fcd7a0909"
+   }
+  },
+  {
+   "id": "R2-05-svelte-app",
+   "repo": "sveltejs/realworld",
+   "url": "https://github.com/sveltejs/realworld",
+   "commit": "df796708040f5200ec572b28ab7f88ecee5794dd",
+   "commitDate": "2026-08-10T20:35:31-04:00",
+   "kind": "SvelteKit RealWorld (Conduit) app: layout, nav, feed, article, editor, login, settings",
+   "files": [
+    "src/app.html",
+    "src/routes/**/*.svelte",
+    "src/lib/**/*.svelte"
+   ],
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "55dfe14cb57c19d65b1ae3c1c366bac679a5697c984f4e98a45906da200c666f"
+   }
+  },
+  {
+   "id": "R2-06-rtl-mosque-site",
+   "repo": "AbdelmoulaBilel/mosque-website-template",
+   "url": "https://github.com/AbdelmoulaBilel/mosque-website-template",
+   "commit": "9100ccaffab052e7a44004e8ba63e8a33e38e1ae",
+   "commitDate": "2026-11-06T09:18:33+01:00",
+   "kind": "Plain HTML/CSS mosque site template with English, French and Arabic (RTL) switching",
+   "files": [
+    "index.html",
+    "css/style.css",
+    "js/config.js"
+   ],
+   "rtl": true,
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "d833b7cbe8171160dad01b1245ab63aa724a8cd4420a468d8b57f71263b50311"
+   }
+  },
+  {
+   "id": "R2-07-vue-docs-theme",
+   "repo": "vuejs/vitepress",
+   "url": "https://github.com/vuejs/vitepress",
+   "commit": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+   "commitDate": "2026-12-08T02:21:24+05:30",
+   "kind": "Vue docs theme (VitePress default theme): home, nav, hero, features, footer, styles",
+   "files": [
+    "src/client/theme-default/Layout.vue",
+    "src/client/theme-default/components/VPHome.vue",
+    "src/client/theme-default/components/VPHomeHero.vue",
+    "src/client/theme-default/components/VPHero.vue",
+    "src/client/theme-default/components/VPHomeFeatures.vue",
+    "src/client/theme-default/components/VPFeatures.vue",
+    "src/client/theme-default/components/VPFeature.vue",
+    "src/client/theme-default/components/VPNav.vue",
+    "src/client/theme-default/components/VPNavBar.vue",
+    "src/client/theme-default/components/VPNavBarTitle.vue",
+    "src/client/theme-default/components/VPNavBarHamburger.vue",
+    "src/client/theme-default/components/VPButton.vue",
+    "src/client/theme-default/components/VPFooter.vue",
+    "src/client/theme-default/components/VPSkipLink.vue",
+    "src/client/theme-default/styles/vars.css",
+    "src/client/theme-default/styles/base.css"
+   ],
+   "negativeControl": true,
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "6db2f08c2112251083b26df3117dde40c5589d337195953531e7e677d1a600e5"
+   }
+  },
+  {
+   "id": "R2-08-nhs-frontend-review",
+   "repo": "nhsuk/nhsuk-frontend",
+   "url": "https://github.com/nhsuk/nhsuk-frontend",
+   "commit": "0444dcaf3f4ab40f60558a5c9f9e37e964ca4421",
+   "commitDate": "2026-12-08T15:44:34Z",
+   "kind": "NHS.UK frontend design system review app: index, layouts, full-page examples, stylesheets",
+   "files": [
+    "packages/nhsuk-frontend-review/src/index.njk",
+    "packages/nhsuk-frontend-review/src/layouts/*.njk",
+    "packages/nhsuk-frontend-review/src/partials/*.njk",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk",
+    "packages/nhsuk-frontend-review/src/examples/full-page/update-your-account-details.njk",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk",
+    "packages/nhsuk-frontend-review/src/examples/question-page/*.njk",
+    "packages/nhsuk-frontend-review/src/stylesheets/*.scss"
+   ],
+   "negativeControl": true,
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "6ae0581467a9a3644610e231a4de00092fee4d055ee60812aac15f8122277070"
+   }
+  },
+  {
+   "id": "R2-09-moj-docs",
+   "repo": "ministryofjustice/moj-frontend",
+   "url": "https://github.com/ministryofjustice/moj-frontend",
+   "commit": "b4b6e1c1dfcba40e9f58601562e66add1b669f04",
+   "commitDate": "2026-12-11T16:16:52Z",
+   "kind": "Ministry of Justice design system docs site: layouts, partials, macros, stylesheets, home page",
+   "files": [
+    "docs/_includes/layouts/*.njk",
+    "docs/_includes/layouts/partials/*.njk",
+    "docs/_includes/macros/**/*.njk",
+    "docs/index.md",
+    "docs/stylesheets/*.scss",
+    "docs/stylesheets/components/*.scss"
+   ],
+   "negativeControl": true,
+   "licence": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "87fbbadfd5b80349f40b2530cc0f06ce40c4a95c844e431016be003adb967b61"
+   }
+  }
+ ]
+}

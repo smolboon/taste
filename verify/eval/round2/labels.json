@@ -1,0 +1,2281 @@
+{
+ "_note": "Round-2 ground truth (T-020, D-021). Labeller: the executor, written before any round-2 agent ran, against the taste.md whose sha256 is recorded below; not blind to taste.md, blind to agent output (none exists). One record per issue; `at` lists every file:line where it shows (absence items carry several anchors). verdict TP/FP/unsure/unlocated; `unsure` is scored neither way. `alt` lists other rule ids under which the same defect is also a correct report. See changes/T-020.md.",
+ "tasteSha256": "c5191f2c0be770103295c46ad731aae0729fc5e08d51a642a7c9fff2bbcfa466",
+ "labels": [
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:287"
+   ],
+   "note": "outline removed on :focus but a border-colour replacement is declared on the next line",
+   "id": "M001"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "js/main.js:31"
+   ],
+   "note": "sweep hit read in context and confirmed: window.addEventListener('scroll', function () {",
+   "id": "M002"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:66",
+    "css/style.css:133",
+    "css/style.css:208",
+    "css/style.css:246"
+   ],
+   "note": "sweep hit read in context and confirmed: .logo { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.25",
+   "id": "M003"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-017",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:199"
+   ],
+   "note": "sweep hit read in context and confirmed: <p class=\"form-success\" id=\"formSuccess\" hidden>تم استلام طلبك بنجاح — سنتواصل معك قريباً ",
+   "id": "M004"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:22",
+    "css/style.css:309"
+   ],
+   "note": "sweep hit read in context and confirmed: --transition: .25s ease;",
+   "id": "M005"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:162",
+    "css/style.css:223"
+   ],
+   "note": "plain-CSS hover that lifts the hovered button and card (translateY)",
+   "id": "M006"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:102"
+   ],
+   "note": "sweep hit read in context and confirmed: gap: 5px;",
+   "id": "M007"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:52"
+   ],
+   "note": "sticky navigation bar: R-027 keeps blur for the navigation bar",
+   "id": "M008"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:70",
+    "css/style.css:123",
+    "css/style.css:158",
+    "css/style.css:198"
+   ],
+   "note": "sweep hit read in context and confirmed: background: linear-gradient(135deg, var(--color-gold), var(--color-gold-soft));",
+   "id": "M009"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-029",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:172",
+    "css/style.css:175"
+   ],
+   "note": "hero card has a 1px border and a wide soft shadow: elevation said twice",
+   "id": "M010"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:49",
+    "index.html:50",
+    "index.html:51",
+    "css/style.css:129"
+   ],
+   "note": "class \"eyebrow\" kicker above the h1",
+   "id": "M011"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-032",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:40",
+    "css/style.css:100",
+    "css/style.css:106"
+   ],
+   "note": "nav toggle is about 37 by 29 px (24px bars plus .4rem padding), under 44px",
+   "id": "M012"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:292",
+    "index.html:185",
+    "index.html:190",
+    "index.html:196"
+   ],
+   "note": ".field-error #e05252 on the #1c1c21 form surface is 4.44:1 for 13.6px text",
+   "id": "M013"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-036",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:36",
+    "index.html:58"
+   ],
+   "note": "two equally loud gold filled buttons in the first screen: nav call-to-action and hero primary",
+   "id": "M014"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "js/main.js:126",
+    "js/main.js:128",
+    "js/main.js:129"
+   ],
+   "note": "contact form shows a success message without sending anything (no backend wired)",
+   "id": "M015"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-042",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:140",
+    "index.html:141",
+    "index.html:142",
+    "index.html:143"
+   ],
+   "note": "counters (250 pages launched, 98% satisfaction, 40 businesses) nobody supplied",
+   "alt": [
+    "R-048"
+   ],
+   "id": "M016"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-043",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:309",
+    "css/style.css:310",
+    "js/main.js:36"
+   ],
+   "note": ".reveal starts at opacity 0 and only script makes it visible; there is no no-script fallback",
+   "id": "M017"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-048",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:158",
+    "index.html:162",
+    "index.html:166"
+   ],
+   "note": "testimonials from invented people and companies with no sample label",
+   "alt": [
+    "R-042"
+   ],
+   "id": "M018"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:205",
+    "index.html:206",
+    "index.html:207",
+    "index.html:208",
+    "index.html:209",
+    "index.html:213"
+   ],
+   "note": "footer has no privacy or terms links",
+   "id": "M019"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:21",
+    "index.html:22",
+    "index.html:24",
+    "index.html:25"
+   ],
+   "note": "no skip link before the navigation",
+   "id": "M020"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:8",
+    "index.html:9",
+    "index.html:19",
+    "index.html:20",
+    "index.html:21"
+   ],
+   "note": "no favicon link in the head",
+   "id": "M021"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:8",
+    "index.html:11",
+    "index.html:12",
+    "index.html:19",
+    "index.html:20",
+    "index.html:21"
+   ],
+   "note": "title and description present but no og:image or other share tags",
+   "id": "M022"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:108",
+    "index.html:110",
+    "index.html:115",
+    "index.html:116"
+   ],
+   "note": "services: rows of equal tiles (short title, two lines) as section structure",
+   "id": "M023"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:49",
+    "index.html:50",
+    "index.html:64"
+   ],
+   "note": "hero: text block on one side, a product-like card on the other",
+   "id": "M024"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:74",
+    "index.html:76",
+    "index.html:77",
+    "index.html:81",
+    "index.html:82"
+   ],
+   "note": "centred headline over three equal cards (features)",
+   "id": "M025"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-053",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:309",
+    "index.html:50",
+    "index.html:64",
+    "index.html:76",
+    "index.html:82",
+    "js/main.js:36",
+    "js/main.js:48"
+   ],
+   "note": "the same fade-and-rise .reveal on every block",
+   "id": "M026"
+  },
+  {
+   "page": "R2-01-plain-rtl-landing",
+   "rule": "R-055",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:63",
+    "index.html:64",
+    "index.html:65",
+    "index.html:66",
+    "index.html:67",
+    "index.html:68"
+   ],
+   "note": "floating hero card is a filler mini-dashboard (conversion rate, visits, progress bar) standing in for a product image",
+   "alt": [
+    "R-048"
+   ],
+   "id": "M027"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-008",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "dist/index.html:233"
+   ],
+   "note": "sweep hit read in context and confirmed: <div class=\"d-grid\"><button class=\"btn btn-primary btn-xl disabled\" id=\"submitButton\" type",
+   "id": "M028"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:107",
+    "dist/index.html:108",
+    "dist/index.html:110",
+    "dist/index.html:111",
+    "dist/index.html:116",
+    "dist/index.html:119",
+    "dist/index.html:120",
+    "dist/index.html:125",
+    "dist/index.html:128",
+    "dist/index.html:129",
+    "dist/index.html:134",
+    "dist/index.html:137",
+    "dist/index.html:138",
+    "dist/index.html:143",
+    "dist/index.html:146",
+    "dist/index.html:147",
+    "dist/index.html:152",
+    "dist/index.html:155",
+    "dist/index.html:156",
+    "dist/index.html:247"
+   ],
+   "note": "\"Project Name\", \"Category\" and \"Company Name\" are template stand-ins left in the page",
+   "id": "M029"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "dist/js/scripts.js:30"
+   ],
+   "note": "sweep hit read in context and confirmed: document.addEventListener('scroll', navbarShrink);",
+   "id": "M030"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/components/_navbar.scss:8"
+   ],
+   "note": "sweep hit read in context and confirmed: transition: background-color 0.2s ease;",
+   "id": "M031"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_portfolio.scss:30"
+   ],
+   "note": "sweep hit read in context and confirmed: transition: opacity 0.25s ease;",
+   "id": "M032"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/scss/_global.scss:22",
+    "src/scss/sections/_masthead.scss:6",
+    "src/scss/components/_buttons.scss:8"
+   ],
+   "note": "section padding 8rem and 10rem and button padding 1.25rem/2.25rem sit outside the §6.2 scale (96px largest)",
+   "id": "M033"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-028",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/scss/sections/_masthead.scss:12"
+   ],
+   "note": "both stops are the same 80% brown, so it is a flat tint over a photograph, not a gradient fill",
+   "id": "M034"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:110",
+    "dist/index.html:111",
+    "dist/index.html:119",
+    "dist/index.html:120",
+    "src/scss/sections/_portfolio.scss:33"
+   ],
+   "note": "portfolio caption text (white, and white at 50% for the category) on the 90% primary overlay is about 3:1 and 2.2:1",
+   "id": "M035"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:247"
+   ],
+   "note": ".text-muted #6c757d on bg-light #f8f9fa is 4.45:1 at small size (Bootstrap 5.2.3)",
+   "id": "M036"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:47",
+    "dist/index.html:233",
+    "src/scss/components/_buttons.scss:7",
+    "src/scss/components/_buttons.scss:8"
+   ],
+   "note": "white on the #f4623a primary is 3.16:1 for 13.6px uppercase button labels",
+   "id": "M037"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:59"
+   ],
+   "note": ".text-white-75 (#fcd8ce effective) paragraph on bg-primary #f4623a is 2.38:1 at body size",
+   "id": "M038"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-039",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:189",
+    "dist/index.html:222",
+    "dist/index.html:224",
+    "dist/index.html:233"
+   ],
+   "note": "contact form cannot send: needs a service API token, submit button is disabled, the success text tells the visitor to sign up",
+   "id": "M039"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-041",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:109",
+    "src/scss/sections/_portfolio.scss:26",
+    "src/scss/sections/_portfolio.scss:45",
+    "src/scss/sections/_portfolio.scss:47"
+   ],
+   "note": "portfolio caption (project name, category) is opacity 0 and shown only on :hover, never on :focus",
+   "id": "M040"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:108",
+    "dist/index.html:117",
+    "dist/index.html:126",
+    "dist/index.html:135",
+    "dist/index.html:144",
+    "dist/index.html:153"
+   ],
+   "note": "alt=\"...\" is placeholder alt text on every portfolio image",
+   "id": "M041"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:20",
+    "dist/index.html:21",
+    "dist/index.html:22",
+    "dist/index.html:23"
+   ],
+   "note": "no skip link before the navigation",
+   "id": "M042"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:21",
+    "dist/index.html:36",
+    "dist/index.html:37",
+    "dist/index.html:38",
+    "dist/index.html:52",
+    "dist/index.html:53"
+   ],
+   "note": "no <main> landmark: header, nav and sections only",
+   "id": "M043"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:245",
+    "dist/index.html:246",
+    "dist/index.html:247",
+    "dist/index.html:248"
+   ],
+   "note": "footer has no privacy or terms links",
+   "id": "M044"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:3",
+    "dist/index.html:8",
+    "dist/index.html:10",
+    "dist/index.html:20",
+    "dist/index.html:21"
+   ],
+   "note": "no share image or other share tags (title and favicon exist)",
+   "id": "M045"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:6",
+    "dist/index.html:7"
+   ],
+   "note": "meta description and author are empty",
+   "id": "M046"
+  },
+  {
+   "page": "R2-02-bootstrap-creative",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "dist/index.html:68",
+    "dist/index.html:70",
+    "dist/index.html:71"
+   ],
+   "note": "centred headline over four equal tiles (icon, short title, one line)",
+   "id": "M047"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-010",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/pages/index.astro:148",
+    "src/pages/index.astro:234",
+    "src/pages/index.astro:249",
+    "src/pages/index.astro:273"
+   ],
+   "note": "stock marketing phrases (\"one of the most professional and comprehensive templates on the market\", \"effortlessly\", \"seamlessly\", \"captivate your audience\")",
+   "id": "M048"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-012",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Header.astro:265",
+    "src/components/widgets/Header.astro:272"
+   ],
+   "note": "scroll handler is throttled with requestAnimationFrame and a ticking flag",
+   "id": "M049"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Features.astro:44"
+   ],
+   "note": "sweep hit read in context and confirmed: {itemTitle && <h3 class=\"text-xl md:text-[1.3rem] font-bold\">{itemTitle}</h3>}",
+   "id": "M050"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Header.astro:103"
+   ],
+   "note": "sweep hit read in context and confirmed: class=\"flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375re",
+   "id": "M051"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Stats.astro:41"
+   ],
+   "note": "sweep hit read in context and confirmed: class=\"font-heading text-primary text-[2.6rem] font-bold dark:text-white lg:text-5xl xl:te",
+   "id": "M052"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/assets/styles/tailwind.css:58"
+   ],
+   "note": "sweep hit read in context and confirmed: @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-tran",
+   "id": "M053"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Footer.astro:45",
+    "src/components/widgets/Footer.astro:63"
+   ],
+   "note": "sweep hit read in context and confirmed: class=\"text-muted hover:text-gray-700 dark:text-gray-400 hover:underline transition durati",
+   "id": "M054"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Header.astro:70"
+   ],
+   "note": "sweep hit read in context and confirmed: 'top-0 z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-i",
+   "id": "M055"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Features2.astro:44"
+   ],
+   "note": "sweep hit read in context and confirmed: 'transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:border",
+   "id": "M056"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-023",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Timeline.astro:82"
+   ],
+   "note": "italic applies to the ghost entry, which has no title text",
+   "id": "M057"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-024",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/ui/Headline.astro:28"
+   ],
+   "note": "sweep hit read in context and confirmed: 'font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl text-balanc",
+   "id": "M058"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-024",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/CallToAction.astro:46"
+   ],
+   "note": "sweep hit read in context and confirmed: title: `text-4xl md:text-4xl font-bold tracking-tighter mb-4 font-heading ${layout === 'ba",
+   "id": "M059"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-024",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Content.astro:59"
+   ],
+   "note": "sweep hit read in context and confirmed: title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',",
+   "id": "M060"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-024",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Hero.astro:55"
+   ],
+   "note": "sweep hit read in context and confirmed: class=\"text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading t",
+   "id": "M061"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Hero.astro:27",
+    "src/components/widgets/Hero.astro:34"
+   ],
+   "note": "sweep hit read in context and confirmed: <section class=\"relative md:-mt-[76px] not-prose\" {...id ? { id } : {}}>",
+   "id": "M062"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/assets/styles/tailwind.css:75"
+   ],
+   "note": "sticky navigation bar and its dropdown menu: R-027 keeps blur for navigation",
+   "id": "M063"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Header.astro:120"
+   ],
+   "note": "sticky navigation bar and its dropdown menu: R-027 keeps blur for navigation",
+   "id": "M064"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/pages/index.astro:136"
+   ],
+   "note": "sweep hit read in context and confirmed: class=\"absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_20%,rgb(129_140_248/0.28),trans",
+   "id": "M065"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/ui/Headline.astro:23",
+    "src/pages/index.astro:109",
+    "src/pages/index.astro:146",
+    "src/pages/index.astro:193",
+    "src/pages/index.astro:341",
+    "src/pages/index.astro:405",
+    "src/pages/index.astro:489"
+   ],
+   "note": "every section headline is introduced by an uppercase tracked tagline (TL;DR, Features, Inside template, Components, Our story, FAQs)",
+   "id": "M066"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-031",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Hero.astro:39"
+   ],
+   "note": "the badge slot is not used on this page (index passes a tagline), so no pill is rendered above the h1",
+   "id": "M067"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Hero.astro:47",
+    "src/pages/index.astro:58"
+   ],
+   "note": "hero tagline \"Free & open source\" in small tracked capitals above the h1",
+   "id": "M068"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-031",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Stats.astro:48"
+   ],
+   "note": "label under a figure, not above a heading",
+   "id": "M069"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-031",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/widgets/Timeline.astro:74"
+   ],
+   "note": "date of a timeline entry: data, not a kicker",
+   "id": "M070"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-043",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/widgets/Hero.astro:47",
+    "src/components/widgets/Hero.astro:55",
+    "src/components/widgets/Hero.astro:64",
+    "src/components/widgets/Hero.astro:71",
+    "src/components/widgets/Hero.astro:88",
+    "src/components/widgets/Features.astro:33",
+    "src/components/widgets/Content.astro:81",
+    "src/components/widgets/FAQs.astro:63",
+    "src/components/widgets/FAQs.astro:92",
+    "src/components/widgets/Timeline.astro:45"
+   ],
+   "note": "blocks start at opacity-0 on md and up and only the intersect script reveals them; they stay invisible if it fails",
+   "id": "M071"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/layouts/Layout.astro:31",
+    "src/layouts/Layout.astro:32",
+    "src/layouts/Layout.astro:49",
+    "src/layouts/Layout.astro:51",
+    "src/layouts/Layout.astro:52",
+    "src/layouts/PageLayout.astro:29",
+    "src/layouts/PageLayout.astro:30"
+   ],
+   "note": "no skip link before the header navigation",
+   "id": "M072"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/pages/index.astro:69",
+    "src/pages/index.astro:214",
+    "src/pages/index.astro:292",
+    "src/pages/index.astro:332"
+   ],
+   "note": "alt text that names nothing (\"Colorful Image\", \"Astronauts Image\", \"Steps image\", \"AstroWind Hero Image\")",
+   "id": "M073"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/pages/index.astro:144",
+    "src/pages/index.astro:145",
+    "src/pages/index.astro:146",
+    "src/pages/index.astro:147",
+    "src/pages/index.astro:148"
+   ],
+   "note": "centred headline over six equal feature tiles",
+   "id": "M074"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/pages/index.astro:336",
+    "src/pages/index.astro:338",
+    "src/pages/index.astro:339",
+    "src/pages/index.astro:340",
+    "src/pages/index.astro:341"
+   ],
+   "note": "centred headline over nine equal tiles (icon, short title, two lines)",
+   "id": "M075"
+  },
+  {
+   "page": "R2-03-tailwind-astro-landing",
+   "rule": "R-053",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/widgets/Hero.astro:55",
+    "src/components/widgets/Hero.astro:64",
+    "src/components/widgets/Hero.astro:71",
+    "src/components/widgets/Hero.astro:88",
+    "src/components/widgets/Features.astro:33",
+    "src/components/widgets/Content.astro:81",
+    "src/components/widgets/FAQs.astro:63",
+    "src/components/widgets/FAQs.astro:92",
+    "src/components/widgets/Timeline.astro:45",
+    "src/components/widgets/Footer.astro:32"
+   ],
+   "note": "the same intersect fade-up on the hero blocks, feature grid, content, FAQs, timeline and footer",
+   "id": "M076"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/nav.js:102"
+   ],
+   "note": "outline removed on the same state that gets a box-shadow offset, translate or image filter change as replacement",
+   "id": "M077"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/about.js:68"
+   ],
+   "note": "outline removed on the same state that gets a box-shadow offset, translate or image filter change as replacement",
+   "id": "M078"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/featured.js:266"
+   ],
+   "note": "outline removed on the same state that gets a box-shadow offset, translate or image filter change as replacement",
+   "id": "M079"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/styles/GlobalStyle.js:280",
+    "src/styles/GlobalStyle.js:283"
+   ],
+   "note": "input and textarea reset: no input or textarea is rendered by any pack file",
+   "id": "M080"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/styles/GlobalStyle.js:39"
+   ],
+   "note": ":focus:not(:focus-visible) only drops the outline for pointer focus; :focus-visible gets a 2px dashed outline",
+   "id": "M081"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/styles/mixins.js:17",
+    "src/styles/mixins.js:103",
+    "src/styles/mixins.js:126"
+   ],
+   "note": "outline removed on the same state that gets a box-shadow offset, translate or image filter change as replacement",
+   "id": "M082"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-002",
+   "verdict": "unsure",
+   "source": "grep",
+   "at": [
+    "src/styles/mixins.js:50",
+    "src/styles/mixins.js:63"
+   ],
+   "note": "text-link focus state: colour change to green plus underline growth replaces the outline; thin, judged either way",
+   "id": "M083"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-012",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/nav.js:172"
+   ],
+   "note": "sweep hit read in context and confirmed: window.addEventListener('scroll', handleScroll);",
+   "id": "M084"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/projects.js:140"
+   ],
+   "note": "sweep hit read in context and confirmed: font-size: 17px;",
+   "id": "M085"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-021",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/styles/variables.js:45",
+    "src/styles/variables.js:47"
+   ],
+   "note": "sweep hit read in context and confirmed: --ham-before: top 0.1s ease-in 0.25s, opacity 0.1s ease-in;",
+   "id": "M086"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/styles/mixins.js:18",
+    "src/styles/mixins.js:19",
+    "src/styles/mixins.js:104",
+    "src/styles/mixins.js:105",
+    "src/styles/mixins.js:127",
+    "src/styles/mixins.js:128",
+    "src/components/sections/about.js:69",
+    "src/components/social.js:34",
+    "src/components/social.js:35",
+    "src/components/social.js:36"
+   ],
+   "note": "the hovered button, link block and social icon translate away from the pointer",
+   "id": "M087"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-023",
+   "verdict": "unsure",
+   "source": "grep",
+   "at": [
+    "src/styles/GlobalStyle.js:343"
+   ],
+   "note": "italic rule for blockquote paragraphs; no blockquote is rendered by the pack files",
+   "id": "M088"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/email.js:23",
+    "src/components/email.js:24"
+   ],
+   "note": "sweep hit read in context and confirmed: margin: 20px auto;",
+   "id": "M089"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/footer.js:34",
+    "src/components/footer.js:50"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 10px;",
+   "id": "M090"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/nav.js:133"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 10px;",
+   "id": "M091"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/about.js:27"
+   ],
+   "note": "sweep hit read in context and confirmed: margin: 20px 0 0 0;",
+   "id": "M092"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/featured.js:22",
+    "src/components/sections/featured.js:114",
+    "src/components/sections/featured.js:119",
+    "src/components/sections/featured.js:165",
+    "src/components/sections/featured.js:202",
+    "src/components/sections/featured.js:221",
+    "src/components/sections/featured.js:239"
+   ],
+   "note": "sweep hit read in context and confirmed: grid-gap: 10px;",
+   "id": "M093"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/hero.js:39"
+   ],
+   "note": "sweep hit read in context and confirmed: margin: 20px 0 0;",
+   "id": "M094"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/jobs.js:142"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 10px 5px;",
+   "id": "M095"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/sections/projects.js:99",
+    "src/components/sections/projects.js:153"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 5px 7px;",
+   "id": "M096"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/components/social.js:31"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 10px;",
+   "id": "M097"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/styles/GlobalStyle.js:186"
+   ],
+   "note": "sweep hit read in context and confirmed: margin: 10px 0 40px;",
+   "id": "M098"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/components/nav.js:24"
+   ],
+   "note": "sticky navigation bar",
+   "id": "M099"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-029",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/styles/mixins.js:18",
+    "src/styles/mixins.js:104",
+    "src/styles/mixins.js:127"
+   ],
+   "note": "hover and focus shadow is a solid zero-blur 3-4px offset in green (a neobrutalist look on a site that is not neobrutalist)",
+   "id": "M100"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-030",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/styles/GlobalStyle.js:182",
+    "src/styles/GlobalStyle.js:190",
+    "src/styles/GlobalStyle.js:191",
+    "src/styles/GlobalStyle.js:192",
+    "src/styles/GlobalStyle.js:193",
+    "src/components/sections/about.js:132",
+    "src/components/sections/jobs.js:247",
+    "src/components/sections/featured.js:350",
+    "src/components/sections/contact.js:58"
+   ],
+   "note": "every section heading is prefixed 01. 02. 03. 04. by a CSS counter in green mono",
+   "alt": [
+    "R-054"
+   ],
+   "id": "M101"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/sections/contact.js:17",
+    "src/components/sections/contact.js:18",
+    "src/components/sections/contact.js:19",
+    "src/components/sections/contact.js:20",
+    "src/components/sections/contact.js:58"
+   ],
+   "note": "\"What’s Next?\" overline in green mono above the \"Get In Touch\" title",
+   "id": "M102"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/sections/hero.js:21",
+    "src/components/sections/hero.js:22",
+    "src/components/sections/hero.js:23",
+    "src/components/sections/hero.js:62"
+   ],
+   "note": "\"Hi, my name is\" in small green mono above the name heading",
+   "id": "M103"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-032",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/social.js:31",
+    "src/components/social.js:36",
+    "src/components/social.js:37",
+    "src/components/social.js:38",
+    "src/components/footer.js:34",
+    "src/components/footer.js:35",
+    "src/components/footer.js:36",
+    "src/components/footer.js:37"
+   ],
+   "note": "icon links are 20px glyphs plus 10px padding: 40px targets, under 44",
+   "id": "M104"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-053",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/components/sections/about.js:125",
+    "src/components/sections/jobs.js:203",
+    "src/components/sections/contact.js:53",
+    "src/components/sections/featured.js:344",
+    "src/components/sections/featured.js:345",
+    "src/components/sections/projects.js:204",
+    "src/components/sections/projects.js:205",
+    "src/components/sections/projects.js:206",
+    "src/components/sections/hero.js:99",
+    "src/components/sections/hero.js:102"
+   ],
+   "note": "scrollreveal with one shared config on every section plus the hero fade-up",
+   "id": "M105"
+  },
+  {
+   "page": "R2-04-react-portfolio",
+   "rule": "R-054",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/styles/mixins.js:9",
+    "src/styles/mixins.js:96",
+    "src/styles/mixins.js:119",
+    "src/styles/GlobalStyle.js:198",
+    "src/styles/GlobalStyle.js:403",
+    "src/components/sections/hero.js:23",
+    "src/components/nav.js:61",
+    "src/components/sections/jobs.js:79",
+    "src/components/sections/jobs.js:162",
+    "src/components/sections/about.js:35",
+    "src/components/sections/featured.js:121",
+    "src/components/sections/featured.js:196",
+    "src/components/sections/projects.js:20",
+    "src/components/sections/projects.js:157",
+    "src/components/sections/contact.js:20",
+    "src/components/footer.js:45"
+   ],
+   "note": "monospace for nav links, buttons, section numbers, labels and the greeting, none of which is code or data",
+   "id": "M106"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-004",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/routes/PreloadingIndicator.svelte:54",
+    "src/routes/PreloadingIndicator.svelte:57"
+   ],
+   "note": "sweep hit read in context and confirmed: animation: fade 0.4s;",
+   "id": "M107"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-008",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/lib/ArticleList/ArticlePreview.svelte:54"
+   ],
+   "note": "every preview ends in the link text \"Read more...\" that names nothing",
+   "id": "M108"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-011",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/routes/PreloadingIndicator.svelte:44"
+   ],
+   "note": "sweep hit read in context and confirmed: transition: width 0.4s;",
+   "id": "M109"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-020",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/routes/+error.svelte:10",
+    "src/routes/+error.svelte:11"
+   ],
+   "note": "error page headline \"Not found!\" with an exclamation mark",
+   "id": "M110"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-046",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/lib/ArticleList/index.svelte:8",
+    "src/lib/ArticleList/index.svelte:9",
+    "src/lib/ArticleList/index.svelte:10"
+   ],
+   "note": "empty feed is the bare sentence \"No articles are here... yet.\" with no next step",
+   "id": "M111"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-047",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/routes/login/+page.svelte:30",
+    "src/routes/login/+page.svelte:39",
+    "src/routes/register/+page.svelte:30",
+    "src/routes/register/+page.svelte:39",
+    "src/routes/register/+page.svelte:48",
+    "src/routes/settings/+page.svelte:36",
+    "src/routes/settings/+page.svelte:46",
+    "src/routes/settings/+page.svelte:56",
+    "src/routes/settings/+page.svelte:66",
+    "src/routes/settings/+page.svelte:76",
+    "src/routes/editor/Editor.svelte:23",
+    "src/routes/editor/Editor.svelte:32",
+    "src/routes/editor/Editor.svelte:42",
+    "src/routes/editor/Editor.svelte:50",
+    "src/routes/article/[slug]/CommentInput.svelte:10"
+   ],
+   "note": "every input and textarea has only a placeholder as its label (no <label>, no aria-label)",
+   "id": "M112"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app.html:4",
+    "src/app.html:5",
+    "src/app.html:6",
+    "src/app.html:8",
+    "src/app.html:20",
+    "src/app.html:21",
+    "src/app.html:22",
+    "src/app.html:25",
+    "src/routes/+layout.svelte:14",
+    "src/routes/+layout.svelte:17",
+    "src/routes/+layout.svelte:21",
+    "src/routes/+layout.svelte:22",
+    "src/routes/+layout.svelte:23"
+   ],
+   "note": "no skip link before the navigation",
+   "id": "M113"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/app.html:4",
+    "src/app.html:5",
+    "src/app.html:6",
+    "src/app.html:8",
+    "src/app.html:20",
+    "src/app.html:21",
+    "src/app.html:22",
+    "src/app.html:25",
+    "src/routes/+page.svelte:15",
+    "src/routes/+page.svelte:16",
+    "src/routes/+page.svelte:17"
+   ],
+   "note": "no meta description and no share tags (only a title)",
+   "id": "M114"
+  },
+  {
+   "page": "R2-05-svelte-app",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/routes/+layout.svelte:18",
+    "src/routes/+layout.svelte:19",
+    "src/routes/+layout.svelte:20",
+    "src/routes/+layout.svelte:21",
+    "src/routes/+layout.svelte:22",
+    "src/routes/+layout.svelte:23",
+    "src/routes/Nav.svelte:7",
+    "src/routes/Nav.svelte:8",
+    "src/routes/Nav.svelte:9",
+    "src/routes/Nav.svelte:10",
+    "src/routes/Nav.svelte:11"
+   ],
+   "note": "no footer and no privacy or terms link anywhere in the pack",
+   "id": "M115"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-001",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "js/config.js:31",
+    "js/config.js:32",
+    "js/config.js:33",
+    "js/config.js:34",
+    "index.html:373"
+   ],
+   "note": "social links are configured as \"#\" and render as dead links in the footer",
+   "id": "M116"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-002",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:187",
+    "css/style.css:192",
+    "css/style.css:392"
+   ],
+   "note": "outline removed where the same rule or the parent (.search:focus-within) draws a gold border, background or shadow",
+   "id": "M117"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-005",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "css/style.css:246",
+    "css/style.css:247"
+   ],
+   "note": ".time.is-next::after pulses forever (the \"ping\" keyframes loop infinitely)",
+   "detector": "pulsing-dot",
+   "id": "M118"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-009",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "js/config.js:21",
+    "js/config.js:23",
+    "js/config.js:25",
+    "js/config.js:26",
+    "js/config.js:27"
+   ],
+   "note": "stand-in contact data left in: +1 (555) 010-2030, contact@your-mosque.org, \"123 Example Street, Your City\"",
+   "id": "M119"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-011",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:101"
+   ],
+   "note": "sweep hit read in context and confirmed: .header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); display:",
+   "id": "M120"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-015",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:44",
+    "css/style.css:223",
+    "css/style.css:230"
+   ],
+   "note": "sweep hit read in context and confirmed: html[lang=\"ar\"] body { font-family: var(--font-ar); font-size: 17px; }",
+   "id": "M121"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-016",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:118",
+    "css/style.css:206",
+    "css/style.css:228",
+    "css/style.css:240",
+    "css/style.css:254",
+    "css/style.css:261",
+    "css/style.css:333",
+    "css/style.css:443"
+   ],
+   "note": "sweep hit read in context and confirmed: .lang button { border: 0; background: none; padding: 5px 10px; border-radius: 999px; font-",
+   "id": "M122"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:150",
+    "css/style.css:207"
+   ],
+   "note": "the physical value is scoped by html[dir=\"ltr\"] / html[dir=\"rtl\"] and mirrors the other direction",
+   "id": "M123"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-018",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:69",
+    "css/style.css:145"
+   ],
+   "note": "shorthand with symmetric or auto values; nothing physical",
+   "id": "M124"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-022",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:78"
+   ],
+   "note": ".btn:hover lifts the hovered button by 2px (translateY)",
+   "id": "M125"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-023",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:151"
+   ],
+   "note": "sweep hit read in context and confirmed: .verse-tr { font-style: italic; color: var(--muted); font-size: .98rem; margin-bottom: 1.4",
+   "id": "M126"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:59",
+    "css/style.css:66",
+    "css/style.css:77",
+    "css/style.css:104",
+    "css/style.css:111",
+    "css/style.css:116",
+    "css/style.css:118",
+    "css/style.css:174",
+    "css/style.css:176",
+    "css/style.css:177",
+    "css/style.css:184",
+    "css/style.css:190",
+    "css/style.css:191",
+    "css/style.css:194",
+    "css/style.css:197",
+    "css/style.css:200",
+    "css/style.css:209",
+    "css/style.css:211",
+    "css/style.css:232",
+    "css/style.css:235",
+    "css/style.css:249",
+    "css/style.css:251",
+    "css/style.css:255",
+    "css/style.css:271",
+    "css/style.css:272",
+    "css/style.css:283",
+    "css/style.css:292",
+    "css/style.css:307",
+    "css/style.css:330",
+    "css/style.css:338",
+    "css/style.css:339",
+    "css/style.css:342",
+    "css/style.css:360",
+    "css/style.css:362",
+    "css/style.css:373",
+    "css/style.css:375",
+    "css/style.css:378",
+    "css/style.css:390",
+    "css/style.css:391",
+    "css/style.css:408",
+    "css/style.css:409",
+    "css/style.css:413",
+    "css/style.css:417",
+    "css/style.css:424",
+    "css/style.css:436",
+    "css/style.css:439",
+    "css/style.css:442",
+    "css/style.css:460"
+   ],
+   "note": "sweep hit read in context and confirmed: .skip { position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100; background",
+   "id": "M127"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-026",
+   "verdict": "TP",
+   "source": "detector",
+   "at": [
+    "css/style.css:311",
+    "css/style.css:312"
+   ],
+   "note": ".service::before is a 4px accent stripe along the bottom edge of every service card, drawn in on hover",
+   "detector": "side-tab",
+   "id": "M128"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-027",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:434"
+   ],
+   "note": "modal scrim (::backdrop), not a glass surface",
+   "id": "M129"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-028",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "css/style.css:146",
+    "css/style.css:172",
+    "css/style.css:200",
+    "css/style.css:244"
+   ],
+   "note": "sweep hit read in context and confirmed: .hero__panel::after { content: \"\"; position: absolute; inset-inline-end: -120px; top: -120",
+   "id": "M130"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-028",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:323",
+    "css/style.css:324"
+   ],
+   "note": "dark scrim over a photograph to keep the donate text readable, mirrored for RTL; not a decorative fill",
+   "id": "M131"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-030",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:277",
+    "index.html:278",
+    "index.html:279",
+    "index.html:280",
+    "index.html:281",
+    "index.html:282",
+    "css/style.css:311"
+   ],
+   "note": "service cards numbered 01 to 06 although their order carries no meaning",
+   "id": "M132"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-031",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "css/style.css:162",
+    "css/style.css:180",
+    "css/style.css:202",
+    "css/style.css:212",
+    "css/style.css:368"
+   ],
+   "note": "small caps label inside a card or a countdown unit, naming a value or figure, not parked above a section heading",
+   "id": "M133"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-031",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "index.html:96",
+    "index.html:122",
+    "index.html:231",
+    "index.html:256",
+    "index.html:273",
+    "index.html:312",
+    "index.html:323",
+    "index.html:334",
+    "css/style.css:66",
+    "css/style.css:68",
+    "css/style.css:70",
+    "css/style.css:67",
+    "css/style.css:73"
+   ],
+   "note": "a .eyebrow kicker with leading and trailing rules above the h1 and every section h2 (Welcome to, Prayer times, About us, Foundations, Services, Every week, Events, Contact)",
+   "id": "M134"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-032",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:78",
+    "index.html:79",
+    "index.html:80",
+    "index.html:81",
+    "css/style.css:117",
+    "css/style.css:118"
+   ],
+   "note": "EN, FR and ع language buttons are about 30px high with 10px side padding",
+   "id": "M135"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:66",
+    "css/style.css:73",
+    "index.html:231",
+    "index.html:256",
+    "index.html:273",
+    "index.html:312",
+    "index.html:323",
+    "index.html:334"
+   ],
+   "note": "eyebrow text #b97f17 on cream or white is 3.24 to 3.44:1 at 12.5px",
+   "id": "M136"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:82",
+    "css/style.css:83",
+    "index.html:74",
+    "index.html:83",
+    "index.html:102",
+    "index.html:242",
+    "index.html:301",
+    "index.html:357"
+   ],
+   "note": "white .btn--gold label on #db9e30 is 2.35:1",
+   "id": "M137"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-036",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:83",
+    "index.html:102",
+    "index.html:74",
+    "css/style.css:82"
+   ],
+   "note": "header Donate and hero \"Today’s prayer times\" are both solid gold buttons in the first screen",
+   "id": "M138"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-038",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:30",
+    "css/style.css:31",
+    "css/style.css:145",
+    "css/style.css:172",
+    "css/style.css:200"
+   ],
+   "note": "hero panel radius 32px and cards 20px, above the 16px ceiling",
+   "id": "M139"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-042",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:294",
+    "index.html:295",
+    "index.html:296",
+    "index.html:297",
+    "index.html:298",
+    "js/config.js:127"
+   ],
+   "note": "support-us counters (350 students, 18 classes, 60 volunteers, 900 families) that nobody supplied",
+   "alt": [
+    "R-048"
+   ],
+   "id": "M140"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-043",
+   "verdict": "unsure",
+   "source": "reading",
+   "at": [
+    "css/style.css:449",
+    "css/style.css:450",
+    "index.html:18",
+    "index.html:95",
+    "index.html:121",
+    "index.html:226"
+   ],
+   "note": ".js [data-reveal] starts at opacity 0 and is shown only by script; the .js class guard covers no-script visitors but not a script that fails after it",
+   "id": "M141"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-049",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:365",
+    "index.html:399",
+    "index.html:400",
+    "index.html:401",
+    "index.html:402"
+   ],
+   "note": "footer has no privacy or terms link",
+   "id": "M142"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:270",
+    "index.html:271",
+    "index.html:272",
+    "index.html:273",
+    "index.html:274",
+    "index.html:276",
+    "index.html:277",
+    "index.html:278",
+    "index.html:279"
+   ],
+   "note": "centred headline over a grid of six equal icon cards",
+   "id": "M143"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-051",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "index.html:94",
+    "index.html:95",
+    "index.html:96",
+    "index.html:97",
+    "index.html:106",
+    "index.html:107",
+    "index.html:108"
+   ],
+   "note": "hero panel: text block on one side, a framed product-style image with a floating \"next prayer\" card on the other",
+   "id": "M144"
+  },
+  {
+   "page": "R2-06-rtl-mosque-site",
+   "rule": "R-053",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "css/style.css:449",
+    "css/style.css:450",
+    "index.html:95",
+    "index.html:106",
+    "index.html:121",
+    "index.html:129",
+    "index.html:171",
+    "index.html:178",
+    "index.html:181",
+    "index.html:189",
+    "index.html:206",
+    "index.html:226",
+    "index.html:230",
+    "index.html:255",
+    "index.html:259",
+    "index.html:272",
+    "index.html:277",
+    "index.html:290",
+    "index.html:311",
+    "index.html:322",
+    "index.html:333",
+    "index.html:338",
+    "index.html:349"
+   ],
+   "note": "one data-reveal fade-and-rise on every block of the page",
+   "id": "M145"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-002",
+   "verdict": "unsure",
+   "source": "grep",
+   "at": [
+    "src/client/theme-default/styles/base.css:281"
+   ],
+   "note": "button:focus-visible restores a focus ring on the next rule, but input, textarea and select lose their outline here and the pack shows no replacement for them",
+   "id": "M146"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-011",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "src/client/theme-default/components/VPNavBarHamburger.vue:79",
+    "src/client/theme-default/components/VPNavBarHamburger.vue:90"
+   ],
+   "note": "sweep hit read in context and confirmed: transition: top 0.25s, background-color 0.25s, transform 0.25s;",
+   "id": "M147"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-019",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "src/client/theme-default/components/VPHero.vue:166",
+    "src/client/theme-default/components/VPHero.vue:167"
+   ],
+   "note": "background-clip hook only: --vp-home-hero-name-background defaults to transparent and the fill is the brand colour, so no gradient text ships",
+   "id": "M148"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/client/theme-default/styles/base.css:289",
+    "src/client/theme-default/styles/base.css:290",
+    "src/client/theme-default/styles/base.css:291",
+    "src/client/theme-default/styles/vars.css:189",
+    "src/client/theme-default/styles/vars.css:195"
+   ],
+   "note": "placeholder colour --vp-c-text-3 is 3.10:1 on white (#929295) and 3.2:1 in dark mode (#6a6a71 on #1b1b1f)",
+   "id": "M149"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-033",
+   "verdict": "TP",
+   "source": "reading",
+   "at": [
+    "src/client/theme-default/styles/vars.css:54",
+    "src/client/theme-default/styles/vars.css:227",
+    "src/client/theme-default/styles/vars.css:420",
+    "src/client/theme-default/styles/vars.css:421"
+   ],
+   "note": "brand button: white on --vp-c-brand-3 #5672cd is 4.48:1 for 14 to 16px semibold labels, just under 4.5 (dark mode 5.21 passes)",
+   "id": "M150"
+  },
+  {
+   "page": "R2-07-vue-docs-theme",
+   "rule": "R-051",
+   "verdict": "unsure",
+   "source": "reading",
+   "at": [
+    "src/client/theme-default/components/VPHome.vue:16",
+    "src/client/theme-default/components/VPHome.vue:17",
+    "src/client/theme-default/components/VPHome.vue:26",
+    "src/client/theme-default/components/VPHome.vue:27",
+    "src/client/theme-default/components/VPFeatures.vue:40",
+    "src/client/theme-default/components/VPFeatures.vue:41",
+    "src/client/theme-default/components/VPFeatures.vue:42",
+    "src/client/theme-default/components/VPFeatures.vue:43",
+    "src/client/theme-default/components/VPFeatures.vue:44",
+    "src/client/theme-default/components/VPHomeHero.vue:12",
+    "src/client/theme-default/components/VPHomeHero.vue:13",
+    "src/client/theme-default/components/VPHomeHero.vue:14",
+    "src/client/theme-default/components/VPHomeHero.vue:15"
+   ],
+   "note": "home layout is hero (name, tagline, actions, image) over a grid of equal feature cards; it is the theme’s documented default and the site author fills it",
+   "id": "M151"
+  },
+  {
+   "page": "R2-08-nhs-frontend-review",
+   "rule": "R-001",
+   "verdict": "unsure",
+   "source": "reading",
+   "at": [
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:16",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:30",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:34",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:38",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:42",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:87",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:99",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:126",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:138",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:150",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:162",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:174",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:199",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:207",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:247",
+    "packages/nhsuk-frontend-review/src/examples/full-page/health-a-to-z.njk:283",
+    "packages/nhsuk-frontend-review/src/examples/full-page/update-your-account-details.njk:16",
+    "packages/nhsuk-frontend-review/src/examples/full-page/update-your-account-details.njk:21",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:81",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:84",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:177",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:179",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:204",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:233",
+    "packages/nhsuk-frontend-review/src/examples/full-page/medicines/aspirin.njk:254"
+   ],
+   "note": "full-page demo examples link to \"#\" and \"#/path\" stubs; a design-system review app does this on purpose, so a report is neither right nor wrong",
+   "id": "M152"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_example.scss:47"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 30px;",
+   "id": "M153"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_menu-toggle.scss:19"
+   ],
+   "note": "sweep hit read in context and confirmed: gap: 6px;",
+   "id": "M154"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-025",
+   "verdict": "TP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_tabs.scss:65"
+   ],
+   "note": "sweep hit read in context and confirmed: padding: 20px;",
+   "id": "M155"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-026",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_documentation-tabs.scss:48"
+   ],
+   "note": "selected-tab indicator on a tab list item, not an accent stripe on a card",
+   "id": "M156"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-026",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_vertical-nav.scss:101",
+    "docs/stylesheets/components/_vertical-nav.scss:159"
+   ],
+   "note": "commented-out line",
+   "id": "M157"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-026",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_vertical-nav.scss:193"
+   ],
+   "note": "forced-colors (CanvasText) variant of the current-page marker in a navigation list",
+   "id": "M158"
+  },
+  {
+   "page": "R2-09-moj-docs",
+   "rule": "R-026",
+   "verdict": "FP",
+   "source": "grep",
+   "at": [
+    "docs/stylesheets/components/_vertical-nav.scss:60",
+    "docs/stylesheets/components/_vertical-nav.scss:114"
+   ],
+   "note": "transparent 4px side-navigation border that reserves space for the current-page marker",
+   "id": "M159"
+  }
+ ]
+}

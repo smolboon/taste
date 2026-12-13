@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Builds one input pack per eval page: the page source with line numbers, nothing else. taste.md and prompt.md are given beside it.
-//   node verify/eval/build-packs.mjs [--out DIR]   (default .corpus/eval-packs; needs corpus-sweep --fetch --set eval)
+//   node verify/eval/build-packs.mjs [--dir verify/eval/round2] [--out DIR]   (default .corpus/<set>-packs; needs corpus-sweep --fetch --set <set>)
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
-const i = process.argv.indexOf("--out"); const out = i > 0 ? process.argv[i + 1] : join(root, ".corpus", "eval-packs");
-const { pages } = JSON.parse(readFileSync(join(root, "verify", "eval", "pages.json"), "utf8"));
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const evalDir = join(root, arg("--dir", "verify/eval"));
+const { pages, set = "eval" } = JSON.parse(readFileSync(join(evalDir, "pages.json"), "utf8"));
+const out = arg("--out", join(root, ".corpus", `${set}-packs`));
 const glob = (g) => new RegExp("^" + g.split("**/").map((s) => s.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*")).join("(?:.*/)?") + "$");
 const walk = (d, acc = []) => { for (const f of readdirSync(d)) { if (f === ".git" || f === "node_modules") continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p, acc) : acc.push(p); } return acc; };
 export function packFiles(page) {
@@ -19,7 +21,7 @@ export function packFiles(page) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(out, { recursive: true });
   const cfg = JSON.parse(readFileSync(join(root, "verify", "corpus.json"), "utf8"));
-  const pin = Object.fromEntries(cfg.sets.eval.map((r) => [r.name, r.commit]));
+  const pin = Object.fromEntries(cfg.sets[set].map((r) => [r.name, r.commit]));
   for (const page of pages) {
     const { base, files } = packFiles(page);
     let s = `# Page pack ${page.id}\n# Source: ${page.repo} @ ${pin[page.repo]}. ${files.length} files. Each line is "<line number>| <source>".\n`;

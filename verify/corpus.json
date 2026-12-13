@@ -404,6 +404,94 @@
     ],
     "exclude": []
    }
+  ],
+  "eval2": [
+   {
+    "name": "sonoa-agency/rtl-landing-template",
+    "url": "https://github.com/sonoa-agency/rtl-landing-template",
+    "commit": "7fb9e8468e08a794a666b04b3e2bb76998e9459f",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "StartBootstrap/startbootstrap-creative",
+    "url": "https://github.com/StartBootstrap/startbootstrap-creative",
+    "commit": "b1762d8c690a2379c078c776dc0830bdd81c6f55",
+    "paths": [
+     "dist",
+     "src"
+    ],
+    "exclude": [
+     "dist/css",
+     "dist/assets"
+    ]
+   },
+   {
+    "name": "onwidget/astrowind",
+    "url": "https://github.com/onwidget/astrowind",
+    "commit": "14e1a691f80548dcc36370847b1a02c0d0b12821",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "bchiang7/v4",
+    "url": "https://github.com/bchiang7/v4",
+    "commit": "539cef0bf60cad438499a69d76dba2c27cc16c9a",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "sveltejs/realworld",
+    "url": "https://github.com/sveltejs/realworld",
+    "commit": "df796708040f5200ec572b28ab7f88ecee5794dd",
+    "paths": [
+     "src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "AbdelmoulaBilel/mosque-website-template",
+    "url": "https://github.com/AbdelmoulaBilel/mosque-website-template",
+    "commit": "9100ccaffab052e7a44004e8ba63e8a33e38e1ae",
+    "paths": [
+     "."
+    ],
+    "exclude": []
+   },
+   {
+    "name": "vuejs/vitepress",
+    "url": "https://github.com/vuejs/vitepress",
+    "commit": "9ef5c7c7c58a90a8de7db6a799c9e8b8e06c257f",
+    "paths": [
+     "src/client/theme-default"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "nhsuk/nhsuk-frontend",
+    "url": "https://github.com/nhsuk/nhsuk-frontend",
+    "commit": "0444dcaf3f4ab40f60558a5c9f9e37e964ca4421",
+    "paths": [
+     "packages/nhsuk-frontend-review/src"
+    ],
+    "exclude": []
+   },
+   {
+    "name": "ministryofjustice/moj-frontend",
+    "url": "https://github.com/ministryofjustice/moj-frontend",
+    "commit": "b4b6e1c1dfcba40e9f58601562e66add1b669f04",
+    "paths": [
+     "docs/_includes",
+     "docs/stylesheets"
+    ],
+    "exclude": []
+   }
   ]
  }
 }

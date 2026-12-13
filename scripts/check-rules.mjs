@@ -46,7 +46,7 @@ const readJson = (...p) => JSON.parse(readFileSync(join(root, ...p), "utf8"));
 const SCOPE = readJson("verify", "scope-fixtures.json");
 const GENERATED = readJson("verify", "generated-fixtures.json");
 const CORPUS = readJson("verify", "corpus.json");
-const HELD_SETS = ["heldout", "review5", "review6", "eval"];
+const HELD_SETS = ["heldout", "review5", "review6", "eval", "eval2"];
 const HELDOUT_REPOS = HELD_SETS.flatMap((s) => CORPUS.sets[s].map((r) => r.name));
 // The tier bar and the label sources are fixed here, in code (REVIEW-5 §4: data the check reads must not set its own bar).
 const MIN_SAMPLE = 5, MAX_FP_RATE = 0.2;
