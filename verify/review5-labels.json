@@ -1,0 +1,3436 @@
+{
+ "_note": "Per-hit labels derived mechanically from REVIEW-5 (independent blind review of b40f65f, 2026-12-11) by scripts/derive-review5-labels.mjs. Each label follows from a category or per-line table the reviewer gave, and the script checks the derived counts equal the reviewer's. The executor added no judgement. Edits change the pinned hash in scripts/check-rules.mjs.",
+ "source": "REVIEW-5 at b40f65f",
+ "rules": {
+  "R-001": [
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:711",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:718",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:728",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:738",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1082",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1092",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1148",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1158",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1214",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1224",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1280",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1290",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1346",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1356",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1412",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1422",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1478",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1488",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1544",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1554",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1610",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1620",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2567",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2577",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2587",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2597",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2607",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2858",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2955",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2962",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2969",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2976",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2983",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2990",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/bottom-sheet/bottom-sheet-demo.ts:71",
+    "text": "<a href=\"#\" mat-list-item (click)=\"handleClick($event)\">",
+    "label": "FP",
+    "clause": "bottom-sheet demo whose click handler calls preventDefault() (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/button/button-demo.html:291",
+    "text": "<a href=\"#\" matIconButton>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/button/button-demo.html:294",
+    "text": "<a href=\"#\" matIconButton color=\"primary\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/button/button-demo.html:297",
+    "text": "<a href=\"#\" matIconButton color=\"accent\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/button/button-demo.html:300",
+    "text": "<a href=\"#\" matIconButton color=\"warn\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/button/button-demo.html:304",
+    "text": "href=\"#\"",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/schematics/ng-generate/navigation/index.spec.ts:233",
+    "text": "expect(template).toContain('<a mat-list-item href=\"#\">Link 1</a>');",
+    "label": "FP",
+    "clause": "test or spec file, not shipped UI (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/tabs/testing/tab-nav-bar-harness.spec.ts:96",
+    "text": "<a href=\"#\" (click)=\"select(0, $event)\" [active]=\"activeLink === 0\" matTabLink>First</a>",
+    "label": "FP",
+    "clause": "test or spec file, not shipped UI (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/tabs/testing/tab-nav-bar-harness.spec.ts:97",
+    "text": "<a href=\"#\" (click)=\"select(1, $event)\" [active]=\"activeLink === 1\" matTabLink>Second</a>",
+    "label": "FP",
+    "clause": "test or spec file, not shipped UI (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/tabs/testing/tab-nav-bar-harness.spec.ts:99",
+    "text": "href=\"#\"",
+    "label": "FP",
+    "clause": "test or spec file, not shipped UI (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:62",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:78",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:105",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\" aria-expanded=\"true\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:183",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:207",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:219",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:230",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:241",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:252",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:258",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:270",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:282",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:294",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:306",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:318",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:326",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:335",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:339",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:343",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "404.html:348",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:77",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:104",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\" aria-expanded=\"true\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:182",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:206",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:218",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:229",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:240",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:251",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:257",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:269",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:281",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:293",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:305",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:317",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:325",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:334",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:338",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:342",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "blank.html:347",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:61",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\" aria-expanded=\"true\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:78",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:105",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:182",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:206",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:218",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:229",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:240",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:251",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:257",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:269",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:281",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:293",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:305",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:317",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:325",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:334",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:338",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:342",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:347",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:381",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-circle\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:384",
+    "text": "<a href=\"#\" class=\"btn btn-success btn-circle\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:387",
+    "text": "<a href=\"#\" class=\"btn btn-info btn-circle\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:390",
+    "text": "<a href=\"#\" class=\"btn btn-warning btn-circle\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:393",
+    "text": "<a href=\"#\" class=\"btn btn-danger btn-circle\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:400",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-circle btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:403",
+    "text": "<a href=\"#\" class=\"btn btn-success btn-circle btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:406",
+    "text": "<a href=\"#\" class=\"btn btn-info btn-circle btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:409",
+    "text": "<a href=\"#\" class=\"btn btn-warning btn-circle btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:412",
+    "text": "<a href=\"#\" class=\"btn btn-danger btn-circle btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:419",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-circle btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:422",
+    "text": "<a href=\"#\" class=\"btn btn-success btn-circle btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:425",
+    "text": "<a href=\"#\" class=\"btn btn-info btn-circle btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:428",
+    "text": "<a href=\"#\" class=\"btn btn-warning btn-circle btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:431",
+    "text": "<a href=\"#\" class=\"btn btn-danger btn-circle btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:449",
+    "text": "<a href=\"#\" class=\"btn btn-google btn-block\"><i class=\"fab fa-google fa-fw\"></i>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:451",
+    "text": "<a href=\"#\" class=\"btn btn-facebook btn-block\"><i",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:470",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:477",
+    "text": "<a href=\"#\" class=\"btn btn-success btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:484",
+    "text": "<a href=\"#\" class=\"btn btn-info btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:491",
+    "text": "<a href=\"#\" class=\"btn btn-warning btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:498",
+    "text": "<a href=\"#\" class=\"btn btn-danger btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:505",
+    "text": "<a href=\"#\" class=\"btn btn-secondary btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:512",
+    "text": "<a href=\"#\" class=\"btn btn-light btn-icon-split\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:520",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-icon-split btn-sm\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "buttons.html:527",
+    "text": "<a href=\"#\" class=\"btn btn-primary btn-icon-split btn-lg\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:61",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\" aria-expanded=\"true\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:78",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:105",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:182",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:206",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:218",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:229",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:240",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:251",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:257",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:269",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:281",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:293",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:305",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:317",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:325",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:334",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:338",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:342",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:347",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:491",
+    "text": "<a class=\"dropdown-toggle\" href=\"#\" role=\"button\" id=\"dropdownMenuLink\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:498",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:499",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "cards.html:501",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:77",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:181",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:205",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:217",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:228",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:239",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:250",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:256",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:268",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:280",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:292",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:304",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:316",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:324",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:333",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:337",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:341",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "charts.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:77",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:188",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:212",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:224",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:235",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:246",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:257",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:263",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:275",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:287",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:299",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:311",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:323",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:331",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:340",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:344",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:348",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:353",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:371",
+    "text": "<a href=\"#\" class=\"d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm\"><i",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:474",
+    "text": "<a class=\"dropdown-toggle\" href=\"#\" role=\"button\" id=\"dropdownMenuLink\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:481",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:482",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:484",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:505",
+    "text": "<a class=\"dropdown-toggle\" href=\"#\" role=\"button\" id=\"dropdownMenuLink\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:512",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:513",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "index.html:515",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:64",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:80",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:107",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:186",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:210",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:222",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:233",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:244",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:255",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:261",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:273",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:285",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:297",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:309",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:321",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:329",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:338",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:342",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "tables.html:351",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:77",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:181",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:205",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:217",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:228",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:239",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:250",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:256",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:268",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:280",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:292",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:304",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:316",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:324",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:333",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:337",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:341",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:384",
+    "text": "<a class=\"navbar-brand\" href=\"#\">Navbar</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:387",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"navbarDropdown\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:394",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:395",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:397",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:424",
+    "text": "<a class=\"navbar-brand\" href=\"#\">Navbar</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:427",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"navbarDropdown\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:434",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:435",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:437",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:451",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:452",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-animation.html:453",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:77",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:181",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:205",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:217",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:228",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:239",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:250",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:256",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:268",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:280",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:292",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:304",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:316",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:324",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:333",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:337",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:341",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-border.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:77",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:181",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:205",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:217",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:228",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:239",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:250",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:256",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:268",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:280",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:292",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:304",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:316",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:324",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:333",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:337",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:341",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-color.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:61",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseTwo\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:77",
+    "text": "<a class=\"nav-link\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapseUtilities\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:104",
+    "text": "<a class=\"nav-link collapsed\" href=\"#\" data-toggle=\"collapse\" data-target=\"#collapsePages\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:181",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"searchDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:205",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"alertsDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:217",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:228",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:239",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:250",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Show All Alerts</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:256",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"messagesDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:268",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:280",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:292",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:304",
+    "text": "<a class=\"dropdown-item d-flex align-items-center\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:316",
+    "text": "<a class=\"dropdown-item text-center small text-gray-500\" href=\"#\">Read More Messages</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:324",
+    "text": "<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"userDropdown\" role=\"button\"",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:333",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:337",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:341",
+    "text": "<a class=\"dropdown-item\" href=\"#\">",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:346",
+    "text": "<a class=\"dropdown-item\" href=\"#\" data-toggle=\"modal\" data-target=\"#logoutModal\">",
+    "label": "FP",
+    "clause": "Bootstrap JS toggle (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:416",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:417",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Another action</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "StartBootstrap/startbootstrap-sb-admin-2",
+    "sha": "f0309881ef82794a1bd6257cd321801bc38a0f3d",
+    "at": "utilities-other.html:418",
+    "text": "<a class=\"dropdown-item\" href=\"#\">Something else here</a>",
+    "label": "TP",
+    "clause": "placeholder link that does nothing (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "jgthms/bulma",
+    "sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+    "at": "docs/library/debug/debug.html:1989",
+    "text": "<a class=\"navbar-item\" href=\"\"> Home </a>",
+    "label": "TP",
+    "clause": "empty href, a real dead link (REVIEW-5 §2)"
+   }
+  ],
+  "R-009": [
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/cdk/accordion/cdk-accordion-overview/cdk-accordion-overview-example.html:24",
+    "text": "Lorem ipsum dolor, sit amet, consectetur adipisicing elit. Perferendis excepturi incidunt ipsum",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/list/list-variants/list-variants-example.html:55",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/sidenav/sidenav-autosize/sidenav-autosize-example.html:5",
+    "text": "<p>Lorem, ipsum dolor sit amet consectetur.</p>",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/sidenav/sidenav-responsive/sidenav-responsive-example.ts:24",
+    "text": "`Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/sort/sort-custom-icon/sort-custom-icon-example.html:15",
+    "text": "<td>Lorem, ipsum dolor sit amet.</td>",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/sort/sort-custom-icon/sort-custom-icon-example.html:16",
+    "text": "<td>Lorem, ipsum dolor sit amet.</td>",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/components-examples/material/tabs/tab-group-drag-drop/tab-group-drag-drop-example.html:20",
+    "text": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quidem perspiciatis in delectus",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/cdk-menu/cdk-menu-demo.html:98",
+    "text": "Lucas ipsum dolor sit amet maul jade jawa ben wookiee binks lando jinn baba tatooine. Jade biggs",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/theme/theme-demo.html:193",
+    "text": "<div class=\"demo-typography-text\" [style.font]=\"'var(--mat-sys-' + category + '-' + size + ')'\">Lorem ipsum dolor</div>",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/dev-app/typography/typography-demo.html:14",
+    "text": "Lucas ipsum dolor sit amet coruscant fisto hutt dantooine darth binks amidala kessel grievous",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/dialog/dialog.spec.ts:2513",
+    "text": "<mat-dialog-content>Lorem ipsum dolor sit amet.</mat-dialog-content>",
+    "label": "FP",
+    "clause": "test fixture (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/dialog/dialog.spec.ts:2548",
+    "text": "<mat-dialog-content>Lorem ipsum dolor sit amet.</mat-dialog-content>",
+    "label": "FP",
+    "clause": "test fixture (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/material/expansion/expansion.spec.ts:591",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores officia, aliquam dicta",
+    "label": "FP",
+    "clause": "test fixture (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/universal-app/kitchen-sink/kitchen-sink.html:322",
+    "text": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque assumenda doloribus, rerum",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/universal-app/kitchen-sink/kitchen-sink.html:342",
+    "text": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum facere quasi natus rerum",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "angular/components",
+    "sha": "9c701cd796655e64093acb8510acf01068de2600",
+    "at": "src/universal-app/kitchen-sink/kitchen-sink.html:358",
+    "text": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi animi saepe, optio sequi",
+    "label": "TP",
+    "clause": "demo filler shipped in docs (REVIEW-5 §1)"
+   }
+  ],
+  "R-022": [
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "assets/js/index.js:359",
+    "text": "'color-option w-full aspect-square rounded-xl transition-all hover:scale-110 group';",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:297",
+    "text": "class=\"group relative inline-flex items-center gap-3 bg-gradient-to-l from-primary to-secondary px-8 py-4 rounded-2xl text-lg font-bold text-white overflow-hidden transition-all duration-300 hover:-translate-y-1\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:309",
+    "text": "class=\"group inline-flex items-center gap-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all duration-300 ho",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:603",
+    "text": "class=\"bg-slate-900 dark:bg-slate-950 rounded-2xl overflow-hidden shadow-2xl border border-slate-700 hover:shadow-primary/20 hover:border-slate-600 transition-all duration-500 transform hover:-translate-y-1\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:780",
+    "text": "class=\"bg-white dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-primary transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:808",
+    "text": "class=\"bg-slate-50 dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-secondary transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:836",
+    "text": "class=\"bg-slate-50 dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-accent transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:864",
+    "text": "class=\"bg-white dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-primary transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:892",
+    "text": "class=\"bg-slate-50 dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-secondary transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:920",
+    "text": "class=\"bg-slate-50 dark:bg-slate-800/30 backdrop-blur-sm rounded-2xl p-8 border border-slate-300 dark:border-slate-700 hover:border-accent transition-all duration-300 hover:transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:1656",
+    "text": "class=\"inline-block bg-linear-to-r from-primary to-secondary px-12 py-4 rounded-xl text-lg font-bold text-white hover:-translate-y-1 transition-all duration-300\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2294",
+    "text": "class=\"absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 dark:bg-slate-800/90 hover:bg-primary text-slate-900 dark:text-white w-12 h-12 rounded-full hidden md:flex items-center justify-center transition",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2302",
+    "text": "class=\"absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 dark:bg-slate-800/90 hover:bg-primary text-slate-900 dark:text-white w-12 h-12 rounded-full hidden md:flex items-center justify-center transition",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2317",
+    "text": "class=\"carousel-indicator w-3 h-3 rounded-full bg-slate-400 bg-accent transition-all duration-300 hover:scale-125 cursor-pointer\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2325",
+    "text": "class=\"carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2333",
+    "text": "class=\"carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2341",
+    "text": "class=\"carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2477",
+    "text": "class=\"group block bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-primary hover:shadow-lg hover:-translate-y-1 transition-all duration-300\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2506",
+    "text": "class=\"group block bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-secondary hover:shadow-lg hover:-translate-y-1 transition-all duration-300\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2568",
+    "text": "class=\"w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2578",
+    "text": "class=\"w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2588",
+    "text": "class=\"w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2598",
+    "text": "class=\"w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2608",
+    "text": "class=\"w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2812",
+    "text": "class=\"w-full bg-linear-to-r from-primary to-secondary py-4 rounded-xl text-lg font-bold text-white hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105\"",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:2859",
+    "text": "class=\"inline-flex items-center gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-4 rounded-xl transition-all duration-300 hover:border-primary hover:shadow-lg hover:-translate-y-1 gr",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:3015",
+    "text": "class=\"fixed left-8 bottom-8 bg-gradient-to-tr from-primary to-accent hover:from-secondary hover:to-primary text-white w-14 h-14 rounded-full shadow-lg hover:shadow-2xl hover:shadow-primary/50 flex items-center justify-c",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "src/theme/blog-post.ts:61",
+    "text": "avatar: 'inline-flex transform transition-transform ease-out motion-reduce:transition-none hover:scale-115 rounded-full outline-primary/25 focus-visible:outline-3'",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 §2)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "src/theme/input-rating.ts:71",
+    "text": "item: 'hover:scale-110'",
+    "label": "TP",
+    "clause": "hover effect on the hovered element itself (REVIEW-5 §2)"
+   }
+  ],
+  "R-031": [
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:3073",
+    "text": "class=\"text-sm font-bold text-slate-500 dark:text-slate-400 mb-4 uppercase tracking-wider flex items-center gap-2\"",
+    "label": "FP",
+    "clause": "a section heading, not an eyebrow (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "Abdelrahman968/Portfolio-Route",
+    "sha": "37471c38bfa96d1b4241756c6a3f27ce183ea784",
+    "at": "index.html:3151",
+    "text": "class=\"text-sm font-bold text-slate-500 dark:text-slate-400 mb-4 uppercase tracking-wider flex items-center gap-2\"",
+    "label": "FP",
+    "clause": "a section heading, not an eyebrow (REVIEW-5 new sources)"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "docs/app/components/page/PageSectionHeading.vue:19",
+    "text": "<h2 v-if=\"title\" class=\"text-xs text-muted whitespace-nowrap tracking-widest font-medium uppercase truncate\">",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "docs/app/components/page/PageStats.vue:27",
+    "text": "<span class=\"text-[9px] sm:text-[11.5px] font-medium uppercase tracking-[.09em] text-muted whitespace-nowrap\">",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "docs/app/components/playground/PlaygroundSavingsTargets.vue:21",
+    "text": "<span class=\"text-xs uppercase tracking-wide text-muted\">{{ target.label }}</span>",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:11",
+    "text": "headline: 'text-center font-mono font-medium text-xs text-primary uppercase tracking-[0.12em]',",
+    "label": "TP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "nuxt/ui",
+    "sha": "df2612e46945d65506b07721d36f841af78ab5d1",
+    "at": "docs/app/components/theme-studio/view/ThemeStudioViewLanding.vue:296",
+    "text": "description: 'font-mono text-xs uppercase tracking-[0.06em] text-dimmed mt-3'",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   }
+  ],
+  "R-018": [
+   {
+    "by": "REVIEW-5",
+    "repo": "fadyehabamer/RTL-simple-CV",
+    "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+    "at": "css/style.css:77",
+    "text": "margin-left: 60px;",
+    "label": "TP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "fadyehabamer/RTL-simple-CV",
+    "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+    "at": "css/style.css:96",
+    "text": "text-align: right;",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "fadyehabamer/RTL-simple-CV",
+    "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+    "at": "css/style.css:114",
+    "text": "margin-left: 10px;",
+    "label": "TP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "fadyehabamer/RTL-simple-CV",
+    "sha": "dab6bf42b735968444b9304cf231205c99a6d302",
+    "at": "index.html:23",
+    "text": "<div class=\"cv-header-box mr-5 \" >",
+    "label": "TP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "AliOsm/alirator",
+    "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "at": "style.css:401",
+    "text": ".content [dir=\"ltr\"] { direction: ltr; text-align: left; font-family: var(--font-en); }",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "AliOsm/alirator",
+    "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "at": "style.css:402",
+    "text": ".content [dir=\"rtl\"] { direction: rtl; text-align: right; font-family: var(--font-ar); }",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "AliOsm/alirator",
+    "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "at": "style.css:620",
+    "text": "right: 8px;",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   },
+   {
+    "by": "REVIEW-5",
+    "repo": "AliOsm/alirator",
+    "sha": "2f57ac777c1a18c7fcc9a2f6e7bf38a49f4d656f",
+    "at": "style.css:654",
+    "text": "text-align: left;",
+    "label": "FP",
+    "clause": "REVIEW-5 §2 per-line table"
+   }
+  ]
+ }
+}

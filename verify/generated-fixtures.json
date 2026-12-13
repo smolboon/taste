@@ -1,0 +1,109 @@
+{
+ "_note": "Fixtures for isGenerated and isTestFile in scripts/rules-lib.mjs, checked by scripts/check-rules.mjs. Texts are short synthetic heads written for this file; 'like' names the real file each case stands for (REVIEW-5 §5), so the case can be re-checked against the source.",
+ "cases": [
+  {
+   "name": "WordPress theme header on an authored stylesheet",
+   "like": "Automattic/_s@a783f97 style.css",
+   "path": "style.css",
+   "text": "/*!\nTheme Name: Example\nAuthor: Example\nDescription: a starter theme\n*/\n\n/*! normalize.css v8.0.1 | MIT License */\nhtml { line-height: 1.15; }\n.site-header { margin-right: 1em; }",
+   "generated": false
+  },
+  {
+   "name": "rtlcss build of an authored theme stylesheet",
+   "like": "Automattic/_s@a783f97 style-rtl.css",
+   "path": "style-rtl.css",
+   "text": "/*!\nTheme Name: Example\nAuthor: Example\n*/\n.alignleft { float: right; margin-left: 1.5em; }",
+   "generated": false
+  },
+  {
+   "name": "Sass entry file with a project licence banner",
+   "like": "colorlibhq/AdminLTE@3bd60e3 src/scss/adminlte.scss",
+   "path": "src/scss/adminlte.scss",
+   "text": "/*!\n *   ExampleAdmin v4.0.0\n *   License: Open source - MIT\n */\n@import \"bootstrap/scss/functions\";\n@import \"app-sidebar\";",
+   "generated": false
+  },
+  {
+   "name": "a build config with a project banner",
+   "like": "colorlibhq/AdminLTE@3bd60e3 src/config/rollup.config.js",
+   "path": "src/config/rollup.config.js",
+   "text": "const banner = `/*!\n * ExampleAdmin v4.0.0\n */`\nexport default { banner }",
+   "generated": false
+  },
+  {
+   "name": "vendored normalize partial",
+   "like": "Automattic/_s@a783f97 sass/generic/_normalize.scss",
+   "path": "sass/generic/_normalize.scss",
+   "text": "/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */\nhtml { line-height: 1.15; }",
+   "generated": true
+  },
+  {
+   "name": "compiled Tailwind output",
+   "like": "Abdelrahman968/Portfolio-Route@37471c3 assets/css/style.css",
+   "path": "assets/css/style.css",
+   "text": "/*! tailwindcss v4.1.17 | MIT License | https://tailwindcss.com */\n@layer properties { }",
+   "generated": true
+  },
+  {
+   "name": "theme bundle that embeds compiled Bootstrap",
+   "like": "StartBootstrap/startbootstrap-sb-admin-2@f030988 css/sb-admin-2.css",
+   "path": "css/sb-admin-2.css",
+   "text": "/*!\n * Example Admin v4.1.4\n * Licensed under MIT\n */\n\n/*!\n * Bootstrap v4.6.0 (https://getbootstrap.com/)\n */\n:root { --blue: #4e73df; }",
+   "generated": true
+  },
+  {
+   "name": "minified file by name",
+   "like": "StartBootstrap/startbootstrap-sb-admin-2@f030988 css/sb-admin-2.min.css",
+   "path": "css/app.min.css",
+   "text": ".a{margin-left:1px}",
+   "generated": true
+  },
+  {
+   "name": "banner on a minified file with no .min name",
+   "like": "a one-line build output",
+   "path": "css/app.css",
+   "text": "/*! app v1 */\n.c0{margin:0}.c1{margin:0}.c2{margin:0}.c3{margin:0}.c4{margin:0}.c5{margin:0}.c6{margin:0}.c7{margin:0}.c8{margin:0}.c9{margin:0}.c10{margin:0}.c11{margin:0}.c12{margin:0}.c13{margin:0}.c14{margin:0}.c15{margin:0}.c16{margin:0}.c17{margin:0}.c18{margin:0}.c19{margin:0}.c20{margin:0}.c21{margin:0}.c22{margin:0}.c23{margin:0}.c24{margin:0}.c25{margin:0}.c26{margin:0}.c27{margin:0}.c28{margin:0}.c29{margin:0}.c30{margin:0}.c31{margin:0}.c32{margin:0}.c33{margin:0}.c34{margin:0}.c35{margin:0}.c36{margin:0}.c37{margin:0}.c38{margin:0}.c39{margin:0}.c40{margin:0}.c41{margin:0}.c42{margin:0}.c43{margin:0}.c44{margin:0}.c45{margin:0}.c46{margin:0}.c47{margin:0}.c48{margin:0}.c49{margin:0}.c50{margin:0}.c51{margin:0}.c52{margin:0}.c53{margin:0}.c54{margin:0}.c55{margin:0}.c56{margin:0}.c57{margin:0}.c58{margin:0}.c59{margin:0}.c60{margin:0}.c61{margin:0}.c62{margin:0}.c63{margin:0}.c64{margin:0}.c65{margin:0}.c66{margin:0}.c67{margin:0}.c68{margin:0}.c69{margin:0}.c70{margin:0}.c71{margin:0}.c72{margin:0}.c73{margin:0}.c74{margin:0}.c75{margin:0}.c76{margin:0}.c77{margin:0}.c78{margin:0}.c79{margin:0}.c80{margin:0}.c81{margin:0}.c82{margin:0}.c83{margin:0}.c84{margin:0}.c85{margin:0}.c86{margin:0}.c87{margin:0}.c88{margin:0}.c89{margin:0}.c90{margin:0}.c91{margin:0}.c92{margin:0}.c93{margin:0}.c94{margin:0}.c95{margin:0}.c96{margin:0}.c97{margin:0}.c98{margin:0}.c99{margin:0}.c100{margin:0}.c101{margin:0}.c102{margin:0}.c103{margin:0}.c104{margin:0}.c105{margin:0}.c106{margin:0}.c107{margin:0}.c108{margin:0}.c109{margin:0}.c110{margin:0}.c111{margin:0}.c112{margin:0}.c113{margin:0}.c114{margin:0}.c115{margin:0}.c116{margin:0}.c117{margin:0}.c118{margin:0}.c119{margin:0}",
+   "generated": true
+  },
+  {
+   "name": "plain authored stylesheet, no banner",
+   "like": "any",
+   "path": "css/style.css",
+   "text": "/* site styles */\n.x { margin-left: 4px; }",
+   "generated": false
+  }
+ ],
+ "testFiles": [
+  {
+   "path": "src/material/dialog/dialog.spec.ts",
+   "test": true
+  },
+  {
+   "path": "src/material/tabs/testing/tab-nav-bar-harness.spec.ts",
+   "test": true
+  },
+  {
+   "path": "src/app/__tests__/nav.tsx",
+   "test": true
+  },
+  {
+   "path": "packages/ui/test/button.vue",
+   "test": true
+  },
+  {
+   "path": "src/Button.test.jsx",
+   "test": true
+  },
+  {
+   "path": "src/components-examples/material/list/list-variants-example.html",
+   "test": false
+  },
+  {
+   "path": "src/contest/index.html",
+   "test": false
+  },
+  {
+   "path": "src/latest/page.tsx",
+   "test": false
+  }
+ ]
+}

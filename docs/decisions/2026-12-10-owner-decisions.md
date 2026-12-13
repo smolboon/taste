@@ -69,3 +69,37 @@ REVIEW-4 (blind, on five sources outside the tuning corpus) scored #4 at 5.0: gr
 - **Labels and recall.** `verify/tuning-labels.json` stores per-hit labels (location, label, clause, labeller) for the tuning set. `verify/heldout-labels.json` stores REVIEW-4's counts, plus per-hit labels where its counts fix them. `verify/recall-seeds.json` (the executor's seeds) and `verify/recall-seeds-review4.json` (the reviewer's seeds) measure seeded recall; `scripts/rule-quality.mjs` prints the table.
 - **Checker.** `verify/scope-fixtures.json` runs whole tiny projects through the sweep's own scanner, so file-scope and project-scope clears and gates are tested end to end. The self-test strips `\b` from the gate and expects a failure, and also covers tier promotion without labels, a held-out fixture source, and scope downgrades (31 mutations).
 
+## D-018 REVIEW-5 fixes: R-001 back to candidate, a tier bar the data cannot move, authored CSS scanned, comment-aware gates (2026-12-12)
+
+REVIEW-5 (blind, at `b40f65f`) scored #4 at 5.0 and named five problems. Owner instruction: fix them on a branch off `main`, one change file per fix.
+- **R-001 (T-007).** A new clause, *cleared in the same tag by*, reads the whole element around a hit (from its `<` to its `>`, across lines). R-001 is cleared by a JS hook on the element: `data-toggle`, `data-bs-*`, `role="button"`, `aria-controls`, an inline click handler (`onclick`, `on:click`, `@click`, `v-on:click`, `(click)`), or a `dropdown-toggle` class. Test, spec and testing-harness files are scanned, but their hits are marked cleared (`why: test`) for every rule. The §8 Check cell names the same exemptions and says to look for a script that binds a click elsewhere. **R-001 is `grep-candidate` again.** On REVIEW-5's labels it is 98 FP in 328 labelled lines (30%). The exemption clears all 98 on those sources, but it was built from the same labels, so it is in-sample and does not count as evidence. Promotion needs a fresh blind sample.
+- **Tier bar (T-008).** `MIN_SAMPLE = 5` and `MAX_FP_RATE = 0.20` are constants in `scripts/check-rules.mjs`, and a label file that sets either fails. Only per-hit labels count. Each needs:
+  - a reviewer listed in code (REVIEW-4: `heldout`; REVIEW-5: `heldout` and `review5`);
+  - a repo in a set that reviewer labelled blind;
+  - the repo's pinned SHA;
+  - a `file:line`;
+  - line text that the current pattern matches.
+
+  The checker ignores `sample`, `fp`, `pattern` and `patternChange`. Clears added after labelling do not remove labelled lines from the count. Each label file is pinned by sha256 in code, so a label edit shows up as a code change. With the corpus present, every labelled line is read at its pinned commit and must still hold the labelled text. `--require-corpus` makes that mandatory, and the new blocking CI job `label-provenance` runs it.
+  - `verify/review5-labels.json` comes from `scripts/derive-review5-labels.mjs`. That script turns REVIEW-5's named categories and per-line tables into per-hit labels, and refuses to write unless the derived counts equal the reviewer's. The executor added no judgement.
+  - REVIEW-4's R-009 labels are derived the same way: its count was 1 FP in 8, and it named the FP's cause.
+  - R-009 stays a finding at 4 FP in 24 (17%).
+- **Generated files (T-009).** A `/*!` banner alone no longer skips a file. A file is skipped only if one of these holds:
+  - its opening banner names a third-party library (normalize, minireset, Bootstrap, Tailwind, Bulma, Foundation, Font Awesome, jQuery and a few others);
+  - it has a line over 1,000 characters (minified);
+  - it embeds a CSS framework's banner further down (a compiled bundle).
+
+  `_s/style.css`, `_s/style-rtl.css`, `_s/sass/style.scss` and AdminLTE's `src/scss` entry files are now scanned; the vendored normalize partial, compiled Tailwind output and SB Admin 2's Bootstrap bundle are still skipped. The cases are fixtures in `verify/generated-fixtures.json`.
+- **Gates and comments (T-010).** `codeLines()` blanks comments before gates and file or project clears read the text:
+  - block comments (`/* */`, `<!-- -->`), wherever they open and close;
+  - line comments in scripts and Sass.
+
+  Gates also skip the bodies of JS template literals. File and project clears still read template literals, because CSS-in-JS and class strings there are real code.
+- **Fetch (T-011).** `corpus-sweep --fetch` re-clones a checkout that:
+  - has no commit;
+  - sits at the wrong HEAD;
+  - has the wrong sparse paths;
+  - has missing or modified tracked files.
+
+  It retries network errors, verifies the pinned SHA, and fails loudly (exit 1) when a pinned source yields 0 frontend files. The sweep refuses to run on a bad checkout.
+

@@ -21,7 +21,7 @@ node scripts/check-outline.mjs          # sections 1-11 in order, credits, R-nnn
 node scripts/check-outline.mjs --self-test   # 6 mutations that must be rejected
 node scripts/check-rules.mjs --require-rg  # §8 rules: sequential IDs, methods fit checks, severity matches impact, every grep pattern passes its fixtures (JS and ripgrep)
 node scripts/check-rules.mjs --self-test   # 31 mutations that must be rejected
-node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo (tuning and held-out sets)
+node scripts/corpus-sweep.mjs --fetch --set all && node scripts/corpus-sweep.mjs --set heldout   # report only: hits per rule per repo (tuning, held-out and review5 sets); --fetch re-clones a broken checkout and fails on 0 files
 node scripts/rule-quality.mjs           # report only: per-rule precision (tuning vs held-out) and seeded recall
 scripts/fetch-upstream.sh               # read-only pinned clones into .upstream/ (gitignored)
 node scripts/check-overlap.mjs          # no shared 8-word run with either upstream; license blocks in §11 must equal licenses/*

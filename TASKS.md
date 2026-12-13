@@ -186,3 +186,8 @@ flowchart LR
 | T-004 | Phase 4 - checks as numbered text rules | S1.C5 | integration | P1 | M | draft | T-003 | taste.md §8 | none | none |
 | T-005 | Phase 5 - eval, trim, release v0.1 | S1 | integration | P2 | M | draft | T-004 | taste.md, evals/ | none | none |
 | T-006 | Build loop verification scripts (gate, project-map) | S2 | integration | P2 | M | draft | T-001 | scripts/verify/ | none | none |
+| T-007 | R-001 JS-control exemption, test-file skip, tier decision (REVIEW-5 §1) | S1.C5 | integration | P1 | S | in-review | T-004 | taste.md §8, scripts/rules-lib.mjs | Taste executor | draft PR (review5 fixes) |
+| T-008 | Tier bar in code, per-hit label provenance, M1-M3 mutations (REVIEW-5 §4) | S2.C6 | integration | P1 | S | in-review | T-004 | scripts/check-rules.mjs, verify/*labels.json | Taste executor | draft PR (review5 fixes) |
+| T-009 | Narrow the /*! generated-file skip (REVIEW-5 §5) | S2.C6 | integration | P2 | S | in-review | T-004 | scripts/rules-lib.mjs | Taste executor | draft PR (review5 fixes) |
+| T-010 | Strip block comments and template literals before gating (REVIEW-5 §6) | S2.C6 | integration | P2 | S | in-review | T-004 | scripts/rules-lib.mjs | Taste executor | draft PR (review5 fixes) |
+| T-011 | corpus-sweep --fetch recovery and 0-file failure (REVIEW-5 P3) | S2.C6 | integration | P3 | S | in-review | T-004 | scripts/corpus-sweep.mjs | Taste executor | draft PR (review5 fixes) |
