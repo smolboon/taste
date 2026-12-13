@@ -4,7 +4,7 @@
 //   node scripts/check-rules.mjs --require-rg   fail if ripgrep is missing (CI uses this)
 //   node scripts/check-rules.mjs --self-test    negative controls: each mutation below must make the check fail
 //   node scripts/check-rules.mjs --require-corpus  fail unless every labelled file:line was read from .corpus at its pinned commit (CI)
-//   node scripts/check-rules.mjs --print-label-pins  print the sha256 of each label file (to update LABEL_SHA256 with a label change)
+//   node scripts/check-rules.mjs --print-label-pins  print each label file's sha256 and per-rule [TP, FP] counts (to update LABEL_PINS with a label change)
 // Checks:
 //  - structure: 7 cells, IDs R-nnn unique and sequential from R-001, 40 to 60 rules, method grep/measure/judge, severity P0-P3,
 //    no dangling R-nnn reference, every rule listed exactly once in the §2.3 index, the two bans cited in §2.1 are the "No exceptions" rows;
@@ -22,7 +22,11 @@
 //    n >= MIN_SAMPLE and FP share <= MAX_FP_RATE, both fixed in this file. Only labels with verifiable provenance count: a
 //    listed reviewer, a repo in a held-out set that reviewer saw, the repo's pinned SHA, a file:line, and line text that the
 //    rule's current pattern matches (clears added later do not remove a labelled line from the count). Each label file is
-//    pinned by sha256 below, so a label edit is a visible code change. With the corpus present (CI fetches it; --require-corpus
+//    pinned by sha256 below together with the reviewer's TP/FP count per rule, so a label edit is a visible code change and a
+//    script that flips labels and re-pins only the hash still fails. Each label carries `ph`, the hash of the pattern it was
+//    made on, and counts only while the rule's pattern still hashes to it: narrowing or widening a pattern drops its labels.
+//    One line, one label: a (rule, repo, sha, file:line) seen twice is rejected, whoever wrote it. RESIDUAL LIMIT, stated plainly:
+//    labels, hash and counts changed together in one commit pass; see LABEL_PINS. With the corpus present (CI fetches it; --require-corpus
 //    makes it mandatory) every labelled file:line is read at the pinned commit and must still hold the labelled text.
 //    Aggregate fields (sample, fp, pattern, patternChange) and any threshold keys in the label files are ignored or rejected;
 //  - end to end: every case in verify/scope-fixtures.json (tiny projects) yields the stated number of reported hits through
@@ -32,7 +36,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { METHODS, SEV, isGrep, isComment, isGenerated, isTestFile, scanProject, section8, rows, patternOf, clearsOf, gateOf, compile } from "./rules-lib.mjs";
+import { METHODS, SEV, isGrep, isComment, isGenerated, isTestFile, rtlTwin, patternHash, scanProject, section8, rows, patternOf, clearsOf, gateOf, compile } from "./rules-lib.mjs";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const hasRg = spawnSync("rg", ["--version"]).status === 0;
@@ -42,19 +46,33 @@ const readJson = (...p) => JSON.parse(readFileSync(join(root, ...p), "utf8"));
 const SCOPE = readJson("verify", "scope-fixtures.json");
 const GENERATED = readJson("verify", "generated-fixtures.json");
 const CORPUS = readJson("verify", "corpus.json");
-const HELD_SETS = ["heldout", "review5"];
+const HELD_SETS = ["heldout", "review5", "review6"];
 const HELDOUT_REPOS = HELD_SETS.flatMap((s) => CORPUS.sets[s].map((r) => r.name));
 // The tier bar and the label sources are fixed here, in code (REVIEW-5 §4: data the check reads must not set its own bar).
 const MIN_SAMPLE = 5, MAX_FP_RATE = 0.2;
-const REVIEWERS = { "REVIEW-4": ["heldout"], "REVIEW-5": ["heldout", "review5"] };
-const LABEL_FILES = ["verify/heldout-labels.json", "verify/review5-labels.json"];
-const LABEL_SHA256 = {
-  "verify/heldout-labels.json": "b7d0d11e396b4ad522849476f009eab077fae2703c1e821093551f661914b987",
-  "verify/review5-labels.json": "fcf9b112af4954a820a4712226d816ac6e3252130d8ae0927a76fa6ebb4d285d",
+// The labeller string says how a label came to be, so a derived label never reads as a hand label (REVIEW-6 §Ask 1).
+const REVIEWERS = {
+  "REVIEW-4 (derived from counts)": ["heldout"],
+  "REVIEW-5 (derived from categories)": ["heldout", "review5"],
+  "REVIEW-6 (reviewer's labeller)": ["review6"],
+  "REVIEW-6 (derived from categories and counts)": ["review6"],
+  "REVIEW-6 (correction of REVIEW-4)": ["heldout"],
+};
+const LABEL_FILES = ["verify/heldout-labels.json", "verify/review5-labels.json", "verify/review6-labels.json"];
+// Per label file: sha256 of its labelled records (rule, labeller, ph, repo, sha, file:line, text, label) and the reviewer's
+// TP/FP count per rule. A flipped label changes the hash and the counts, so a script that re-pins only the hash still fails.
+// RESIDUAL LIMIT: someone who edits labels, hash and counts together in one commit passes every check here. The edit is a
+// visible change to this file, and CI re-reads each labelled line at its pinned commit, but nothing in the code can tell a
+// true label from a false one. Only review of the diff, or a required status check plus code owners on main, stops that.
+const LABEL_PINS = {
+  "verify/heldout-labels.json": { sha256: "71a1b9ea05f8618b409ff8a5277d244de118bc1be1f20de127204c9c3f83fb28", counts: {"R-001":[4,4],"R-003":[1,0],"R-004":[0,10],"R-005":[1,0],"R-006":[3,0],"R-007":[2,0],"R-009":[7,1],"R-012":[2,0],"R-013":[2,0],"R-016":[2,0],"R-019":[1,0],"R-022":[0,5],"R-024":[1,0],"R-026":[0,1],"R-029":[1,0]} },
+  "verify/review5-labels.json": { sha256: "b7e1592f1bd0ada5c251d960d9addd8c8c5353f063c706cb95364db37e8b8430", counts: {"R-001":[222,98],"R-009":[13,3],"R-022":[29,0],"R-031":[1,6],"R-018":[3,5]} },
+  "verify/review6-labels.json": { sha256: "47aabfe329dfa44781c618276972651f055a9e3da2e998004aac6ebc9693c81e", counts: {"R-001":[1417,87],"R-009":[162,45]} },
 };
 const LABELS = Object.fromEntries(LABEL_FILES.map((f) => [f, readJson(...f.split("/"))]));
 const labelRecords = (doc) => Object.entries(doc.rules ?? {}).flatMap(([rule, v]) => (Array.isArray(v) ? v : v.hits ?? []).map((h) => ({ rule, ...h })));
-export const labelDigest = (doc) => createHash("sha256").update(JSON.stringify(labelRecords(doc).filter((h) => h.label).map((h) => [h.rule, h.by, h.repo, h.sha, h.at, h.text, h.label]).sort())).digest("hex");
+export const labelDigest = (doc) => createHash("sha256").update(JSON.stringify(labelRecords(doc).filter((h) => h.label).map((h) => [h.rule, h.by, h.ph, h.repo, h.sha, h.at, h.text, h.label]).sort())).digest("hex");
+export const labelCounts = (doc) => { const c = {}; for (const h of labelRecords(doc).filter((x) => x.label)) { c[h.rule] ??= [0, 0]; c[h.rule][h.label === "FP" ? 1 : 0]++; } return c; };
 const pinOf = Object.fromEntries(Object.entries(CORPUS.sets).flatMap(([set, rs]) => rs.map((r) => [r.name, { set, commit: r.commit }])));
 const corpusLines = new Map();
 function corpusLine(repo, sha, file, line) { // undefined when the corpus checkout at that SHA is not present
@@ -71,15 +89,20 @@ function rgHit(pattern, line) {
 }
 const portable = (p) => !/\(\?[=!<]|\\[1-9]/.test(p);
 
-export function evaluate(taste, fixtures, meta, { useRg = hasRg, labels = LABELS, pins = LABEL_SHA256, scope = SCOPE, generated = GENERATED, isGen = isGenerated, scanOpts = {}, requireCorpus = false, readLine = corpusLine } = {}) {
+export function evaluate(taste, fixtures, meta, { useRg = hasRg, labels = LABELS, pins = LABEL_PINS, scope = SCOPE, generated = GENERATED, isGen = isGenerated, scanOpts = {}, requireCorpus = false, readLine = corpusLine } = {}) {
   const fails = [];
   // label files: fixed bar, pinned content, provenance per labelled hit
-  const evidence = [];
+  const evidence = [], seen = new Map();
   for (const [f, doc] of Object.entries(labels)) {
     for (const k of ["minSample", "maxFpRate", "minsample", "maxFP"]) if (k in doc) fails.push(`${f}: "${k}" is set in the label file; the tier bar is fixed in scripts/check-rules.mjs`);
     const dg = labelDigest(doc);
-    if (pins[f] !== dg) fails.push(`${f}: labels changed (sha256 ${dg.slice(0, 12)}, pinned ${String(pins[f]).slice(0, 12)}); a label change must update LABEL_SHA256 in scripts/check-rules.mjs and name its review`);
+    if (pins[f]?.sha256 !== dg) fails.push(`${f}: labels changed (sha256 ${dg.slice(0, 12)}, pinned ${String(pins[f]?.sha256).slice(0, 12)}); a label change must update LABEL_PINS in scripts/check-rules.mjs and name its review`);
+    const cnt = labelCounts(doc);
+    for (const rule of new Set([...Object.keys(cnt), ...Object.keys(pins[f]?.counts ?? {})])) { const a = JSON.stringify(cnt[rule] ?? [0, 0]), b = JSON.stringify(pins[f]?.counts?.[rule] ?? [0, 0]); if (a !== b) fails.push(`${f}: ${rule} has [TP, FP] ${a} but the recorded reviewer count is ${b} (LABEL_PINS)`); }
     for (const h of labelRecords(doc).filter((x) => x.label)) {
+      const key = [h.rule, h.repo, h.sha, h.at].join(" ");
+      if (seen.has(key)) { fails.push(`label provenance: duplicate label for ${h.rule} ${h.repo}@${String(h.sha).slice(0, 7)} ${h.at} (${f} and ${seen.get(key)}); one line, one label`); continue; }
+      seen.set(key, f);
       const where = `${f} ${h.rule} ${h.repo} ${h.at}`;
       const prob = !["TP", "FP"].includes(h.label) ? `label "${h.label}" is not TP/FP`
         : !(h.by in REVIEWERS) ? `labeller "${h.by}" is not a listed independent review`
@@ -87,7 +110,8 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, labels = LABELS
         : !REVIEWERS[h.by].includes(pinOf[h.repo].set) ? `repo is in set "${pinOf[h.repo].set}", which ${h.by} did not label blind`
         : h.sha !== pinOf[h.repo].commit ? `sha ${String(h.sha).slice(0, 7)} is not the pinned ${pinOf[h.repo].commit.slice(0, 7)}`
         : !/^[^\s:][^:]*:\d+$/.test(h.at ?? "") ? `at "${h.at}" is not file:line`
-        : !h.text ? "no labelled line text" : "";
+        : !h.text ? "no labelled line text"
+        : !/^[0-9a-f]{16}$/.test(h.ph ?? "") ? "no pattern hash (ph): a label must say which pattern it was made on" : "";
       if (prob) { fails.push(`label provenance: ${where}: ${prob}`); continue; }
       const [file, ln] = [h.at.replace(/:\d+$/, ""), Number(h.at.match(/:(\d+)$/)[1])];
       const real = readLine(h.repo, h.sha, file, ln);
@@ -167,9 +191,11 @@ export function evaluate(taste, fixtures, meta, { useRg = hasRg, labels = LABELS
     for (const s of fx.neg) need(!reported(s), `reports negative fixture ${JSON.stringify(s)}`);
     // tier evidence: counted from per-hit labels only, against the bar fixed in this file
     if (r.method === "grep-finding") {
-      const ev = evidence.filter((h) => h.rule === r.id && re.test(h.text));
-      const n = ev.length, fp = ev.filter((h) => h.label === "FP").length;
-      need(n >= MIN_SAMPLE, `grep-finding with ${n} labelled held-out lines that its current pattern matches (need >= ${MIN_SAMPLE}; per-hit labels with provenance only)`);
+      const ph = patternHash(p);
+      const mine = evidence.filter((h) => h.rule === r.id), bound = mine.filter((h) => h.ph === ph);
+      const ev = bound.filter((h) => re.test(h.text)); // a label counts only if it was made on this very pattern and the pattern still matches its line
+      const n = ev.length, fp = ev.filter((h) => h.label === "FP").length, stale = mine.length - bound.length;
+      need(n >= MIN_SAMPLE, `grep-finding with ${n} labelled held-out lines made on its current pattern (hash ${ph}; need >= ${MIN_SAMPLE}; ${stale} labelled line(s) were made on a different pattern, so a pattern change invalidates them)`);
       need(n > 0 && fp / n <= MAX_FP_RATE, `grep-finding with held-out false positives ${fp}/${n} (> ${MAX_FP_RATE})`);
     }
     for (const e of [...(fx.realNeg ?? []), ...(fx.realPos ?? [])]) need(!HELDOUT_REPOS.some((n) => (e.from ?? "").startsWith(n + "@")), `real-code fixture taken from the held-out corpus ${JSON.stringify(e.from)}`);
@@ -227,21 +253,32 @@ function selfTest(taste, fixtures, meta) {
   const gGate = rs.find((r) => isGrep(r.method) && gateOf(r.check));
   const gFile = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "file"));
   const gProj = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "project"));
-  const H = "verify/heldout-labels.json", R5 = "verify/review5-labels.json";
+  const H = "verify/heldout-labels.json";
   const labelled = new Set(Object.values(LABELS).flatMap((d) => labelRecords(d).filter((h) => h.label).map((h) => h.rule)));
   const cand = rs.find((r) => r.method === "grep-candidate" && !labelled.has(r.id));
   const finding = rs.find((r) => r.method === "grep-finding");
   const m = rs.find((r) => r.method === "measure"), j = rs.find((r) => r.method === "judge");
   const swapId = (t, from, to) => t.replace(`| ${from} |`, `| ${to} |`);
-  const rep = (t, from, to) => t.replace(from, to);
+  const rep = (t, from, to) => t.replace(from, () => to);
   const fxWith = (id, patch) => ({ ...fixtures, [id]: { ...fixtures[id], ...patch } });
   const metaWith = (id, patch) => ({ ...meta, [id]: { ...meta[id], ...patch } });
   const ban = rs.find((r) => r.never);
   const sevOf = (r) => { const to = r.sev === "P2" ? "P3" : "P2"; return rep(taste, r.line, r.line.replace(` | ${r.sev} | `, ` | ${to} | `)); };
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  // withLabels(file, edit, repin, editR5): a copy of the label files with one edited; repin recomputes that file's pinned hash
-  const withLabels = (file, edit, repin, editR5) => { const labels = clone(LABELS); edit(labels[file]); if (editR5) editR5(labels[R5]); const pins = { ...LABEL_SHA256 };
-    if (repin) for (const f of Object.keys(labels)) pins[f] = labelDigest(labels[f]); return { labels, pins, readLine: () => undefined }; };
+  // withLabels(file, edit, repin): a copy of the label files with one edited; repin recomputes that file's pinned sha256 (the reviewer counts stay)
+  const withLabels = (file, edit, repin) => { const labels = clone(LABELS); edit(labels[file]); const pins = clone(LABEL_PINS);
+    if (repin) pins[file].sha256 = labelDigest(labels[file]); return { labels, pins, readLine: () => undefined }; };
+  const recs = (file, rule) => { const v = LABELS[file].rules[rule]; return Array.isArray(v) ? v : v.hits; };
+  const fileOf = (r) => LABEL_FILES.find((f) => labelRecords(LABELS[f]).some((h) => h.rule === r.id && h.label && h.ph === patternHash(patternOf(r.check))));
+  const mut = (file, rule, fn) => (d) => fn(Array.isArray(d.rules[rule]) ? d.rules[rule] : d.rules[rule].hits);
+  const FF = fileOf(finding), R6 = "verify/review6-labels.json";
+  const r001 = rs.find((r) => r.id === "R-001");
+  const rep2 = (t, from, to) => t.replace(from, () => to);
+  const promote = (r) => rep2(taste, r.line, r.line.replace("`grep-candidate`", "`grep-finding`"));
+  const patOf = (r) => patternOf(r.check);
+  const codeSpan = (r) => r.check.match(/^`([^`]+)`/)[1];
+  // the rule's row with its pattern replaced (and, with promoted, its method set to grep-finding): the labels stay as they were
+  const editPattern = (r, to, promoted = false) => rep2(taste, r.line, r.line.replace(codeSpan(r), () => to.replaceAll("|", "\\|")).replace("`grep-candidate`", promoted ? "`grep-finding`" : "`grep-candidate`"));
   const m1 = rs.find((r) => r.id === "R-017"), m2 = rs.find((r) => r.id === "R-002"), m3 = rs.find((r) => r.id === "R-004");
   const TUNING_REPO = CORPUS.sets.tuning[0].name;
   const gTag = rs.find((r) => isGrep(r.method) && clearsOf(r.check).some((c) => c.scope === "tag"));
@@ -271,17 +308,24 @@ function selfTest(taste, fixtures, meta) {
     "gate with its \\b boundaries removed": [rep(taste, gGate.line, gGate.line.replace(gGate.check, gGate.check.replaceAll("\\b", ""))), fixtures, meta],
     "a doc comment expected to open a gate": [taste, fxWith(gGate.id, { gatePos: [...fixtures[gGate.id].gatePos, "/// " + fixtures[gGate.id].gatePos[0]] }), meta],
     "candidate promoted to finding without held-out labels": [rep(taste, cand.line, cand.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta],
-    // tier evidence (REVIEW-5 §4 exploits M1-M3 and their neighbours); repin() recomputes the hash so the other check is isolated
-    "finding whose labelled lines are flipped to FP (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits.forEach((h) => { if (h.label) h.label = "FP"; }); }, true)],
-    "finding whose labels no longer match the current pattern (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { for (const d2 of [d]) d2.rules[finding.id].hits.forEach((h) => { h.text = "zzqq " + h.text.replace(/lorem|ipsum|dolor|amet|href|javascript/gi, "x"); }); }, true, (d) => { d.rules[finding.id]?.forEach((h) => { h.text = "zzqq " + h.text.replace(/lorem|ipsum|dolor|amet|href|javascript/gi, "x"); }); })],
-    "REVIEW-5 M1: candidate promoted, aggregate rewritten to 9/0, stored pattern changed, 60-char patternChange": [rep(taste, m1.line, m1.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { Object.assign(d.rules[m1.id], { sample: 9, fp: 0, pattern: "something-else", patternChange: "x".repeat(60) }); }, true)],
-    "REVIEW-5 M2: candidate promoted, minSample 0 and maxFpRate 1 written into the label file": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.minSample = 0; d.maxFpRate = 1; }, true)],
-    "REVIEW-5 M3: candidate promoted, its fp rewritten to 0": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].fp = 0; }, true)],
-    "REVIEW-5 M3 per hit: candidate promoted, its per-hit FP labels flipped to TP (hash not re-pinned)": [rep(taste, m2.line, m2.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].hits.forEach((h) => { h.label = "TP"; }); }, false)],
-    "M3 on a rule with per-hit FP labels: promoted, fp rewritten to 0 (aggregate ignored)": [rep(taste, m3.line, m3.line.replace("`grep-candidate`", "`grep-finding`")), fixtures, meta, withLabels(H, (d) => { d.rules[m3.id].fp = 0; }, true)],
-    "label from a labeller that is not a listed review (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].by = "executor"; }, true)],
-    "label at a commit other than the pinned one (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].sha = "0".repeat(40); }, true)],
-    "label from a tuning-set repo (hash re-pinned)": [taste, fixtures, meta, withLabels(H, (d) => { d.rules[finding.id].hits[0].repo = TUNING_REPO; d.rules[finding.id].hits[0].sha = pinOf[TUNING_REPO].commit; }, true)],
+    // tier evidence (REVIEW-5 §4 exploits M1-M3 and REVIEW-6 G1-G3, G6); withLabels(..., true) recomputes the hash so the other check is isolated
+    "finding whose labelled lines are flipped to FP (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => a.forEach((h) => { if (h.label) h.label = "FP"; })), true)],
+    "finding whose labelled text no longer matches the pattern (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => a.forEach((h) => { h.text = "zzqq"; })), true)],
+    "REVIEW-5 M1: candidate promoted, aggregate rewritten to 9/0, stored pattern changed, 60-char patternChange": [promote(m1), fixtures, meta, withLabels(H, (d) => { Object.assign(d.rules[m1.id], { sample: 9, fp: 0, pattern: "something-else", patternChange: "x".repeat(60) }); }, true)],
+    "REVIEW-5 M2: candidate promoted, minSample 0 and maxFpRate 1 written into the label file": [promote(m2), fixtures, meta, withLabels(H, (d) => { d.minSample = 0; d.maxFpRate = 1; }, true)],
+    "REVIEW-5 M3: candidate promoted, its fp rewritten to 0": [promote(m2), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].fp = 0; }, true)],
+    "REVIEW-5 M3 per hit: candidate promoted, its per-hit FP labels flipped to TP (hash not re-pinned)": [promote(m2), fixtures, meta, withLabels(H, (d) => { d.rules[m2.id].hits.forEach((h) => { h.label = "TP"; }); }, false)],
+    "M3 on a rule with per-hit FP labels: promoted, fp rewritten to 0 (aggregate ignored)": [promote(m3), fixtures, meta, withLabels(H, (d) => { d.rules[m3.id].fp = 0; }, true)],
+    "REVIEW-6 G1: R-001 promoted and its pattern narrowed to the one alternative with TP labels, labels untouched": [editPattern(r001, `href=['"]#?['"]`, true), fixtures, meta, { expect: /different pattern/ }],
+    "REVIEW-6 G1 on a finding: the finding's pattern narrowed, labels untouched": [editPattern(finding, patOf(finding).replace(/\(-\?translate-\[xy\]\|scale\)/, "scale")), fixtures, meta, { expect: /different pattern/ }],
+    "REVIEW-6 G6: the finding's pattern widened with a never-labelled alternative, labels untouched": [editPattern(finding, patOf(finding) + "|zzqq-never"), fixtures, meta, { expect: /different pattern/ }],
+    "REVIEW-6 G2: R-001 promoted, its FP labels flipped to TP, hash re-pinned": [promote(r001), fixtures, meta, { ...withLabels(R6, mut(R6, "R-001", (a) => a.forEach((h) => { if (h.label === "FP") h.label = "TP"; })), true), expect: /recorded reviewer count/ }],
+    "REVIEW-6 G3: TP labels copied five times, hash re-pinned": [taste, fixtures, meta, { ...withLabels(R6, mut(R6, "R-001", (a) => { const tp = a.filter((h) => h.label === "TP").slice(0, 6); for (const h of tp) for (let k = 0; k < 5; k++) a.push({ ...h }); }), true), expect: /duplicate label/ }],
+    "REVIEW-6 G3b: a label copied under a different labeller string (hash re-pinned)": [taste, fixtures, meta, { ...withLabels(R6, mut(R6, "R-001", (a) => { a.push({ ...a[0], by: "REVIEW-6 (derived from categories and counts)" }); }), true), expect: /duplicate label/ }],
+    "label from a labeller that is not a listed review (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => { a[0].by = "executor"; }), true)],
+    "label with no pattern hash (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => a.forEach((h) => { delete h.ph; })), true)],
+    "label at a commit other than the pinned one (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => { a[0].sha = "0".repeat(40); }), true)],
+    "label from a tuning-set repo (hash re-pinned)": [taste, fixtures, meta, withLabels(FF, mut(FF, finding.id, (a) => { a[0].repo = TUNING_REPO; a[0].sha = pinOf[TUNING_REPO].commit; }), true)],
     "label whose file:line no longer holds its text": [taste, fixtures, meta, { readLine: () => "something else entirely" }],
     "labels required from the corpus but the corpus is absent": [taste, fixtures, meta, { requireCorpus: true, readLine: () => undefined }],
     "a /*! banner alone treated as generated (REVIEW-5 §5)": [taste, fixtures, meta, { isGen: (p, t) => isGenerated(p, t) || /\/\*!/.test(t.slice(0, 400)) }],
@@ -296,10 +340,12 @@ function selfTest(taste, fixtures, meta) {
   let ok = evaluate(taste, fixtures, meta).length === 0;
   console.log(`self-test baseline: ${ok ? "passes (ok)" : "FAILS (unexpected)"}`);
   for (const [name, [t, f, mt, extra]] of Object.entries(mutations)) {
-    const why = evaluate(t, f, mt, { useRg: false, ...(extra ?? {}) }); const bad = why.length > 0; ok &&= bad;
-    console.log(`self-test mutation "${name}": ${bad ? "rejected (ok)" : "ACCEPTED (wrong)"}${bad ? ` · ${why[0].slice(0, 150)}` : ""}`);
+    const { expect, ...opts } = extra ?? {};
+    const why = evaluate(t, f, mt, { useRg: false, ...opts }); const bad = why.length > 0 && (!expect || why.some((w) => expect.test(w))); ok &&= bad;
+    console.log(`self-test mutation "${name}": ${bad ? "rejected (ok)" : "ACCEPTED (wrong)"}${why.length ? ` · ${(expect ? why.find((w) => expect.test(w)) ?? why[0] : why[0]).slice(0, 150)}` : ""}`);
   }
   console.log(`${Object.keys(mutations).length} mutations`);
+  console.log("not detectable by this check (residual limit): labels, their sha256 and the recorded counts changed together in one commit; only review of that diff, or a required label-provenance check with code owners on main, stops it");
   return ok ? 0 : 1;
 }
 
@@ -307,7 +353,7 @@ const taste = readFileSync(join(root, "taste.md"), "utf8");
 const fixtures = JSON.parse(readFileSync(join(root, "verify", "rule-fixtures.json"), "utf8"));
 const meta = JSON.parse(readFileSync(join(root, "verify", "rule-meta.json"), "utf8"));
 if (process.argv.includes("--self-test")) process.exit(selfTest(taste, fixtures, meta));
-if (process.argv.includes("--print-label-pins")) { for (const [f, d] of Object.entries(LABELS)) console.log(`${labelDigest(d)}  ${f}`); process.exit(0); }
+if (process.argv.includes("--print-label-pins")) { for (const [f, d] of Object.entries(LABELS)) console.log(`${f}\n  sha256: "${labelDigest(d)}", counts: ${JSON.stringify(labelCounts(d))}`); process.exit(0); }
 if (process.argv.includes("--require-rg") && !hasRg) { console.log("FAIL: --require-rg given but ripgrep is not on PATH"); process.exit(1); }
 let read = 0, absent = 0;
 const counting = (...a) => { const v = corpusLine(...a); if (v === undefined) absent++; else read++; return v; };
@@ -315,8 +361,8 @@ const fails = evaluate(taste, fixtures, meta, { requireCorpus: process.argv.incl
 console.log(summary(taste));
 console.log(`tier bar (fixed in code): n >= ${MIN_SAMPLE}, FP <= ${MAX_FP_RATE * 100}% · labelled lines read at their pinned commit: ${read}, corpus absent: ${absent}${absent ? " (run corpus-sweep --fetch --set all to verify them)" : ""}`);
 for (const r of rows(taste).filter((x) => x.method === "grep-finding")) {
-  const re = compile(patternOf(r.check)); const ev = Object.values(LABELS).flatMap(labelRecords).filter((h) => h.rule === r.id && h.label && re.test(h.text ?? ""));
-  const fp = ev.filter((h) => h.label === "FP").length; console.log(`  ${r.id} grep-finding: ${ev.length} labelled held-out lines on the current pattern, ${fp} FP (${ev.length ? Math.round((100 * fp) / ev.length) : 0}%) · by ${[...new Set(ev.map((h) => h.by))].join(", ")}`);
+  const re = compile(patternOf(r.check)); const ev = Object.values(LABELS).flatMap(labelRecords).filter((h) => h.rule === r.id && h.label && h.ph === patternHash(patternOf(r.check)) && re.test(h.text ?? ""));
+  const fp = ev.filter((h) => h.label === "FP").length; console.log(`  ${r.id} grep-finding: ${ev.length} labelled held-out lines made on the current pattern, ${fp} FP (${ev.length ? Math.round((100 * fp) / ev.length) : 0}%) · by ${[...new Set(ev.map((h) => h.by))].join(", ")}`);
 }
 console.log(`patterns checked with: JS RegExp (iu)${hasRg ? " and ripgrep -i" : "; ripgrep not installed, skipped"}`);
 fails.forEach((f) => console.log(`  FAIL ${f}`));

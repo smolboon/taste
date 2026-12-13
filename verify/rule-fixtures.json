@@ -17,11 +17,27 @@
    "<a href=\"#\" role=\"button\" data-bs-toggle=\"dropdown\">Menu</a>",
    "<a href=\"#\" (click)=\"open($event)\">Open</a>",
    "<a href=\"javascript:void(0)\" @click=\"toggle\">Toggle</a>",
-   "<a class=\"dropdown-toggle\" href=\"#\">More</a>"
+   "<a class=\"dropdown-toggle\" href=\"#\">More</a>",
+   "<a href=\"#\" data-lte-toggle=\"fullscreen\"><i class=\"bi bi-expand\"></i></a>",
+   "<a href=\"#\" data-widget=\"pushmenu\" role=\"button\">",
+   "<a href=\"#\" onclick=\"return toggleMenu()\">Menu</a>",
+   "<a href=\"#\" onClick={handleOpen}>Open</a>",
+   "<a href=\"#\" ng-click=\"go()\">Go</a>",
+   "<a href=\"#\" wire:click=\"save\">Save</a>",
+   "<a href=\"#\" hx-get=\"/items\" hx-target=\"#list\">Load</a>",
+   "<a href=\"#\" data-action=\"click->menu#toggle\">Menu</a>",
+   "<li><a href=\"#\" class=\"nav-link\">Pages <i class=\"nav-arrow bi bi-chevron-right\"></i></a><ul class=\"nav-treeview\"><li>x</li></ul></li>"
   ],
   "clearNeg": [
    "<a class=\"dropdown-item\" href=\"#\">Show All Alerts</a>",
-   "<a href=\"#\" class=\"social-icon\"><i class=\"fab fa-github\"></i></a>"
+   "<a href=\"#\" class=\"social-icon\"><i class=\"fab fa-github\"></i></a>",
+   "<a href=\"#\" data-bs-toggle=\"tooltip\" title=\"Edit\">Edit</a>",
+   "<a href=\"#\" data-toggle=\"popover\" data-content=\"Hi\">Info</a>",
+   "<a href=\"#\" onclick=\"return false;\">Buy</a>",
+   "<a href=\"#\" onclick=\"return false\">Buy</a>",
+   "<a href=\"#\" role=\"button\" class=\"btn\">Buy</a>",
+   "<a href=\"#\" aria-controls=\"panel1\">Tab</a>",
+   "<a href=\"#\" onclick=\"return;\">Buy</a>"
   ]
  },
  "R-002": {
@@ -184,6 +200,15 @@
   ],
   "neg": [
    "<p>Invoices are sent the same day.</p>"
+  ],
+  "clearPos": [
+   "<Input placeholder=\"Your text here\" />",
+   "<input type=\"text\" placeholder=\"Enter your title here...\">"
+  ],
+  "clearNeg": [
+   "<p>Lorem ipsum dolor sit amet</p>",
+   "<h1>Your headline here</h1>",
+   "<input placeholder=\"Search\"> Your text here"
   ]
  },
  "R-010": {

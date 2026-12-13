@@ -176,6 +176,173 @@
    "files": {
     "a.css": "/* TODO\n   @media (prefers-reduced-motion: reduce) { }\n*/\n@keyframes spin { to { transform: rotate(1turn); } }"
    }
+  },
+  {
+   "name": "R-009 placeholder hint is cleared (same tag, across lines)",
+   "rule": "R-009",
+   "reported": 0,
+   "files": {
+    "form.html": "<input\n  type=\"text\"\n  placeholder=\"Enter your text here...\"\n/>"
+   }
+  },
+  {
+   "name": "R-009 filler next to a placeholder attribute on another element is still reported",
+   "rule": "R-009",
+   "reported": 1,
+   "files": {
+    "form.html": "<input placeholder=\"Search\">\n<p>Your text here</p>"
+   }
+  },
+  {
+   "name": "R-009 filler in a fixture file is skipped",
+   "rule": "R-009",
+   "reported": 0,
+   "files": {
+    "src/__fixtures__/data.js": "export const post = 'Lorem ipsum dolor sit amet';"
+   }
+  },
+  {
+   "name": "R-009 filler in a snapshot file is skipped",
+   "rule": "R-009",
+   "reported": 0,
+   "files": {
+    "src/__snapshots__/page.jsx": "<p>Lorem ipsum dolor sit amet</p>"
+   }
+  },
+  {
+   "name": "R-009 filler in a fixtures/ directory is skipped",
+   "rule": "R-009",
+   "reported": 0,
+   "files": {
+    "lib/fixtures/tailwind.ts": "const t = 'Lorem ipsum dolor sit amet';"
+   }
+  },
+  {
+   "name": "R-009 filler in a story file is skipped",
+   "rule": "R-009",
+   "reported": 0,
+   "files": {
+    "Button.stories.tsx": "export const A = () => <p>Lorem ipsum dolor sit amet</p>;"
+   }
+  },
+  {
+   "name": "R-009 filler in a component source file is reported",
+   "rule": "R-009",
+   "reported": 1,
+   "files": {
+    "src/Hero.tsx": "export const Hero = () => <p>Lorem ipsum dolor sit amet</p>;"
+   }
+  },
+  {
+   "name": "R-001 tooltip toggle is a dead link, not a control",
+   "rule": "R-001",
+   "reported": 1,
+   "files": {
+    "index.html": "<a href=\"#\" data-bs-toggle=\"tooltip\" title=\"Edit\">Edit</a>"
+   }
+  },
+  {
+   "name": "R-001 popover toggle on a second line of the tag is still reported",
+   "rule": "R-001",
+   "reported": 1,
+   "files": {
+    "index.html": "<a href=\"#\"\n   data-toggle=\"popover\">Info</a>"
+   }
+  },
+  {
+   "name": "R-001 onclick=\"return false\" is a dead link",
+   "rule": "R-001",
+   "reported": 1,
+   "files": {
+    "index.html": "<a href=\"#\" onclick=\"return false;\">Buy</a>"
+   }
+  },
+  {
+   "name": "R-001 bare role=button and aria-controls without script are dead links",
+   "rule": "R-001",
+   "reported": 2,
+   "files": {
+    "index.html": "<a href=\"#\" role=\"button\" class=\"btn\">Buy</a>\n<a href=\"#\" aria-controls=\"panel1\">Tab</a>"
+   }
+  },
+  {
+   "name": "R-001 an onclick that does something is a control",
+   "rule": "R-001",
+   "reported": 0,
+   "files": {
+    "index.html": "<a href=\"#\" onclick=\"return confirm('Sure?')\">Delete</a>"
+   }
+  },
+  {
+   "name": "R-001 treeview parent whose submenu follows is cleared (element scope)",
+   "rule": "R-001",
+   "reported": 0,
+   "files": {
+    "nav.html": "<li class=\"nav-item\">\n  <a href=\"#\" class=\"nav-link\">\n    <p>Pages <i class=\"nav-arrow bi bi-chevron-right\"></i></p>\n  </a>\n  <ul class=\"nav-treeview\">\n    <li><a href=\"/a\">A</a></li>\n  </ul>\n</li>"
+   }
+  },
+  {
+   "name": "R-001 treeview parent with no submenu after it is reported",
+   "rule": "R-001",
+   "reported": 1,
+   "files": {
+    "nav.html": "<li class=\"nav-item\">\n  <a href=\"#\" class=\"nav-link\">\n    <p>Pages</p>\n  </a>\n</li>\n<li><a href=\"/b\">B</a></li>"
+   }
+  },
+  {
+   "name": "R-001 framework hooks wire:click, hx-get, ng-click, data-lte-toggle, data-action all clear",
+   "rule": "R-001",
+   "reported": 0,
+   "files": {
+    "a.html": "<a href=\"#\" wire:click=\"save\">s</a>\n<a href=\"#\" hx-get=\"/x\">x</a>\n<a href=\"#\" ng-click=\"go()\">g</a>\n<a href=\"#\" data-lte-toggle=\"fullscreen\">f</a>\n<a href=\"#\" data-action=\"click->m#t\">m</a>"
+   }
+  },
+  {
+   "name": "R-018 a whole HTML document in a template literal opens the gate",
+   "rule": "R-018",
+   "reported": 1,
+   "files": {
+    "worker.js": "export default { fetch() { return new Response(`<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<body></body>\n</html>`); } };",
+    "a.css": ".x { margin-left: 4px; }"
+   }
+  },
+  {
+   "name": "R-018 an RTL snippet quoted in a docs string does not open the gate",
+   "rule": "R-018",
+   "reported": 0,
+   "files": {
+    "docs.js": "export const tip = `Set <html lang=\"ar\"> on the root element.`;",
+    "a.css": ".x { margin-left: 4px; }"
+   }
+  },
+  {
+   "name": "R-018 a -rtl mirror build next to its LTR twin is skipped (the twin is still scanned)",
+   "rule": "R-018",
+   "reported": 1,
+   "files": {
+    "index.html": "<html lang=\"ar\" dir=\"rtl\">",
+    "style.css": ".x { margin-left: 4px; }",
+    "style-rtl.css": ".x { margin-right: 4px; }"
+   }
+  },
+  {
+   "name": "R-018 a lone -rtl stylesheet has no twin and is scanned",
+   "rule": "R-018",
+   "reported": 1,
+   "files": {
+    "index.html": "<html lang=\"ar\" dir=\"rtl\">",
+    "style-rtl.css": ".x { margin-right: 4px; }"
+   }
+  },
+  {
+   "name": "R-018 a .rtl.scss mirror next to its twin is skipped",
+   "rule": "R-018",
+   "reported": 1,
+   "files": {
+    "index.html": "<html lang=\"ar\" dir=\"rtl\">",
+    "app.scss": ".x { padding-left: 4px; }",
+    "app.rtl.scss": ".x { padding-right: 4px; }"
+   }
   }
  ]
 }

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Corpus sweep for the §8 grep rules: shallow-clones pinned sources, runs every grep rule on their frontend files
 // (markup, components, scripts and stylesheets; vendored and generated files skipped), and reports hits per rule per repo.
-// Report only; it never fails on hit counts. Sets live in verify/corpus.json: "tuning", "heldout" and "review5" (D-017).
+// Report only; it never fails on hit counts. Sets live in verify/corpus.json: "tuning", "heldout", "review5" and "review6" (D-017).
 // It does fail (exit 1) when a pinned source cannot be checked out at its pinned commit or yields 0 frontend files.
 //   node scripts/corpus-sweep.mjs --fetch [--set S]       clone or verify the pinned sources into .corpus/ (S: tuning, heldout,
-//                                                         review5, all). A half-done clone (no commit checked out, wrong HEAD,
+//                                                         review5, review6, all). A half-done clone (no commit checked out, wrong HEAD,
 //                                                         missing or modified tracked files) is removed and cloned again.
 //   node scripts/corpus-sweep.mjs [--set S] [--taste F]   table of files hit / reported hits per rule per repo (default set: tuning)
 //   node scripts/corpus-sweep.mjs --samples 8             also print up to 8 reported hits per rule

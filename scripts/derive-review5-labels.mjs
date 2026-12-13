@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { isTestFile, tagAround } from "./rules-lib.mjs";
+import { rows, patternOf, patternHash, tagAround } from "./rules-lib.mjs";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(join(root, "verify", "corpus.json"), "utf8"));
@@ -18,9 +18,13 @@ const sweep = (set) => { const out = join(root, ".corpus", `review5-derive-${set
   if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(1); }
   return JSON.parse(readFileSync(out, "utf8")).hits; };
 const hits = [...sweep("review5"), ...sweep("heldout")];
+// REVIEW-5's own definition of a test file (spec/test files and testing harnesses). Frozen here, so later changes to the
+// sweep's isTestFile (fixtures, snapshots, stories, mocks) cannot move these labels.
+const isTestFile = (p) => /(^|\/)(__tests__|__mocks__|tests?|testing|e2e|cypress)\/|\.(spec|test|e2e)\.[a-z]+$/i.test(p);
+const PH = Object.fromEntries(rows(readFileSync(join(root, "taste.md"), "utf8")).filter((r) => patternOf(r.check)).map((r) => [r.id, patternHash(patternOf(r.check))]));
 const lineOf = (h) => readFileSync(join(root, ".corpus", h.repo.replace("/", "_"), h.file), "utf8").split("\n");
 const rules = {}; let bad = 0;
-const add = (rule, h, label, clause) => (rules[rule] ??= []).push({ by: "REVIEW-5", repo: h.repo, sha: pin[h.repo], at: `${h.file}:${h.line}`, text: h.text, label, clause });
+const add = (rule, h, label, clause) => (rules[rule] ??= []).push({ by: "REVIEW-5 (derived from categories)", ph: PH[rule], repo: h.repo, sha: pin[h.repo], at: `${h.file}:${h.line}`, text: h.text, label, clause });
 const expect = (what, got, want) => { const ok = got === want; if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"} ${what}: ${got} (REVIEW-5: ${want})`); };
 const of = (rule, repo) => hits.filter((h) => h.rule === rule && h.repo === repo);
 
@@ -57,7 +61,7 @@ for (const [repo, tp, fp] of [["Abdelrahman968/Portfolio-Route", 34, 0], ["angul
   let k = 0; for (const [repo, f, l, lab] of table) { const h = of("R-018", repo).find((x) => x.file === f && x.line === l); if (h) { k++; add("R-018", h, lab, "REVIEW-5 §2 per-line table"); } }
   expect("R-018 held-out labelled lines found", k, 8); }
 
-const out = { _note: "Per-hit labels derived mechanically from REVIEW-5 (independent blind review of b40f65f, 2026-12-11) by scripts/derive-review5-labels.mjs. Each label follows from a category or per-line table the reviewer gave, and the script checks the derived counts equal the reviewer's. The executor added no judgement. Edits change the pinned hash in scripts/check-rules.mjs.", source: "REVIEW-5 at b40f65f", rules };
+const out = { _note: "Per-hit labels derived mechanically from REVIEW-5 (independent blind review of b40f65f, 2026-12-11) by scripts/derive-review5-labels.mjs. Each label follows from a category or per-line table the reviewer gave, and the script checks the derived counts equal the reviewer's. The executor added no judgement. Edits change the pinned hash in scripts/check-rules.mjs. These are REVIEW-5 category counts turned into per-line labels, not per-line labels the reviewer wrote; `by` says so.", source: "REVIEW-5 at b40f65f", rules };
 if (bad) { console.log(`FAIL: ${bad} derived count(s) differ from REVIEW-5; nothing written`); process.exit(1); }
 writeFileSync(join(root, "verify", "review5-labels.json"), JSON.stringify(out, null, 1) + "\n");
 console.log(`wrote verify/review5-labels.json: ${Object.entries(rules).map(([r, l]) => `${r} ${l.length}`).join(", ")}`);

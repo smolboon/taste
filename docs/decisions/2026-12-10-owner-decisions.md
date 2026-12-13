@@ -103,3 +103,15 @@ REVIEW-5 (blind, at `b40f65f`) scored #4 at 5.0 and named five problems. Owner i
 
   It retries network errors, verifies the pinned SHA, and fails loudly (exit 1) when a pinned source yields 0 frontend files. The sweep refuses to run on a bad checkout.
 
+
+## D-019 REVIEW-6 fixes: pattern-bound labels, R-009 demoted, R-001 and R-018 matchers, R-022 promoted (2026-12-12)
+
+REVIEW-6 (blind, at `6bdc51e`) scored #7 at 5.5 overall (QA lowest) and judged #6 and #7 OK to merge, on the owner's say-so. Owner instruction: fix its open items on a new draft PR stacked on `taste/review5-fixes`, one change file per fix (T-012 to T-017).
+- **R-009 (T-012).** Exempt `placeholder=` hints in the same tag, and skip fixture, snapshot, mock and story paths for every rule. Pooled labels on the unchanged pattern give 49 FP in 226 (21.7%), above the 20% bar, so R-009 is `grep-candidate`. The exemption's own 162 hits / 0 FP is in-sample and does not count.
+- **Tier check (T-013).** Labels carry `ph`, the hash of the pattern they were made on, and count only for that pattern (G1, G6). Each label file is pinned with the reviewer's per-rule TP/FP counts (G2). One line, one label (G3). Four self-test mutations, one per REVIEW-6 attempt, are each rejected for the stated reason; 52 mutations in all.
+  - **Residual limit:** labels, hash and counts changed together in one commit pass every check. Only review of that diff, or a required `label-provenance` check with code owners on `main`, stops it. Making that check required is a repository setting and needs the owner. Settings and branch protection were not changed.
+- **R-001 (T-014).** Tooltip/popover toggles, `onclick="return false"` and a bare `role="button"` no longer clear a dead link; `data-lte-toggle`, treeview parents, `wire:click`, `hx-*`, `ng-click`, `(click)` and `data-action` do. On the reviewer's labels: FP among reported lines 3.4% to 1.9%, dead links wrongly cleared 10 to 0. In-sample. R-001 stays a candidate and nothing says "0% FP".
+- **R-018 (T-015).** `-rtl` stylesheets next to their LTR twin are mirrors and are skipped; a template literal that is a whole HTML document opens the gate. Neither changes a hit count on the four corpora; the proof is the fixtures.
+- **R-022 (T-016).** Promoted to `grep-finding` after T-013, on 25 labelled lines bound to the current pattern, 0 FP. §8 says it is Tailwind-only. REVIEW-6's "41 hits, 0 FP" is a count with no lines and is not used as evidence.
+- **P3 (T-017).** The REVIEW-4 labels REVIEW-6 disputes are relabelled and attributed to REVIEW-6; derived labels say "derived from …" in `by`; README says the overlap and paraphrase gates need `.upstream/`.
+- Tier counts: 1 `grep-finding` (R-022), 30 `grep-candidate`.

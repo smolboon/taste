@@ -6,17 +6,17 @@ Owner: agents. Rewritten nightly 22:00–05:15 (local Europe/Amsterdam time; PRO
 in `changes/T-nnn.md`; the integration lane folds them in. Other lanes never edit this file.
 -->
 
-Audit date: 2026-12-12 (builder re-score of the REVIEW-5 fix branch `taste/review5-fixes`, stacked on PR #6 `9e57d2b`) · Code commits: `ff52500`, `2f6619e` (docs on top) · Auditor: Taste executor (builder, self-scored, unverified) · Verifier: none yet; REVIEW-5 scored `b40f65f` (= `main` `523630e`) at 5.0
+Audit date: 2026-12-12 (builder re-score of the REVIEW-6 fix branch `taste/review6-fixes`, stacked on PR #7 `taste/review5-fixes` `6bdc51e`) · Code commit: `ff2edb4` (docs on top) · Auditor: Taste executor (builder, self-scored, unverified) · Verifier: none yet; REVIEW-6 scored `6bdc51e` at 5.5
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
-| Overall (lowest scored domain) | **5.0** (25 Merge readiness) · unscored 9 (10 Lightweightedness unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
-| Previous audit | Post-merge re-score of `main` `523630e` (PR #6): 5.0 (24 QA and 25 Merge readiness tied). REVIEW-5 of `b40f65f`: 5.0 (same two) |
+| Overall (lowest scored domain) | **5.5** (24 QA / output quality) · unscored 9 (10 Lightweightedness unscored: size is not scored, D-011) · n/a 1 proposed (9 RAM usage) |
+| Previous audit | REVIEW-6 of `6bdc51e` (PR #7): 5.5 (24 QA). REVIEW-5 of `b40f65f`: 5.0 |
 | Scored domains at target (≥ 9.5) | 0/15 |
-| Merge blocked by a drop ≥ 0.3? | no drop. REVIEW-5's four blockers and its P3 fetch item are fixed on this branch (D-018, changes/T-007 to T-011), not yet re-reviewed. R-001 is a `grep-candidate` again |
-| CI | this branch: PR #7 head `bc2e9af`, pull_request run 48980037303: all four jobs (`docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep`) success. `main` `523630e`: push run 48839604904 success. Local gate on `2f6619e` plus docs: every blocking command exit 0, including `check-rules --require-rg --require-corpus` |
+| Merge blocked by a drop ≥ 0.3? | no drop. REVIEW-6's two P1 and three P2 items and its P3 items are addressed on this branch (D-019, changes/T-012 to T-017), not yet re-reviewed. Making `label-provenance` a required check needs the owner (repo setting, not changed) |
+| CI | PR #8 head `6157aa9`, pull_request run 48984502581: all four jobs (`docs`, `label-provenance`, `paraphrase-embedding-report`, `corpus-sweep`) success. Local gate on `ff2edb4`: every blocking command exit 0, including `check-rules --require-rg --require-corpus` (2139 labelled lines read at pinned commits) and `--self-test` (52 mutations) |
 
 | # | Top risk | Domain | Likelihood × impact | Mitigation task |
 |---|---|---|---|---|
@@ -26,39 +26,40 @@ Audit date: 2026-12-12 (builder re-score of the REVIEW-5 fix branch `taste/revie
 
 ## 2. Scorecard
 
-Builder re-score of `taste/review5-fixes` (REVIEW-5 fixes, D-018). "Previous" is the post-merge score of `main` `523630e` (PR #6). "REVIEW-5" is the independent review of `b40f65f`. "Now" is the builder's claim for this branch, unverified until a re-review. Δ is Now minus Previous.
+Builder re-score of `taste/review6-fixes` (REVIEW-6 fixes, D-019). "Previous" is REVIEW-5's score of `b40f65f`. "REVIEW-6" is the independent review of `6bdc51e`. "Now" is the builder's claim for this branch, unverified until a re-review. Δ is Now minus REVIEW-6.
 
-| # | Domain | State | Previous | REVIEW-5 | Now | Δ | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | Architecture | scored | 7.0 | – | 7.0 | 0.0 | PROJECT-MAP updated for the gate (S2.C5) and CHANGELOG; hand check with `git ls-files`; `scripts/verify/project-map` missing |
+| # | Domain | State | Previous | REVIEW-6 | Now | Δ | Evidence |
+|---|---|---|---|---|---|---|---|
+| 1 | Architecture | scored | 7.0 | – | 7.0 | 0.0 | PROJECT-MAP and CHANGELOG updated; hand check with `git ls-files`; `scripts/verify/project-map` missing |
 | 2, 3 | Memory, Swarm | unscored | – | | | |
-| 4 | Soundness | scored | 6.5 | 6.5 | 7.0 | +0.5 | comments and template literals no longer open gates, across lines (7 end-to-end cases, before/after in changes/T-010); R-001's tier now matches its evidence (30% FP on 328 reviewer-labelled lines, so candidate) |
-| 5 | Security | scored | 8.0 | 8.0 | 8.0 | 0.0 | no secrets found; CI `contents: read`; `fastembed==0.9.1` and `numpy==2.5.5` pinned in the Tier B job |
-| 6 | Safety | scored | 7.0 | 7.5 | 7.5 | +0.5 | stack rebased and pushed only with `--force-with-lease=<branch>:<expected sha>`; never pushed to main, nothing merged. Mistake: `git add -A` on phase-1 committed two gitlinks for `.upstream/` clones (no content); fixed in the next commit (`4fc7d73`) and `.upstream/` is now ignored on #1 |
-| 7 | Skills / tools | scored | 6.0 | 6.0 | 7.0 | +1.0 | tier bar fixed in code; per-hit labels with provenance; label files pinned by sha256; REVIEW-5 M1, M2, M3 and 11 more mutations rejected (45 total); `/*!` skip narrowed with 10 fixtures; `--fetch` re-clones half-done checkouts and fails on 0 files. Residual: labels and pin can be edited together in one visible commit |
-| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 7.0 | 7.0 | 0.0 | the finding bullet now says to read the element, its handler and the path; R-001's Check cell names its exemptions; but R-001 hits now need confirming, so a sweep means more reading |
+| 4 | Soundness | scored | 6.5 | 7.0 | 7.0 | 0.0 | R-009's finding claim is withdrawn on the numbers (49/226, 21.7%); R-001 no longer clears tooltip toggles or `return false`; the template-literal gate regression is fixed for whole documents. Nuxt `htmlAttrs`, runtime `dir` and i18n-default gate misses are not fixed |
+| 5 | Security | scored | 8.0 | 8.0 | 8.0 | 0.0 | no secrets; CI `contents: read`; clones pinned by SHA |
+| 6 | Safety | scored | 7.5 | 7.5 | 7.5 | 0.0 | draft PR only; no force-push, no merge, no push to main, repo settings and branch protection not touched (a required `label-provenance` check needs the owner) |
+| 7 | Skills / tools | scored | 6.0 | 6.5 | 7.0 | +0.5 | labels bound to the pattern they were made on; per-rule counts pinned; one line one label (found 2 real double counts); G1, G2, G3, G6 each rejected by a named self-test mutation (52 total). Residual: labels, hash and counts edited together in one commit still pass; not a required check |
+| 8 | Ergonomics (incl. LLM usability) | scored | 7.0 | 7.0 | 7.0 | 0.0 | R-009 names its exemptions; R-001's Check cell is longer still |
 | 9 | RAM usage | n/a proposed | – | | | no runtime |
-| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011; REVIEW-2 did the same). Reported: taste.md 117,253 B (`check-size.mjs` on `523630e`) |
-| 11 | Capabilities | scored | 6.0 | 6.0 | 6.0 | 0.0 | 57 rules; only R-009 reaches the finding bar (24 labelled held-out lines, 17% FP); R-022 meets it on REVIEW-5 labels (25/25) but stays a candidate pending an owner call |
-| 12 | Features | scored | 7.5 | 7.0 | 7.0 | -0.5 | rules table added; Arabic-script detail restored (Phase 3 fix) |
-| 13 | Functionality | scored | 6.0 | 6.0 | 6.0 | 0.0 | RTL output CSS such as `_s/style-rtl.css` is now scanned; R-018 is still about 62–75% FP and R-031 mostly FP (as candidates); the R-001 exemption clears 3 REVIEW-4 TPs (SMUI drawer items with `onclick`) |
+| 10 | Lightweightedness | unscored | – | – | – | size is not scored (D-011). Reported: taste.md 120,860 B (118,411 B on `6bdc51e`); `verify/review6-labels.json` 690 KB |
+| 11 | Capabilities | scored | 6.0 | 6.0 | 6.0 | 0.0 | one finding again (R-022, Tailwind-only, 25 labelled lines, 0 FP) in place of R-009; 30 candidates |
+| 12 | Features | scored | 7.0 | 7.0 | 7.0 | 0.0 | no change |
+| 13 | Functionality | scored | 6.0 | 6.5 | 6.5 | 0.0 | R-001 FP among reported labelled lines 3.4% to 1.9% and wrongly cleared dead links 10 to 0, both on REVIEW-6's own lines (in-sample). R-018 mirror and template fixes change no hit on the four corpora. R-018 and R-031 still noisy |
 | 14–16 | Wiring over allow, Wiring Q&A, E2E testing | unscored | – | | | Phase 5 eval |
-| 17 | Review rigor | scored | 7.0 | 7.0 | 7.0 | 0.0 | every REVIEW-5 item was acted on. The R-001 exemption is labelled in-sample and does not count toward its tier. REVIEW-5 labels were derived by script with count checks, not by hand |
-| 18 | Sanity | scored | 8.0 | 8.0 | 8.0 | 0.0 | every blocking gate exits 0 locally on this branch; CI run ids in AUDIT-LOG.md |
-| 19 | Hygiene | scored | 7.0 | 7.0 | 7.0 | 0.0 | D-016 and T-004 slots/filler wording corrected; superseded totals-only estimate file removed |
+| 17 | Review rigor | scored | 7.0 | 7.5 | 7.5 | 0.0 | every REVIEW-6 item acted on; the R-009 demotion follows the checker, not the exemption's in-sample result; R-022's "41/0" count not used as evidence because it has no lines |
+| 18 | Sanity | scored | 8.0 | 8.0 | 8.0 | 0.0 | every blocking gate exits 0 locally; CI run ids in AUDIT-LOG.md |
+| 19 | Hygiene | scored | 7.0 | 7.0 | 7.5 | +0.5 | `by` strings say derived or hand; disputed REVIEW-4 labels corrected and attributed; README `.upstream/` note |
 | 20–22 | Hardness, Holistic, A/B testing | unscored | – | | | |
-| 23 | Verifiability | scored | 6.0 | 6.0 | 7.0 | +1.0 | thresholds in code; 430 labelled lines read at their pinned commits; new blocking CI job `label-provenance`; changes/T-007 to T-011 carry commands, exit codes and a Measured-on line |
-| 24 | QA / output quality | scored | 5.0 | 5.0 | 5.5 | +0.5 | R-001 no longer reported as a finding at 30% FP; its JS-control and test-file false positives are exempted in text and matcher. R-018 and R-031 remain mostly FP as candidates; no fresh blind sample yet |
-| 25 | Merge readiness | scored | 5.0 | 5.0 | 5.0 | 0.0 | fixes are not re-reviewed; the branch stacks on open PR #6 (AUDIT files), so it carries #6's commit until #6 merges |
+| 23 | Verifiability | scored | 6.0 | 6.5 | 7.0 | +0.5 | pattern hash binds labels; 2,139 labelled lines read at pinned commits; REVIEW-6's R-001 labels (1,504) and R-009 labels (207, derived with count checks) are in the repo. R-022 evidence is REVIEW-5's only |
+| 24 | QA / output quality | scored | 5.0 | 5.5 | 5.5 | 0.0 | no fresh blind sample after the fixes, so no gain is claimed. R-009 candidate (about one hit in five not filler); R-001 1.9% is in-sample; R-018 (62–75% FP) and R-031 (mostly FP) unchanged |
+| 25 | Merge readiness | scored | 5.0 | 6.5 | 6.5 | 0.0 | new draft PR is stacked on #7 (and so on #6); not re-reviewed |
 
-Overall = lowest scored domain: **5.0** (25 Merge readiness). Not at target. Before this branch: 5.0 (24 QA and 25 Merge readiness tied).
+Overall = lowest scored domain: **5.5** (24 QA). Not at target. Before this branch: 5.5 (REVIEW-6, same domain).
 
-REVIEW-5 blockers, status on this branch (D-018):
-1. R-001 31% FP on new sources: exemption added (same tag, test files) and R-001 demoted to `grep-candidate`. On reviewer labels it is 98 FP of 328 (30%), and the exemption is in-sample (changes/T-007).
-2. Tier check gameable: the bar is in code, only per-hit labels with provenance count, and the labels are pinned. M1 to M3 are rejected (changes/T-008).
-3. `/*!` hides authored CSS: narrowed to vendor banners, minified lines and embedded frameworks, with fixtures (changes/T-009).
-4. Comments and template literals open the RTL gate: stripped before gating, with fixtures (changes/T-010).
-5. (P3) `--fetch` recovery: done (changes/T-011).
+REVIEW-6 items, status on this branch (D-019):
+1. (P1) R-009: exempted placeholder hints and fixture paths; 49/226 (21.7%) pooled on unchanged-pattern labels, so demoted to `grep-candidate` (changes/T-012).
+2. (P1) Tier check: pattern hash bound to labels, per-rule counts pinned, labels deduped, G1/G2/G3/G6 rejected in the self-test. Residual limit documented; the required-check and branch-protection part needs the owner (changes/T-013).
+3. (P2) R-001 exemption: over-clears removed, missing forms added; in-sample 1.9% FP, 0 true dead links cleared on labelled lines (changes/T-014).
+4. (P2) R-018: `-rtl` mirrors skipped, whole-document template literals open the gate; Nuxt `htmlAttrs`, runtime `dir` and i18n default not done (changes/T-015).
+5. (P2) R-022 promoted, Tailwind-only (changes/T-016).
+6. (P3) Relabels, label provenance wording, README `.upstream/` note (changes/T-017).
 
 ## 3. Findings (all domains)
 
@@ -86,6 +87,12 @@ REVIEW-5 blockers, status on this branch (D-018):
 | 7-03 | P2 | REVIEW-5: `/*!` banner exclusion hides authored and RTL CSS | REVIEW-5 §5 | skip only with a minified/bundled signal or a vendor allow-list; never skip `*-rtl.css` unchecked | T-009 | fixed on `taste/review5-fixes`; re-review pending |
 | 4-02 | P2 | REVIEW-5: multi-line comments and template literals open the RTL gate | REVIEW-5 §6 | track comment and string state across lines; add fixtures | T-010 | fixed on `taste/review5-fixes`; re-review pending |
 | 7-04 | P3 | `corpus-sweep.mjs --fetch` leaves a failed clone in place and later runs skip it; the sweep then exits 0 with that repo at 0 files | local run on `523630e`: first Bulma fetch failed (TLS), three retries reported `FAIL heldout jgthms/bulma @ HEAD`, held-out sweep exit 0 with `bulma 0 files` | refetch when the directory has no commit; fail the sweep when a pinned repo has 0 files | T-011 | fixed on `taste/review5-fixes` |
+| 24-08 | P1 | REVIEW-6: R-009 is `grep-finding` but 22% FP on fresh sources (`placeholder=` hints, fixture and snapshot files) | REVIEW-6 §R-009 | exempt both; re-measure; demote if above the bar | T-012 | fixed: demoted to candidate (21.7% pooled) |
+| 7-05 | P1 | REVIEW-6: tier check gameable by narrowing or widening a pattern, flipping labels with a re-pin, or duplicating labels (G1, G2, G3, G6) | REVIEW-6 §Tier check | bind pattern hash to labels, pin counts, dedupe, add mutations | T-013 | fixed in code and self-test; residual limit (labels, hash and counts edited together) and required check need the owner |
+| 24-09 | P2 | REVIEW-6: R-001 exemption over-clears tooltip/popover toggles, `return false`, bare `role="button"`; under-clears AdminLTE, Livewire, htmx, AngularJS, Stimulus | REVIEW-6 §R-001 | tighten and extend; re-measure | T-014 | fixed; 1.9% FP in-sample; `[routerLink]`, delegated handlers not added |
+| 4-03 | P2 | REVIEW-6: R-018 gate closes for whole-document template-literal HTML; `-rtl` mirror stylesheets produce mirror hits | REVIEW-6 §R-018 | read whole-document templates; skip mirrors | T-015 | fixed with fixtures (no corpus hit changes); Nuxt `htmlAttrs`, runtime `dir`, i18n default open |
+| 11-01 | P2 | REVIEW-6: R-022 should be promoted once the tier check is bound, stating Tailwind-only | REVIEW-6 §Open issues 5 | promote after T-013 | T-016 | fixed |
+| 19-01 | P3 | REVIEW-6: REVIEW-4 labels disputed; derived labels read as hand labels; README silent on `.upstream/` | REVIEW-6 §Open issues 6, 7 | relabel, rename `by`, README note | T-017 | fixed |
 | 25-02 | P2 | Stacked merges of #2–#4 landed on their base branches, not `main`; phases 2–4 reached `main` only through PR #5 | `gh pr list`: #2 base `taste/phase-1-scaffold`, #3 base `taste/phase-2-landing-page`, #4 base `taste/phase-3-impeccable`; PR #5 merged 18:44 CET | retarget stacked PRs to `main` before merging, or land the stack in one PR | – | fixed by PR #5 |
 | 24-05 | P1 | REVIEW-3: noisy R-026, R-029, R-002, R-015, R-028, R-018, R-024, R-004; misses (Tailwind v4, tracking-tighter, video, visual eyebrow); severity vs ban inconsistent; overlaps; R-033 method | REVIEW-3 | D-016 | T-004 | fixed in `55f9a3c`; re-review pending |
 | 24-03 | P1 | REVIEW-2: false copyright claim; short near-copies outside the gate; §2.3/§4.3/§9.3 mirrors; §11 overstated; "fifty years"; vague RTL; figma-designer wording; T-004 size line; fastembed unpinned | REVIEW-2 §6 | fix all | T-003 | fixed in `89f8257` (D-015); re-verification pending |
